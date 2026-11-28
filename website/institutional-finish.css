@@ -11,12 +11,12 @@ body:has(> .header .brand[href="#top"]){
   --ud-line:rgba(28,57,45,.14);
   color:var(--ud-ink);
   background:var(--ud-paper);
-  font-family:"DM Sans",Manrope,Arial,sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased;
 }
 body:has(> .header .brand[href="#top"]) :where(h1,h2,h3,h4){
-  font-family:Manrope,"DM Sans",Arial,sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   text-wrap:balance;
 }
 body:has(> .header .brand[href="#top"]) :where(p,li){
