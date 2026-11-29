@@ -125,3 +125,10 @@ body{width:100%;max-width:100%;overflow-x:clip}
     white-space:normal!important;overflow-wrap:break-word;
   }
 }
+
+/* Keyboard accessibility baseline: every interactive element receives a visible focus ring.
+   Existing component-specific :focus-visible rules retain precedence. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline: 3px solid #557b48;
+  outline-offset: 3px;
+}
