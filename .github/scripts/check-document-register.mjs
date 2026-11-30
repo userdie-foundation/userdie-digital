@@ -61,7 +61,7 @@ assert.ok(html.includes("const mergedDocumentMeta={...(item.documentMeta||{}),..
   "editing must preserve legacy metadata fields not present in the current form");
 assert.ok(html.includes("priorMeta.documentDate") && html.includes("const changed=commonChanged||metaChanged||relationChanged"),
   "editing must preserve legacy date placeholders and include relation changes in revision detection");
-const relationHelperMatch = html.match(/function buildUpdatedObjectRelations\([^)]*\)\{[^}]*\}/);
+const relationHelperMatch = html.match(/function buildUpdatedObjectRelations[\s\S]*?(?=\nfunction hasDuplicateDocumentRegistrationNumber)/);
 assert.ok(relationHelperMatch, "document edit relation helper must exist");
 const buildUpdatedObjectRelations = vm.runInNewContext("(" + relationHelperMatch[0] + ")");
 const existingRelations = [{ id: "DEMO-002", kind: "supports" }, { id: "DEMO-003", kind: "reviews" }];
