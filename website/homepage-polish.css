@@ -560,3 +560,19 @@ body:has(> .header .brand[href="#top"]) #workspace .robot-item>span{
  .photo-story-card img{transition:none}
  .photo-story-card:hover img{transform:none}
 }
+
+
+/* Keep the assistant status badge readable on its light surface within the dark panel.
+   The shared stylesheet applies a pale foreground later in its cascade. */
+body:has(> .header .brand[href="#top"]) #workspace .robot-status {
+  color: #52665a;
+  background: #fffefa;
+  border-color: rgba(32,56,44,.18);
+}
+@media(max-width:760px) {
+  body:has(> .header .brand[href="#top"]) #workspace .robot-status {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.4;
+  }
+}
