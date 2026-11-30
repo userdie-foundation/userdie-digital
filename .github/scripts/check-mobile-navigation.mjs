@@ -149,19 +149,19 @@ const finishStylesheetLink = homepageHtml.indexOf('href="institutional-finish.cs
 assert.ok(baseStylesheetLink >= 0 && polishStylesheetLink > baseStylesheetLink
   && finishStylesheetLink > polishStylesheetLink,
   "homepage polish must load after the shared stylesheet and before the final institutional layer");
-assert.match(homepageHtml, /class="robot-panel"[\\s\\S]*?class="robot-status"[\\s\\S]*?Концепция модулей/,
+assert.match(homepageHtml, /class="robot-panel"[\s\S]*?class="robot-status"[\s\S]*?Концепция модулей/,
   "homepage must retain the assistant status badge and its visible label");
-assert.match(homepageBaseCss, /\\.robot-status\\{[^}]*background:#fff[^}]*color:#59685d/s,
+assert.match(homepageBaseCss, /\.robot-status\{[^}]*background:#fff[^}]*color:#59685d/s,
   "shared stylesheet baseline for the status badge must be present");
-assert.match(homepageBaseCss, /\\.robot-status\\{border-color:[^}]*color:#e0e8dd\\}/,
+assert.match(homepageBaseCss, /\.robot-status\{border-color:[^}]*color:#e0e8dd\}/,
   "the later shared rule that requires a scoped homepage override must remain detectable");
 
 const statusRule = homepagePolishCss.match(
-  /body:has\\(> \\.header \\.brand\\[href="#top"\\]\\) #workspace \\.robot-status\\s*\\{([^}]*)\\}/s
+  /body:has\(> \.header \.brand\[href="#top"\]\) #workspace \.robot-status\s*\{([^}]*)\}/s
 );
 assert.ok(statusRule, "homepage status badge must have a scoped contrast override");
-const foreground = statusRule[1].match(/color\\s*:\\s*(#[0-9a-f]{6})/i)?.[1];
-const background = statusRule[1].match(/background\\s*:\\s*(#[0-9a-f]{6})/i)?.[1];
+const foreground = statusRule[1].match(/color\s*:\s*(#[0-9a-f]{6})/i)?.[1];
+const background = statusRule[1].match(/background\s*:\s*(#[0-9a-f]{6})/i)?.[1];
 assert.ok(foreground && background, "status badge foreground and background colors must be explicit");
 
 function relativeLuminance(hex) {
@@ -177,7 +177,7 @@ assert.ok(contrastRatio >= 4.5,
   "assistant status badge text must meet WCAG AA 4.5:1 normal-text contrast");
 
 assert.match(homepagePolishCss,
-  /@media\\(max-width:760px\\)\\s*\\{[\\s\\S]*?body:has\\(> \\.header \\.brand\\[href="#top"\\]\\) #workspace \\.robot-status\\s*\\{[^}]*white-space:\\s*normal/s,
+  /@media\(max-width:760px\)\s*\{[\s\S]*?body:has\(> \.header \.brand\[href="#top"\]\) #workspace \.robot-status\s*\{[^}]*white-space:\s*normal/s,
   "assistant status badge must wrap rather than overflow on narrow screens");
 assert.ok(!homepageFinishCss.includes(".robot-status"),
   "the final institutional stylesheet must not override the homepage status badge fix");
