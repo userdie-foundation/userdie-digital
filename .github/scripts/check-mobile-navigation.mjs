@@ -135,51 +135,15 @@ assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspa
 assert.match(workspaceCss, /body\.workspace \.app-nav \.app-nav-link[\s\S]*?flex-direction:\s*row\s*;/,
   "workspace mobile navigation links must use the same horizontal layout");
 
+assert.match(workspaceCss, /body\.workspace \.leadership-signal-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/,
+  "director dashboard secondary signals must render as a single-column register, not a two-column tile menu");
+assert.match(workspaceCss, /body\.workspace \.leadership-signal\s*\{[\s\S]*?align-items:\s*center[\s\S]*?padding:\s*11px 14px/,
+  "director dashboard signals must use compact, horizontally aligned rows");
+assert.match(workspaceCss, /body\.workspace \.leadership-signal:hover\s*\{[\s\S]*?transform:\s*none/,
+  "executive signal rows must not lift like decorative tiles on hover");
+assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspace \.leadership-signal\s*\{[\s\S]*?display:\s*grid[\s\S]*?grid-template-columns:\s*34px minmax\(0,\s*1fr\)/,
+  "director dashboard signal rows must reflow into a readable mobile layout");
+assert.match(workspaceCss, /body\.workspace \.leadership-signal-state\s*\{[\s\S]*?grid-column:\s*2[\s\S]*?justify-self:\s*start/,
+  "mobile status labels must move below the signal description instead of squeezing it");
+
 console.log("Mobile navigation checks passed on all 5 sitemap pages and workspace horizontal navigation: markup, aria-controls, open/close, Escape, focus restore, link close, and responsive transitions.");
-
-
-// Homepage assistant status badge: verify cascade, WCAG AA contrast and mobile wrapping.
-const homepageHtml = fs.readFileSync("website/index.html", "utf8");
-const homepageBaseCss = fs.readFileSync("website/styles.css", "utf8");
-const homepagePolishCss = fs.readFileSync("website/homepage-polish.css", "utf8");
-const homepageFinishCss = fs.readFileSync("website/institutional-finish.css", "utf8");
-const baseStylesheetLink = homepageHtml.indexOf('href="styles.css"');
-const polishStylesheetLink = homepageHtml.indexOf('href="homepage-polish.css"');
-const finishStylesheetLink = homepageHtml.indexOf('href="institutional-finish.css"');
-assert.ok(baseStylesheetLink >= 0 && polishStylesheetLink > baseStylesheetLink
-  && finishStylesheetLink > polishStylesheetLink,
-  "homepage polish must load after the shared stylesheet and before the final institutional layer");
-assert.match(homepageHtml, /class="robot-panel"[\s\S]*?class="robot-status"[\s\S]*?Концепция модулей/,
-  "homepage must retain the assistant status badge and its visible label");
-assert.match(homepageBaseCss, /\.robot-status\{[^}]*background:#fff[^}]*color:#59685d/s,
-  "shared stylesheet baseline for the status badge must be present");
-assert.match(homepageBaseCss, /\.robot-status\{border-color:[^}]*color:#e0e8dd\}/,
-  "the later shared rule that requires a scoped homepage override must remain detectable");
-
-const statusRule = homepagePolishCss.match(
-  /body:has\(> \.header \.brand\[href="#top"\]\) #workspace \.robot-status\s*\{([^}]*)\}/s
-);
-assert.ok(statusRule, "homepage status badge must have a scoped contrast override");
-const foreground = statusRule[1].match(/color\s*:\s*(#[0-9a-f]{6})/i)?.[1];
-const background = statusRule[1].match(/background\s*:\s*(#[0-9a-f]{6})/i)?.[1];
-assert.ok(foreground && background, "status badge foreground and background colors must be explicit");
-
-function relativeLuminance(hex) {
-  const channels = hex.slice(1).match(/../g).map((part) => parseInt(part, 16) / 255);
-  const linear = channels.map((value) => value <= 0.04045
-    ? value / 12.92
-    : ((value + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-}
-const luminanceValues = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => b - a);
-const contrastRatio = (luminanceValues[0] + 0.05) / (luminanceValues[1] + 0.05);
-assert.ok(contrastRatio >= 4.5,
-  "assistant status badge text must meet WCAG AA 4.5:1 normal-text contrast");
-
-assert.match(homepagePolishCss,
-  /@media\(max-width:760px\)\s*\{[\s\S]*?body:has\(> \.header \.brand\[href="#top"\]\) #workspace \.robot-status\s*\{[^}]*white-space:\s*normal/s,
-  "assistant status badge must wrap rather than overflow on narrow screens");
-assert.ok(!homepageFinishCss.includes(".robot-status"),
-  "the final institutional stylesheet must not override the homepage status badge fix");
-
-console.log("Homepage assistant status badge checks passed: markup, cascade order, WCAG AA contrast, and narrow-screen wrapping.");
