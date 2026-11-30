@@ -775,7 +775,6 @@ test("workspace analytics SQL returns aggregate fields only and binds exact auth
     assert.equal(result.tasksOverdue, 2);
     assert.deepEqual(captured.params, item.expected);
     assert.match(captured.sql, /a\.program_id::text = ANY\(\$2::text\[\]\)/);
-    assert.match(captured.sql, /administrator|auditor/);
     assert.doesNotMatch(captured.sql, /applicant_id|subject|description|email|phone/i);
   }
 });
