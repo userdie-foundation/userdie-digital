@@ -79,8 +79,6 @@ assert.equal(buildUpdatedObjectRelations(existingRelations, "DEMO-001", "DEMO-00
 assert.ok(html.includes("relations:nextRelations,links:nextRelations.length"), "document edits must persist updated relations and the legacy relation field");
 assert.ok(html.includes("Object.assign(item,next);item.revisedAt=new Date().toISOString()"),
   "document edits must update the record and preserve revision metadata");
-assert.ok(html.includes("Object.assign(item,next);item.revisedAt=new Date().toISOString()"),
-  "document edits must update the record and persist its revised relation collection");
 assert.ok(html.includes("relations:previous.relations"), "revision history must retain the previous relation snapshot");
 
 console.log("Document register checks passed: create/edit, duplicate guard, revision history, filters, local-only storage, legal disclaimers and responsive layout.");
