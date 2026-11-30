@@ -508,3 +508,100 @@ body.workspace :where(button,input,select,textarea) {
     transition-duration: .01ms !important;
   }
 }
+
+/* Director workspace: replace the two-column module-tile feel with a concise
+   executive signal register. The KPI, analytics and calendar sections remain
+   the primary dashboard; these rows are secondary navigation with clear states. */
+body.workspace .leadership-pulse {
+  border-radius: 14px;
+  padding: clamp(17px, 2vw, 22px);
+}
+body.workspace .leadership-signal-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+body.workspace .leadership-signal {
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.68);
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+body.workspace .leadership-signal:hover {
+  transform: none;
+  border-color: rgba(182,154,92,.62);
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(23,60,43,.045);
+}
+body.workspace .leadership-signal-icon {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+body.workspace .leadership-signal-copy {
+  gap: 3px;
+}
+body.workspace .leadership-signal-copy strong {
+  font-size: 12px;
+}
+body.workspace .leadership-signal-copy small {
+  font-size: 10px;
+  line-height: 1.45;
+}
+body.workspace .leadership-signal-copy em {
+  margin-top: 1px;
+  font-size: 9px;
+}
+body.workspace .leadership-signal-state {
+  max-width: 170px;
+  padding: 6px 9px;
+  border: 1px solid #e2e7dc;
+  border-radius: 999px;
+  background: #f8faf5;
+  font-size: 8px;
+  line-height: 1.35;
+  white-space: normal;
+}
+body.workspace .leadership-signal-state.is-pending {
+  border-color: #e8dfc9;
+  background: #fbf8f0;
+}
+body.workspace .leadership-priority {
+  margin-top: 16px;
+  padding-top: 15px;
+}
+@media (max-width: 720px) {
+  body.workspace .leadership-pulse {
+    padding: 16px 13px;
+    border-radius: 12px;
+  }
+  body.workspace .leadership-signal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  body.workspace .leadership-signal {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 11px;
+    padding: 11px;
+  }
+  body.workspace .leadership-signal-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  body.workspace .leadership-signal-copy {
+    grid-column: 2;
+    min-width: 0;
+  }
+  body.workspace .leadership-signal-state {
+    grid-column: 2;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: 0;
+    text-align: left;
+  }
+}
