@@ -135,8 +135,18 @@ assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspa
 assert.match(workspaceCss, /body\.workspace \.app-nav \.app-nav-link[\s\S]*?flex-direction:\s*row\s*;/,
   "workspace mobile navigation links must use the same horizontal layout");
 
-console.log("Mobile navigation checks passed on all 5 sitemap pages and workspace horizontal navigation: markup, aria-controls, open/close, Escape, focus restore, link close, and responsive transitions.");
+assert.match(workspaceCss, /body\.workspace \.leadership-signal-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/,
+  "director dashboard secondary signals must render as a single-column register, not a two-column tile menu");
+assert.match(workspaceCss, /body\.workspace \.leadership-signal\s*\{[\s\S]*?align-items:\s*center[\s\S]*?padding:\s*11px 14px/,
+  "director dashboard signals must use compact, horizontally aligned rows");
+assert.match(workspaceCss, /body\.workspace \.leadership-signal:hover\s*\{[\s\S]*?transform:\s*none/,
+  "executive signal rows must not lift like decorative tiles on hover");
+assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspace \.leadership-signal\s*\{[\s\S]*?display:\s*grid[\s\S]*?grid-template-columns:\s*34px minmax\(0,\s*1fr\)/,
+  "director dashboard signal rows must reflow into a readable mobile layout");
+assert.match(workspaceCss, /body\.workspace \.leadership-signal-state\s*\{[\s\S]*?grid-column:\s*2[\s\S]*?justify-self:\s*start/,
+  "mobile status labels must move below the signal description instead of squeezing it");
 
+console.log("Mobile navigation checks passed on all 5 sitemap pages and workspace horizontal navigation: markup, aria-controls, open/close, Escape, focus restore, link close, and responsive transitions.");
 
 // Homepage assistant status badge: verify cascade, WCAG AA contrast and mobile wrapping.
 const homepageHtml = fs.readFileSync("website/index.html", "utf8");
