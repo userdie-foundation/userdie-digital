@@ -80,6 +80,7 @@ assert.ok(html.includes("relations:nextRelations,links:nextRelations.length"), "
 assert.ok(html.includes("Object.assign(item,next);item.revisedAt=new Date().toISOString()"),
   "document edits must update the record and preserve revision metadata");
 assert.ok(html.includes("Object.assign(item,next);item.revisedAt=new Date().toISOString()"),
-  "document edits must update the record without replacing its relation collection");
+  "document edits must update the record and persist its revised relation collection");
+assert.ok(html.includes("relations:previous.relations"), "revision history must retain the previous relation snapshot");
 
 console.log("Document register checks passed: create/edit, duplicate guard, revision history, filters, local-only storage, legal disclaimers and responsive layout.");
