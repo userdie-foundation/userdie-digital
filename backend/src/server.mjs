@@ -672,7 +672,7 @@ export function createPartnershipRepository(pool) {
   };
 }
 
-export function createServer({ pool, allowedOrigin, resolvePrincipal, authenticationService, recoveryService, recoveryRateLimiter, valuationProvider, pdfStorageDirectory, pdfFontRegularPath, pdfFontBoldPath, applicationRepository, programRepository, applicationWorkflowRepository, workspaceRepository, approvalRepository, partnershipRepository, privacyConsentLedgerEnabled = false } = {}) {
+export function createServer({ pool, allowedOrigin, resolvePrincipal, authenticationService, recoveryService, recoveryRateLimiter, valuationProvider, pdfStorageDirectory, pdfFontRegularPath, pdfFontBoldPath, applicationRepository, programRepository, applicationWorkflowRepository, workspaceRepository, approvalRepository, partnershipRepository, analyticsDisclosurePolicy, privacyConsentLedgerEnabled = false } = {}) {
   if (!pool || typeof pool.query !== "function") {
     throw new TypeError("A database pool with query() is required");
   }
@@ -1504,9 +1504,36 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
       if (!isAuthorized({ principal, permission: "analytics:read" })) {
         return sendJson(res, 403, { error: "analytics_access_denied" }, req.method);
       }
+      // Fail closed until governance approves and deploys a disclosure adapter
+      // that applies minimum-cell and complementary suppression to every output.
+      const policyReady = analyticsDisclosurePolicy?.approved === true &&
+        typeof analyticsDisclosurePolicy.version === "string" &&
+        analyticsDisclosurePolicy.version.trim().length > 0 &&
+        typeof analyticsDisclosurePolicy.calculationVersion === "string" &&
+        analyticsDisclosurePolicy.calculationVersion.trim().length > 0 &&
+        typeof analyticsDisclosurePolicy.kpiDefinitionVersion === "string" &&
+        analyticsDisclosurePolicy.kpiDefinitionVersion.trim().length > 0 &&
+        typeof analyticsDisclosurePolicy.apply === "function";
+      if (!policyReady) {
+        return sendJson(res, 503, { error: "analytics_disclosure_policy_unavailable" }, req.method);
+      }
       try {
-        const analytics = await workspace.getAnalytics(principal);
-        return sendJson(res, 200, { analytics }, req.method);
+        const rawAnalytics = await workspace.getAnalytics(principal);
+        const analytics = await analyticsDisclosurePolicy.apply(rawAnalytics);
+        if (!analytics || typeof analytics !== "object" || Array.isArray(analytics)) {
+          throw new TypeError("Analytics disclosure policy returned an invalid result");
+        }
+        return sendJson(res, 200, {
+          analytics,
+          metadata: {
+            asOf: rawAnalytics.generatedAt ?? null,
+            source: "PostgreSQL applications and application_tasks",
+            freshness: "query_time",
+            calculationVersion: analyticsDisclosurePolicy.calculationVersion,
+            kpiDefinitionVersion: analyticsDisclosurePolicy.kpiDefinitionVersion,
+            disclosurePolicyVersion: analyticsDisclosurePolicy.version,
+          },
+        }, req.method);
       } catch {
         return sendJson(res, 503, { error: "analytics_unavailable" }, req.method);
       }
