@@ -702,6 +702,14 @@ test("workspace analytics is restricted to global administrators, auditors and s
           programs: [{ programId: "program-a", programName: "Synthetic programme", count: 3 }],
           generatedAt: "2026-12-01T00:00:00.000Z",
         },
+        metadata: {
+          asOf: "2026-12-01T00:00:00.000Z",
+          source: "PostgreSQL applications and application_tasks",
+          freshness: "query_time",
+          calculationVersion: "test-calculation-v1",
+          kpiDefinitionVersion: "test-kpi-v1",
+          disclosurePolicyVersion: "test-policy-v1",
+        },
       });
       assert.equal(lookups, 1);
     }, {
@@ -717,6 +725,11 @@ test("workspace analytics is restricted to global administrators, auditors and s
           generatedAt: "2026-12-01T00:00:00.000Z",
         };
       } },
+      analyticsDisclosurePolicy: {
+        approved: true, version: "test-policy-v1",
+        calculationVersion: "test-calculation-v1", kpiDefinitionVersion: "test-kpi-v1",
+        apply: async (analytics) => analytics,
+      },
     });
   }
 
@@ -777,6 +790,19 @@ test("workspace analytics SQL returns aggregate fields only and binds exact auth
     assert.match(captured.sql, /a\.program_id::text = ANY\(\$2::text\[\]\)/);
     assert.doesNotMatch(captured.sql, /applicant_id|subject|description|email|phone/i);
   }
+});
+
+test("workspace analytics fails closed without an approved disclosure policy", async () => {
+  let lookups = 0;
+  await withServer(noDb, async (base) => {
+    const response = await fetch(base + "/api/v1/workspace/analytics");
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { error: "analytics_disclosure_policy_unavailable" });
+    assert.equal(lookups, 0);
+  }, {
+    resolvePrincipal: async () => identity("admin-1", "administrator"),
+    workspaceRepository: { async getAnalytics() { lookups += 1; return {}; } },
+  });
 });
 
 test("workspace analytics hides repository failures", async () => {
