@@ -1,6 +1,6 @@
 name: Backend checks
 
-# Ensure backend and PostgreSQL integration checks run for this pull request head.
+# Run backend and PostgreSQL integration checks on every pull request because this workflow is a required branch-protection status.
 
 on:
   push:
@@ -9,9 +9,6 @@ on:
       - "backend/**"
       - ".github/workflows/backend-checks.yml"
   pull_request:
-    paths:
-      - "backend/**"
-      - ".github/workflows/backend-checks.yml"
   workflow_dispatch:
 
 permissions:
