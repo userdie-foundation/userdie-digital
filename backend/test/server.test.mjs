@@ -783,16 +783,17 @@ test("workspace task queue never grants status updates outside assignment or exa
     createdAt: "2026-11-20T10:00:00.000Z",
   };
 
-  for (const principal of [
-    identity("worker-1", "case_worker"),
-    identity("manager-1", "program_manager", "program", "program-a"),
+  for (const { principal, expectedCapability } of [
+    { principal: identity("worker-1", "case_worker"), expectedCapability: false },
+    { principal: identity("manager-1", "program_manager", "program", "program-a"), expectedCapability: false },
+    { principal: identity("manager-2", "program_manager", "program", "program-b"), expectedCapability: true },
   ]) {
     await withServer(noDb, async (base) => {
       const response = await fetch(base + "/api/v1/workspace/tasks");
       assert.equal(response.status, 200);
       const body = await response.json();
       assert.equal(body.tasks.length, 1);
-      assert.equal(body.tasks[0].canUpdateStatus, false);
+      assert.equal(body.tasks[0].canUpdateStatus, expectedCapability);
       assert.equal("assignedTo" in body.tasks[0], false);
     }, {
       resolvePrincipal: async () => principal,
