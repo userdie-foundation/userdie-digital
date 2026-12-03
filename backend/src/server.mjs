@@ -460,6 +460,129 @@ export function createWorkspaceRepository(pool) {
         tasksOverdue: count(row.tasks_overdue),
       };
     },
+    async getAnalytics(principal) {
+      const grants = Array.isArray(principal?.grants) ? principal.grants : [];
+      const canReadAll = grants.some((grant) =>
+        grant && grant.scopeType === "global" &&
+        ["administrator", "auditor"].includes(grant.roleCode)
+      );
+      const programIds = [...new Set(grants
+        .filter((grant) => grant?.roleCode === "program_manager" &&
+          grant.scopeType === "program" && typeof grant.scopeId === "string")
+        .map((grant) => grant.scopeId))];
+
+      const result = await pool.query(
+        `WITH visible_applications AS (
+           SELECT a.id, a.status, a.created_at, a.due_at, a.program_id,
+                  p.name AS program_name
+           FROM applications a
+           JOIN programs p ON p.id = a.program_id
+           WHERE ($1::boolean OR a.program_id::text = ANY($2::text[]))
+         ),
+         visible_tasks AS (
+           SELECT t.status, t.due_at
+           FROM application_tasks t
+           JOIN visible_applications a ON a.id = t.application_id
+         ),
+         summary AS (
+           SELECT
+             count(*)::integer AS cases_total,
+             count(*) FILTER (
+               WHERE status NOT IN ('approved', 'rejected', 'withdrawn', 'completed')
+             )::integer AS cases_active,
+             count(*) FILTER (
+               WHERE due_at < now()
+                 AND status NOT IN ('approved', 'rejected', 'withdrawn', 'completed')
+             )::integer AS cases_overdue
+           FROM visible_applications
+         ),
+         status_counts AS (
+           SELECT COALESCE(
+             jsonb_agg(jsonb_build_object('status', status, 'count', total) ORDER BY status),
+             '[]'::jsonb
+           ) AS items
+           FROM (
+             SELECT status, count(*)::integer AS total
+             FROM visible_applications
+             GROUP BY status
+           ) grouped
+         ),
+         monthly_counts AS (
+           SELECT COALESCE(
+             jsonb_agg(jsonb_build_object('month', month, 'count', total) ORDER BY month),
+             '[]'::jsonb
+           ) AS items
+           FROM (
+             SELECT to_char(date_trunc('month', created_at), 'YYYY-MM') AS month,
+                    count(*)::integer AS total
+             FROM visible_applications
+             WHERE created_at >= date_trunc('month', now()) - interval '5 months'
+             GROUP BY date_trunc('month', created_at)
+           ) grouped
+         ),
+         program_counts AS (
+           SELECT COALESCE(
+             jsonb_agg(jsonb_build_object(
+               'programId', program_id, 'programName', program_name, 'count', total
+             ) ORDER BY total DESC, program_name),
+             '[]'::jsonb
+           ) AS items
+           FROM (
+             SELECT program_id, program_name, count(*)::integer AS total
+             FROM visible_applications
+             GROUP BY program_id, program_name
+             ORDER BY total DESC, program_name
+             LIMIT 10
+           ) grouped
+         ),
+         task_summary AS (
+           SELECT
+             count(*) FILTER (
+               WHERE status IN ('open', 'in_progress', 'blocked')
+             )::integer AS tasks_active,
+             count(*) FILTER (
+               WHERE due_at < now()
+                 AND status IN ('open', 'in_progress', 'blocked')
+             )::integer AS tasks_overdue
+           FROM visible_tasks
+         )
+         SELECT summary.*, task_summary.*,
+                status_counts.items AS statuses,
+                monthly_counts.items AS monthly_intake,
+                program_counts.items AS programs,
+                now() AS generated_at
+         FROM summary
+         CROSS JOIN task_summary
+         CROSS JOIN status_counts
+         CROSS JOIN monthly_counts
+         CROSS JOIN program_counts`,
+        [canReadAll, programIds],
+      );
+      const row = result.rows?.[0] ?? {};
+      const count = (value) => Number.isSafeInteger(Number(value)) && Number(value) >= 0
+        ? Number(value) : 0;
+      const safeRows = (value, fields) => Array.isArray(value)
+        ? value.filter((item) => item && typeof item === "object").map((item) => {
+          const output = {};
+          for (const field of fields) {
+            if (field === "count") output.count = count(item.count);
+            else if (typeof item[field] === "string") output[field] = item[field];
+          }
+          return output;
+        })
+        : [];
+      return {
+        casesTotal: count(row.cases_total),
+        casesActive: count(row.cases_active),
+        casesOverdue: count(row.cases_overdue),
+        tasksActive: count(row.tasks_active),
+        tasksOverdue: count(row.tasks_overdue),
+        statuses: safeRows(row.statuses, ["status", "count"]),
+        monthlyIntake: safeRows(row.monthly_intake, ["month", "count"]),
+        programs: safeRows(row.programs, ["programId", "programName", "count"]),
+        generatedAt: row.generated_at ?? null,
+      };
+    },
   };
 }
 
@@ -549,7 +672,7 @@ export function createPartnershipRepository(pool) {
   };
 }
 
-export function createServer({ pool, allowedOrigin, resolvePrincipal, authenticationService, recoveryService, recoveryRateLimiter, valuationProvider, pdfStorageDirectory, pdfFontRegularPath, pdfFontBoldPath, applicationRepository, programRepository, applicationWorkflowRepository, workspaceRepository, approvalRepository, partnershipRepository, privacyConsentLedgerEnabled = false } = {}) {
+export function createServer({ pool, allowedOrigin, resolvePrincipal, authenticationService, recoveryService, recoveryRateLimiter, valuationProvider, pdfStorageDirectory, pdfFontRegularPath, pdfFontBoldPath, applicationRepository, programRepository, applicationWorkflowRepository, workspaceRepository, approvalRepository, partnershipRepository, analyticsDisclosurePolicy, privacyConsentLedgerEnabled = false } = {}) {
   if (!pool || typeof pool.query !== "function") {
     throw new TypeError("A database pool with query() is required");
   }
@@ -1364,6 +1487,55 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
         return sendJson(res, 200, { summary }, req.method);
       } catch {
         return sendJson(res, 503, { error: "workspace_unavailable" }, req.method);
+      }
+    }
+
+    if (url.pathname === "/api/v1/workspace/analytics") {
+      if (typeof resolvePrincipal !== "function") {
+        return sendJson(res, 401, { error: "authentication_required" }, req.method);
+      }
+      let principal;
+      try { principal = await resolvePrincipal(req); } catch {
+        return sendJson(res, 401, { error: "authentication_required" }, req.method);
+      }
+      if (!isValidPrincipal(principal)) {
+        return sendJson(res, 401, { error: "authentication_required" }, req.method);
+      }
+      if (!isAuthorized({ principal, permission: "analytics:read" })) {
+        return sendJson(res, 403, { error: "analytics_access_denied" }, req.method);
+      }
+      // Fail closed until governance approves and deploys a disclosure adapter
+      // that applies minimum-cell and complementary suppression to every output.
+      const policyReady = analyticsDisclosurePolicy?.approved === true &&
+        typeof analyticsDisclosurePolicy.version === "string" &&
+        analyticsDisclosurePolicy.version.trim().length > 0 &&
+        typeof analyticsDisclosurePolicy.calculationVersion === "string" &&
+        analyticsDisclosurePolicy.calculationVersion.trim().length > 0 &&
+        typeof analyticsDisclosurePolicy.kpiDefinitionVersion === "string" &&
+        analyticsDisclosurePolicy.kpiDefinitionVersion.trim().length > 0 &&
+        typeof analyticsDisclosurePolicy.apply === "function";
+      if (!policyReady) {
+        return sendJson(res, 503, { error: "analytics_disclosure_policy_unavailable" }, req.method);
+      }
+      try {
+        const rawAnalytics = await workspace.getAnalytics(principal);
+        const analytics = await analyticsDisclosurePolicy.apply(rawAnalytics);
+        if (!analytics || typeof analytics !== "object" || Array.isArray(analytics)) {
+          throw new TypeError("Analytics disclosure policy returned an invalid result");
+        }
+        return sendJson(res, 200, {
+          analytics,
+          metadata: {
+            asOf: rawAnalytics.generatedAt ?? null,
+            source: "PostgreSQL applications and application_tasks",
+            freshness: "query_time",
+            calculationVersion: analyticsDisclosurePolicy.calculationVersion,
+            kpiDefinitionVersion: analyticsDisclosurePolicy.kpiDefinitionVersion,
+            disclosurePolicyVersion: analyticsDisclosurePolicy.version,
+          },
+        }, req.method);
+      } catch {
+        return sendJson(res, 503, { error: "analytics_unavailable" }, req.method);
       }
     }
 

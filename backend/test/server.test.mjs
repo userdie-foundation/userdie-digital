@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer as createHttpServer } from "node:http";
 import { once } from "node:events";
-import { createServer as createHandler } from "../src/server.mjs";
+import { createServer as createHandler, createWorkspaceRepository } from "../src/server.mjs";
 
 async function withServer(pool, run, options = {}) {
   const server = createHttpServer(createHandler({ pool, ...options }));
@@ -681,6 +681,140 @@ test("workspace summary SQL binds the authenticated principal and exact program 
   }
 });
 
+
+test("workspace analytics is restricted to global administrators, auditors and scoped program managers", async () => {
+  const allowed = [
+    identity("admin-1", "administrator"),
+    identity("auditor-1", "auditor"),
+    identity("manager-1", "program_manager", "program", "program-a"),
+  ];
+  for (const principal of allowed) {
+    let lookups = 0;
+    await withServer(noDb, async (base) => {
+      const response = await fetch(base + "/api/v1/workspace/analytics");
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), {
+        analytics: {
+          casesTotal: 3, casesActive: 2, casesOverdue: 1,
+          tasksActive: 4, tasksOverdue: 2,
+          statuses: [{ status: "submitted", count: 2 }],
+          monthlyIntake: [{ month: "2026-12", count: 3 }],
+          programs: [{ programId: "program-a", programName: "Synthetic programme", count: 3 }],
+          generatedAt: "2026-12-01T00:00:00.000Z",
+        },
+        metadata: {
+          asOf: "2026-12-01T00:00:00.000Z",
+          source: "PostgreSQL applications and application_tasks",
+          freshness: "query_time",
+          calculationVersion: "test-calculation-v1",
+          kpiDefinitionVersion: "test-kpi-v1",
+          disclosurePolicyVersion: "test-policy-v1",
+        },
+      });
+      assert.equal(lookups, 1);
+    }, {
+      resolvePrincipal: async () => principal,
+      workspaceRepository: { async getAnalytics() {
+        lookups += 1;
+        return {
+          casesTotal: 3, casesActive: 2, casesOverdue: 1,
+          tasksActive: 4, tasksOverdue: 2,
+          statuses: [{ status: "submitted", count: 2 }],
+          monthlyIntake: [{ month: "2026-12", count: 3 }],
+          programs: [{ programId: "program-a", programName: "Synthetic programme", count: 3 }],
+          generatedAt: "2026-12-01T00:00:00.000Z",
+        };
+      } },
+      analyticsDisclosurePolicy: {
+        approved: true, version: "test-policy-v1",
+        calculationVersion: "test-calculation-v1", kpiDefinitionVersion: "test-kpi-v1",
+        apply: async (analytics) => analytics,
+      },
+    });
+  }
+
+  for (const principal of [
+    identity("worker-1", "case_worker"),
+    identity("applicant-1", "applicant"),
+    identity("unscoped-manager", "program_manager"),
+  ]) {
+    let lookups = 0;
+    await withServer(noDb, async (base) => {
+      const response = await fetch(base + "/api/v1/workspace/analytics");
+      assert.equal(response.status, 403);
+      assert.deepEqual(await response.json(), { error: "analytics_access_denied" });
+      assert.equal(lookups, 0);
+    }, {
+      resolvePrincipal: async () => principal,
+      workspaceRepository: { async getAnalytics() { lookups += 1; return {}; } },
+    });
+  }
+});
+
+test("workspace analytics SQL returns aggregate fields only and binds exact authorized scope", async () => {
+  const cases = [
+    {
+      principal: identity("admin-uuid", "administrator"),
+      expected: [true, []],
+    },
+    {
+      principal: {
+        id: "manager-uuid", accountStatus: "active",
+        grants: [
+          grant("program_manager", "program", "program-a"),
+          grant("program_manager", "program", "program-b"),
+        ],
+      },
+      expected: [false, ["program-a", "program-b"]],
+    },
+  ];
+  for (const item of cases) {
+    let captured;
+    const repository = createWorkspaceRepository({
+      async query(sql, params) {
+        captured = { sql, params };
+        return { rows: [{
+          cases_total: "3", cases_active: "2", cases_overdue: "1",
+          tasks_active: "4", tasks_overdue: "2",
+          statuses: [{ status: "submitted", count: 2 }],
+          monthly_intake: [{ month: "2026-12", count: 3 }],
+          programs: [{ programId: "program-a", programName: "Synthetic programme", count: 3 }],
+          generated_at: "2026-12-01T00:00:00.000Z",
+        }] };
+      },
+    });
+    const result = await repository.getAnalytics(item.principal);
+    assert.equal(result.casesTotal, 3);
+    assert.equal(result.tasksOverdue, 2);
+    assert.deepEqual(captured.params, item.expected);
+    assert.match(captured.sql, /a\.program_id::text = ANY\(\$2::text\[\]\)/);
+    assert.doesNotMatch(captured.sql, /applicant_id|subject|description|email|phone/i);
+  }
+});
+
+test("workspace analytics fails closed without an approved disclosure policy", async () => {
+  let lookups = 0;
+  await withServer(noDb, async (base) => {
+    const response = await fetch(base + "/api/v1/workspace/analytics");
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { error: "analytics_disclosure_policy_unavailable" });
+    assert.equal(lookups, 0);
+  }, {
+    resolvePrincipal: async () => identity("admin-1", "administrator"),
+    workspaceRepository: { async getAnalytics() { lookups += 1; return {}; } },
+  });
+});
+
+test("workspace analytics hides repository failures", async () => {
+  await withServer(noDb, async (base) => {
+    const response = await fetch(base + "/api/v1/workspace/analytics");
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { error: "analytics_unavailable" });
+  }, {
+    resolvePrincipal: async () => identity("admin-1", "administrator"),
+    workspaceRepository: { async getAnalytics() { throw new Error("private database detail"); } },
+  });
+});
 
 test("workspace task queue requires authentication and an authorized staff role", async () => {
   let taskLookups = 0;

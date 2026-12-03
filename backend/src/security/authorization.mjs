@@ -96,7 +96,13 @@ export function isAuthorized({ principal, permission, resource = {} } = {}) {
       return (
         hasGrant(principal, "administrator", "global") ||
         hasGrant(principal, "auditor", "global") ||
-        hasProgramGrant(principal, "program_manager", resource.programId)
+        (typeof resource.programId === "string"
+          ? hasProgramGrant(principal, "program_manager", resource.programId)
+          : principal.grants.some((grant) =>
+            grant?.roleCode === "program_manager" &&
+            grant.scopeType === "program" &&
+            typeof grant.scopeId === "string"
+          ))
       );
 
     case "approvals:detail:read":
