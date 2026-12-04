@@ -30,8 +30,7 @@
     ".ud-server-task-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}",
     ".ud-server-task-actions button{min-height:32px;padding:0 10px;border:1px solid #55764f;border-radius:4px;background:#fff;color:#31583d;font:700 9px DM Sans,sans-serif;cursor:pointer}",
     ".ud-server-task-actions button:disabled{opacity:.55;cursor:wait}",
-    "@media(max-width:620px){.ud-server-task-panel{padding:14px}.ud-server-task-head{flex-direction:column}}",
-    "@media(max-width:620px){.ud-api-panel{padding:15px}.ud-api-form{grid-template-columns:1fr}.ud-api-form .wide{grid-column:auto}.ud-api-head{flex-direction:column}}"
+    "@media(max-width:620px){.ud-server-task-panel{padding:14px}.ud-server-task-head{flex-direction:column}}"
   ].join("");
   document.head.appendChild(style);
   const panel = document.createElement("section");
@@ -99,7 +98,7 @@
       taskFeedback("Сервер подтвердил изменение статуса задачи.");
     }catch(error){
       taskState("ИЗМЕНЕНИЕ НЕ ВЫПОЛНЕНО");taskFeedback(explain(error),true);
-    }finally{setBusy(false);}
+    }finally{setBusy(false);if(button.isConnected)button.disabled=false;}
   };
   const refreshWorkspaceTasks = async () => {
     const refreshButton=taskPanel.querySelector("#ud-server-task-refresh");
