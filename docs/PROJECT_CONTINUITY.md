@@ -1306,7 +1306,8 @@ P2 backend: добавить fail-closed permissions для партнёрски
 - При пустом `userdie-api-origin` интерфейс остаётся в отключённом режиме и не выполняет запросы к API.
 - На исходном head `60a7b86e07ae6d8b3e985ed19217f153f79a24c1` PR checks завершились успешно: Backend checks, USERDIE Security Guard, Public repository security check и Website quality gate.
 - При дополнительном аудите обнаружено, что кнопка сохранения статуса оставалась заблокированной после неуспешного PATCH. Исправление внесено отдельным commit `69770233f24fcdb2cb7762910e4dc3b81f90370b`: кнопка повторно активируется, если элемент остаётся в DOM. Удалено дублирование одного мобильного CSS-правила.
-- Важно: проверки на новом head после исправления должны быть получены отдельно. До их завершения PR остаётся Draft и не считается готовым к объединению.
+- После исправления на актуальном head `69770233f24fcdb2cb7762910e4dc3b81f90370b` все четыре workflow завершились `success`: Backend checks (run #558), USERDIE Security Guard (run #1327), Public repository security check (run #1008), Website quality gate (run #688). Проверены и jobs: JS syntax, automated tests, production container build, container smoke test, secret scan, CodeQL analysis, HTML/accessibility baseline, mobile navigation behavior, document register metadata workflow и visual assets validation — все `success`.
+- PR #107 по-прежнему открыт в Draft. Успешный CI подтверждает проверки кода на этом commit, но не ручную приёмку на физических устройствах, production API, backend deployment или работу с реальными данными PostgreSQL.
 - PR #107 не подтверждает подключение production API, backend deployment или фактические данные PostgreSQL.
 
 ### 7.4. PR #100 — аналитика руководителя
@@ -1319,9 +1320,9 @@ P2 backend: добавить fail-closed permissions для партнёрски
 
 ### 7.5. Следующие действия
 
-1. Дождаться и проверить все обязательные CI runs на актуальном head PR #107. При любом fail — изучить конкретный job/log, исправить причину и повторить проверку.
+1. CI PR #107 на актуальном head `69770233f24fcdb2cb7762910e4dc3b81f90370b` проверен: все четыре workflow и все перечисленные jobs завершились `success`.
 2. После успешного CI выполнить ручную проверку мобильного и настольного интерфейса в доступной среде; отдельно подтвердить, что API-origin не задан и сетевые запросы не выполняются в демо-конфигурации.
-3. Обновить этот документ новым commit только после получения фактических результатов проверок.
+3. Зафиксировать итог CI в этом документе отдельным commit; после commit повторно проверить CI PR #108.
 4. Отдельно провести аудит публичного сайта и GitHub Pages deploy; не считать merge или CI доказательством публикации.
 5. Сохранить governance hold PR #100 до выполнения всех перечисленных условий.
 
