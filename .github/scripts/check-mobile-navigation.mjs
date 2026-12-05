@@ -87,7 +87,7 @@ for (const page of publicPages) {
   const html = fs.readFileSync(page, "utf8");
   const buttons = [...html.matchAll(/<button\b[^>]*class=["'][^"']*\bmenu-toggle\b[^"']*["'][^>]*>/gi)];
   const navs = [...html.matchAll(/<nav\b[^>]*id=["']primary-navigation["'][^>]*>/gi)];
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)]
     .map((match) => match[1])
     .filter((source) => source.includes('querySelector(".menu-toggle")'));
 
@@ -277,7 +277,7 @@ for (const page of prototypePages) {
   const html = fs.readFileSync(page, "utf8");
   const buttons = [...html.matchAll(/<button\b[^>]*class=["'][^"']*\bprototype-menu-toggle\b[^"']*["'][^>]*>/gi)];
   const navs = [...html.matchAll(/<nav\b[^>]*id=["']prototype-navigation["'][^>]*>/gi)];
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)]
     .map((match) => match[1])
     .filter((source) => source.includes("prototype-menu-toggle"));
 
