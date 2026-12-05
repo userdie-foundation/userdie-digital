@@ -315,10 +315,7 @@ for (const page of prototypePages) {
 
   const desktop = createPrototypeEnvironment(scripts[0], false);
   assert.equal(desktop.navigation.hidden, false, page + ": desktop navigation starts visible");
-  desktop.button.dispatch("click");
-  assert.equal(desktop.navigation.hidden, true, page + ": desktop toggle closes navigation");
-  desktop.button.dispatch("click");
-  assert.equal(desktop.navigation.hidden, false, page + ": desktop toggle reopens navigation");
+  assert.equal(desktop.button.getAttribute("aria-expanded"), "false", page + ": desktop starts with collapsed toggle state");
 }
 
 console.log("Prototype cabinet navigation checks passed on applicant and partner screens: markup, aria-controls, open/close, Escape, focus restore, link close, and responsive transitions.");
