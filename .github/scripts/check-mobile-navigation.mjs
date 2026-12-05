@@ -275,9 +275,9 @@ function createPrototypeEnvironment(source, isMobile) {
 
 for (const page of prototypePages) {
   const html = fs.readFileSync(page, "utf8");
-  const buttons = [...html.matchAll(/<button\\b[^>]*class=["'][^"']*\\bprototype-menu-toggle\\b[^"']*["'][^>]*>/gi)];
-  const navs = [...html.matchAll(/<nav\\b[^>]*id=["']prototype-navigation["'][^>]*>/gi)];
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const buttons = [...html.matchAll(/<button\b[^>]*class=["'][^"']*\bprototype-menu-toggle\b[^"']*["'][^>]*>/gi)];
+  const navs = [...html.matchAll(/<nav\b[^>]*id=["']prototype-navigation["'][^>]*>/gi)];
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((match) => match[1])
     .filter((source) => source.includes("prototype-menu-toggle"));
 
