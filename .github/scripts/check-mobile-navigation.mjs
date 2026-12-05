@@ -253,7 +253,7 @@ function createPrototypeEnvironment(source, isMobile) {
   };
   const document = {
     querySelector(selector) {
-      return selector === ".header" ? header : null;
+      return ({ ".header": header, ".prototype-menu-toggle": button })[selector] ?? null;
     },
     getElementById(id) {
       return id === "prototype-navigation" ? navigation : null;
