@@ -193,3 +193,132 @@ assert.ok(!homepageFinishCss.includes(".robot-status"),
   "the final institutional stylesheet must not override the homepage status badge fix");
 
 console.log("Homepage assistant status badge checks passed: markup, cascade order, WCAG AA contrast, and narrow-screen wrapping.");
+
+
+// Prototype cabinet navigation uses a separate controller and must be covered
+// independently from the public-site primary-navigation implementation.
+const prototypePages = [
+  "website/prototype/applicant-cabinet.html",
+  "website/prototype/partner-space.html"
+];
+
+class PrototypeElement {
+  constructor() {
+    this.attributes = new Map();
+    this.listeners = new Map();
+    this.hidden = false;
+    this.focused = false;
+    this.classes = new Set();
+    this.classList = {
+      add: (name) => this.classes.add(name),
+      toggle: (name, force) => {
+        const enabled = force === undefined ? !this.classes.has(name) : Boolean(force);
+        if (enabled) this.classes.add(name);
+        else this.classes.delete(name);
+        return enabled;
+      }
+    };
+  }
+  setAttribute(name, value) { this.attributes.set(name, String(value)); }
+  getAttribute(name) { return this.attributes.get(name) ?? null; }
+  removeAttribute(name) { this.attributes.delete(name); }
+  addEventListener(name, callback) {
+    const list = this.listeners.get(name) ?? [];
+    list.push(callback);
+    this.listeners.set(name, list);
+  }
+  dispatch(name, event = {}) {
+    for (const callback of this.listeners.get(name) ?? []) callback(event);
+  }
+  focus() { this.focused = true; }
+}
+
+function createPrototypeEnvironment(source, isMobile) {
+  const header = new PrototypeElement();
+  const button = new PrototypeElement();
+  const navigation = new PrototypeElement();
+  const documentListeners = new Map();
+  const mediaListeners = new Map();
+  const media = {
+    matches: isMobile,
+    addEventListener(name, callback) {
+      const list = mediaListeners.get(name) ?? [];
+      list.push(callback);
+      mediaListeners.set(name, list);
+    },
+    change(next) {
+      media.matches = next;
+      for (const callback of mediaListeners.get("change") ?? []) callback({ matches: next });
+    }
+  };
+  const document = {
+    querySelector(selector) {
+      return selector === ".header" ? header : null;
+    },
+    getElementById(id) {
+      return id === "prototype-navigation" ? navigation : null;
+    },
+    querySelectorAll() { return []; },
+    addEventListener(name, callback) {
+      const list = documentListeners.get(name) ?? [];
+      list.push(callback);
+      documentListeners.set(name, list);
+    },
+    dispatch(name, event = {}) {
+      for (const callback of documentListeners.get(name) ?? []) callback(event);
+    }
+  };
+  const window = { matchMedia: () => media };
+  vm.runInNewContext(source, { document, window });
+  return { header, button, navigation, document, media };
+}
+
+for (const page of prototypePages) {
+  const html = fs.readFileSync(page, "utf8");
+  const buttons = [...html.matchAll(/<button\\b[^>]*class=["'][^"']*\\bprototype-menu-toggle\\b[^"']*["'][^>]*>/gi)];
+  const navs = [...html.matchAll(/<nav\\b[^>]*id=["']prototype-navigation["'][^>]*>/gi)];
+  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map((match) => match[1])
+    .filter((source) => source.includes("prototype-menu-toggle"));
+
+  assert.equal(buttons.length, 1, page + ": expected one prototype menu toggle");
+  assert.equal(navs.length, 1, page + ": expected one prototype navigation");
+  assert.match(buttons[0][0], /aria-controls=["']prototype-navigation["']/, page + ": aria-controls must target prototype navigation");
+  assert.equal(scripts.length, 1, page + ": expected one prototype navigation controller");
+
+  const mobile = createPrototypeEnvironment(scripts[0], true);
+  assert.equal(mobile.header.classes.has("prototype-menu-enhanced"), true, page + ": enhancement class is applied");
+  assert.equal(mobile.navigation.hidden, true, page + ": mobile navigation starts collapsed");
+  assert.equal(mobile.button.getAttribute("aria-expanded"), "false", page + ": initial aria-expanded is false");
+
+  mobile.button.dispatch("click");
+  assert.equal(mobile.navigation.hidden, false, page + ": toggle opens mobile navigation");
+  assert.equal(mobile.button.getAttribute("aria-expanded"), "true", page + ": opening updates aria-expanded");
+
+  mobile.document.dispatch("keydown", { key: "Escape" });
+  assert.equal(mobile.navigation.hidden, true, page + ": Escape closes mobile navigation");
+  assert.equal(mobile.button.getAttribute("aria-expanded"), "false", page + ": Escape resets aria-expanded");
+  assert.equal(mobile.button.focused, true, page + ": Escape restores focus to the menu button");
+
+  mobile.button.dispatch("click");
+  mobile.navigation.dispatch("click", {
+    target: { closest: (selector) => selector === "a" ? {} : null }
+  });
+  assert.equal(mobile.navigation.hidden, true, page + ": selecting a link closes the menu");
+
+  mobile.media.change(false);
+  assert.equal(mobile.navigation.hidden, false, page + ": desktop navigation remains visible");
+  assert.equal(mobile.button.getAttribute("aria-expanded"), "false", page + ": desktop resets expanded state");
+
+  mobile.media.change(true);
+  assert.equal(mobile.navigation.hidden, true, page + ": returning to mobile collapses navigation");
+
+  const desktop = createPrototypeEnvironment(scripts[0], false);
+  assert.equal(desktop.navigation.hidden, false, page + ": desktop navigation starts visible");
+  desktop.button.dispatch("click");
+  assert.equal(desktop.navigation.hidden, true, page + ": desktop toggle closes navigation");
+  desktop.button.dispatch("click");
+  assert.equal(desktop.navigation.hidden, false, page + ": desktop toggle reopens navigation");
+}
+
+console.log("Prototype cabinet navigation checks passed on applicant and partner screens: markup, aria-controls, open/close, Escape, focus restore, link close, and responsive transitions.");
