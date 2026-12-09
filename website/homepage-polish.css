@@ -118,7 +118,7 @@ body:has(> .header .brand[href="#top"]) :where(a,button):focus-visible{
 @media(max-width:680px){
   body:has(> .header .brand[href="#top"]) .header-inner{padding-block:10px}
   body:has(> .header .brand[href="#top"]) .primary-navigation a{
-    min-height:38px;padding:8px 11px;border:1px solid var(--ud-home-line);
+    min-height:44px;padding:10px 11px;border:1px solid var(--ud-home-line);
     border-radius:999px;background:#fffefa;font-size:11px;
   }
   body:has(> .header .brand[href="#top"]) .primary-navigation a:after{display:none}
