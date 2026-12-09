@@ -391,3 +391,14 @@ body:has(> .header .brand[href="#top"]) .hero-film-visual figcaption{
 @media(max-width:760px){
   body:has(> .header .brand[href="#top"]) .hero-film-visual{width:100%;max-width:560px;min-height:0}
 }
+
+
+/* Make the illustrative status of stock imagery visible, not only available to assistive technology. */
+.image-disclosure{
+  display:block;
+  margin:0 0 7px;
+  color:#8a6d35;
+  font:800 9px/1.35 Manrope,sans-serif;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
