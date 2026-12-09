@@ -649,6 +649,173 @@ body.workspace .page-view h3,body.workspace .workspace-notice strong{
     white-space: normal;
   }
 }
+
+/* Director overview: give the leadership panel a clear, responsive visual hierarchy. */
+body.workspace .leadership-pulse {
+  margin: 0 0 22px;
+  padding: 22px;
+  border: 1px solid var(--app-line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #fffefa, #f5f7ef);
+  box-shadow: 0 8px 24px rgba(32,55,43,.045);
+}
+body.workspace .leadership-pulse-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+body.workspace .leadership-pulse-head h2 {
+  margin: 0;
+  color: var(--app-text);
+  font: 700 17px Manrope, sans-serif;
+}
+body.workspace .leadership-pulse-head p:not(.eyebrow) {
+  margin: 6px 0 0;
+  color: var(--app-muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+body.workspace .leadership-demo-state {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #d9e2ce;
+  border-radius: 4px;
+  background: #f1f5e9;
+  color: #617a50;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+body.workspace .leadership-signal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+body.workspace .leadership-signal {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 11px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e2e7dc;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+body.workspace .leadership-signal:hover {
+  border-color: #a7b99a;
+  background: #fbfcf8;
+  transform: translateY(-1px);
+}
+body.workspace .leadership-signal:focus-visible {
+  outline: 3px solid #6b8c54;
+  outline-offset: 3px;
+}
+body.workspace .leadership-signal-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: #edf2e6;
+  color: #456447;
+  font-size: 17px;
+}
+body.workspace .leadership-signal-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+body.workspace .leadership-signal-copy strong {
+  color: #294833;
+  font: 700 11px Manrope, sans-serif;
+}
+body.workspace .leadership-signal-copy small {
+  color: var(--app-muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+body.workspace .leadership-signal-copy em {
+  color: #55764f;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+}
+body.workspace .leadership-signal-state {
+  align-self: start;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: #f0eadb;
+  color: #826d48;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+body.workspace .leadership-signal-state.is-pending {
+  background: #f2eee6;
+  color: #78684e;
+}
+body.workspace .leadership-priority {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) minmax(0, 1.6fr);
+  gap: 18px;
+  margin-top: 14px;
+  padding: 15px;
+  border: 1px solid #e2e7dc;
+  border-radius: 6px;
+  background: #f8faf5;
+}
+body.workspace .leadership-priority > div > strong {
+  display: block;
+  color: #294833;
+  font: 700 11px/1.55 Manrope, sans-serif;
+}
+body.workspace .leadership-priority ol {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.workspace .leadership-priority li {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  color: #58685a;
+  font-size: 10px;
+  line-height: 1.55;
+}
+body.workspace .leadership-priority li span {
+  color: #8a7042;
+  font-size: 9px;
+  font-weight: 800;
+}
+@media (max-width: 720px) {
+  body.workspace .leadership-pulse { padding: 16px; }
+  body.workspace .leadership-pulse-head { flex-direction: column; gap: 9px; }
+  body.workspace .leadership-signal-grid { grid-template-columns: 1fr; }
+  body.workspace .leadership-priority { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 390px) {
+  body.workspace .leadership-signal {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px;
+  }
+  body.workspace .leadership-signal-icon { width: 34px; height: 34px; }
+  body.workspace .leadership-signal-state { grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.workspace .leadership-signal { transition: none; }
+  body.workspace .leadership-signal:hover { transform: none; }
+}
 </style>
 <link rel="stylesheet" href="mobile-a11y.css">
 <link rel="stylesheet" href="workspace-visual-refinement.css">
