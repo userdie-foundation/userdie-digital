@@ -92,7 +92,7 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <label for="ad-priority" class="skip-link">Фильтр приоритета</label><select class="ad-select" id="ad-priority"><option value="all">Все приоритеты</option><option value="high">Высокий приоритет</option><option value="normal">Обычный приоритет</option></select>
 <button class="ad-button" id="ad-reset" type="button">Сбросить фильтры</button><span class="ad-period" id="ad-period">Период демо-выборки: 18–31 октября 2026 · срез на 31.10.2026</span>
 </div>
-<section class="ad-kpis" aria-label="Ключевые показатели">
+<section class="ad-kpis" aria-label="Ключевые показатели" aria-live="polite" aria-atomic="true">
 <article class="ad-card"><span>Обращений в выборке</span><strong id="kpi-total">8</strong><small>Условные записи · всего</small></article>
 <article class="ad-card"><span>Открытые дела</span><strong id="kpi-open">6</strong><small>Не имеют статуса закрытия</small></article>
 <article class="ad-card"><span>Высокий приоритет</span><strong id="kpi-high">3</strong><small>Требуют повышенного внимания</small></article>
@@ -110,7 +110,7 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <section class="ad-panel"><div class="ad-panel-head"><div><h2>Контроль сроков</h2><p>Состояние контрольных дат открытых записей на контрольную дату демо-среза</p></div><span class="ad-tag">КАЛЕНДАРНЫЙ КОНТРОЛЬ</span></div><div class="ad-list" id="ad-deadlines"></div></section>
 <section class="ad-panel"><div class="ad-panel-head"><div><h2>Нагрузка по функциональным ролям</h2><p>Количество активных дел по роли на дату демо-среза; не оценка трудозатрат</p></div></div><div class="ad-bars" id="ad-owner-bars"></div></section>
 <section class="ad-panel"><div class="ad-panel-head"><div><h2>Контроль качества данных</h2><p>Проверка заполненности обязательных атрибутов в демонстрационном наборе</p></div></div><div class="ad-quality" id="ad-quality"></div></section>
-<section class="ad-panel"><div class="ad-panel-head"><div><h2>Управленческие сигналы</h2><p>Наблюдения по текущему макету, а не рекомендации по реальным делам</p></div></div><div class="ad-list" id="ad-signals"></div></section>
+<section class="ad-panel"><div class="ad-panel-head"><div><h2>Управленческие сигналы</h2><p>Наблюдения по текущему макету, а не рекомендации по реальным делам</p></div></div><div class="ad-list" id="ad-signals" aria-live="polite" aria-atomic="true"></div></section>
 <div class="ad-method"><strong>Методика и ограничения.</strong> Единица учёта — одна строка реестра. Открытое дело — запись, статус которой не равен «Закрыто» и «Решение принято». Высокий приоритет учитывается по явной отметке в реестре. Нагрузка — количество активных дел по роли на дату среза, а не оценка трудозатрат. Индикатор истёкшей контрольной даты в этой демонстрационной версии рассчитывается календарно на фиксированную дату 31.10.2026: у открытой записи дата указана раньше даты среза. Это не подтверждает нарушение SLA и не учитывает допустимые приостановки. Показатели не меняются от даты на устройстве. Это не расчёт SLA: рабочие дни, переносы сроков и официальные регламенты не подключены. До интеграции показатели не использовать для кадровых или финансовых решений.</div>
 </div>
 </div>
