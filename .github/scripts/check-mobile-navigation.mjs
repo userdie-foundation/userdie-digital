@@ -129,6 +129,28 @@ for (const page of publicPages) {
   assert.equal(desktop.navigation.hidden, false, page + ": desktop resize keeps navigation visible");
 }
 
+// The platform map must use the collapsible-menu CSS contract. A class mismatch
+// previously left all 13 navigation links visible on narrow screens despite the
+// controller setting the native hidden attribute.
+const platformHtml = fs.readFileSync("website/prototype/platform.html", "utf8");
+const platformCss = fs.readFileSync("website/prototype/styles.css", "utf8");
+assert.ok(platformHtml.includes('<body class="platform-page prototype-menu-enhanced">'),
+  "platform map must enable the responsive prototype navigation styles");
+assert.ok(platformHtml.includes('class="menu-toggle prototype-menu-toggle"'),
+  "platform menu button must use the shared prototype toggle styling");
+assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation[hidden]{display:none}"),
+  "collapsed platform navigation must remain hidden on mobile");
+assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation{"),
+  "platform navigation must receive the responsive menu layout");
+const navStart = platformHtml.indexOf('<nav id="primary-navigation"');
+const navEnd = platformHtml.indexOf("</nav>", navStart);
+const primaryNavigation = navStart >= 0 && navEnd > navStart ? platformHtml.slice(navStart, navEnd) : "";
+assert.equal((primaryNavigation.match(/<a /g) ?? []).length, 5,
+  "platform primary navigation must stay focused on five user-facing destinations");
+assert.ok(platformHtml.includes('id="directory"'),
+  "the full technical module directory must remain directly reachable from the compact navigation");
+console.log("Platform map mobile navigation contract passed: collapsed state, shared toggle styling and responsive menu CSS.");
+
 const workspaceCss = fs.readFileSync("website/prototype/workspace-visual-refinement.css", "utf8");
 assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspace \.app-nav button,[\s\S]*?flex-direction:\s*row\s*;/,
   "workspace mobile navigation must keep each icon and label on a horizontal row");
