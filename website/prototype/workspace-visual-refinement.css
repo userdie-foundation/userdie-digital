@@ -605,3 +605,56 @@ body.workspace .leadership-priority {
     text-align: left;
   }
 }
+
+
+/* Mobile workspace navigation: keep the module catalogue available without
+   forcing the full list into the first screen on phones. Desktop stays expanded. */
+body.workspace .app-sidebar-menu > summary {
+  display: none;
+}
+body.workspace .app-sidebar-menu:not([open]) > :not(summary) {
+  display: block;
+}
+@media (max-width: 720px) {
+  body.workspace .app-sidebar-menu {
+    margin: 0 0 12px;
+    border: 1px solid var(--app-line);
+    border-radius: 10px;
+    background: rgba(255,255,255,.72);
+  }
+  body.workspace .app-sidebar-menu > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 14px;
+    color: var(--app-green-deep);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+  }
+  body.workspace .app-sidebar-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  body.workspace .app-sidebar-menu[open] > summary {
+    border-bottom: 1px solid var(--app-line);
+  }
+  body.workspace .app-sidebar-menu[open] > summary span {
+    transform: rotate(180deg);
+  }
+  body.workspace .app-sidebar-menu:not([open]) > :not(summary) {
+    display: none;
+  }
+  body.workspace .app-sidebar-menu[open] > :not(summary) {
+    display: block;
+    padding-inline: 12px;
+  }
+  body.workspace .app-sidebar-menu .sidebar-caption {
+    padding-top: 12px;
+  }
+  body.workspace .app-sidebar-menu .app-nav {
+    margin-bottom: 12px;
+  }
+}
