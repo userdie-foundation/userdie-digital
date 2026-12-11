@@ -134,13 +134,13 @@ for (const page of publicPages) {
 // controller setting the native hidden attribute.
 const platformHtml = fs.readFileSync("website/prototype/platform.html", "utf8");
 const platformCss = fs.readFileSync("website/prototype/styles.css", "utf8");
-assert.match(platformHtml, /<body class="[^"]*\\bprototype-menu-enhanced\\b/,
+assert.ok(platformHtml.includes('<body class="platform-page prototype-menu-enhanced">'),
   "platform map must enable the responsive prototype navigation styles");
-assert.match(platformHtml, /class="[^"]*\\bmenu-toggle\\b[^"]*\\bprototype-menu-toggle\\b/,
+assert.ok(platformHtml.includes('class="menu-toggle prototype-menu-toggle"'),
   "platform menu button must use the shared prototype toggle styling");
-assert.match(platformCss, /\\.prototype-menu-enhanced \\.primary-navigation\\[hidden\\]\\s*\\{\\s*display:\\s*none\\s*\\}/,
+assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation[hidden]{display:none}"),
   "collapsed platform navigation must remain hidden on mobile");
-assert.match(platformCss, /\\.prototype-menu-enhanced \\.primary-navigation\\s*\\{/,
+assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation{"),
   "platform navigation must receive the responsive menu layout");
 console.log("Platform map mobile navigation contract passed: collapsed state, shared toggle styling and responsive menu CSS.");
 
