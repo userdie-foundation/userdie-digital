@@ -649,6 +649,8 @@ body.workspace .page-view h3,body.workspace .workspace-notice strong{
     white-space: normal;
   }
 }
+/* The navigation controls set explicit display values, so enforce the HTML hidden state for search filtering. */
+.app-nav > [hidden] { display: none !important; }
 </style>
 <link rel="stylesheet" href="mobile-a11y.css">
 <link rel="stylesheet" href="workspace-visual-refinement.css">
