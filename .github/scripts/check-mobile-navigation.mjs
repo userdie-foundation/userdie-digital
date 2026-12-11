@@ -142,6 +142,11 @@ assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation[hid
   "collapsed platform navigation must remain hidden on mobile");
 assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation{"),
   "platform navigation must receive the responsive menu layout");
+const primaryNavigation = platformHtml.match(/<nav id="primary-navigation"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
+assert.equal([...primaryNavigation.matchAll(/<a\\b/g)].length, 5,
+  "platform primary navigation must stay focused on five user-facing destinations");
+assert.ok(platformHtml.includes('id="directory"'),
+  "the full technical module directory must remain directly reachable from the compact navigation");
 console.log("Platform map mobile navigation contract passed: collapsed state, shared toggle styling and responsive menu CSS.");
 
 const workspaceCss = fs.readFileSync("website/prototype/workspace-visual-refinement.css", "utf8");
