@@ -129,6 +129,21 @@ for (const page of publicPages) {
   assert.equal(desktop.navigation.hidden, false, page + ": desktop resize keeps navigation visible");
 }
 
+// The platform map must use the collapsible-menu CSS contract. A class mismatch
+// previously left all 13 navigation links visible on narrow screens despite the
+// controller setting the native hidden attribute.
+const platformHtml = fs.readFileSync("website/prototype/platform.html", "utf8");
+const platformCss = fs.readFileSync("website/prototype/styles.css", "utf8");
+assert.match(platformHtml, /<body class="[^"]*\\bprototype-menu-enhanced\\b/,
+  "platform map must enable the responsive prototype navigation styles");
+assert.match(platformHtml, /class="[^"]*\\bmenu-toggle\\b[^"]*\\bprototype-menu-toggle\\b/,
+  "platform menu button must use the shared prototype toggle styling");
+assert.match(platformCss, /\\.prototype-menu-enhanced \\.primary-navigation\\[hidden\\]\\s*\\{\\s*display:\\s*none\\s*\\}/,
+  "collapsed platform navigation must remain hidden on mobile");
+assert.match(platformCss, /\\.prototype-menu-enhanced \\.primary-navigation\\s*\\{/,
+  "platform navigation must receive the responsive menu layout");
+console.log("Platform map mobile navigation contract passed: collapsed state, shared toggle styling and responsive menu CSS.");
+
 const workspaceCss = fs.readFileSync("website/prototype/workspace-visual-refinement.css", "utf8");
 assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspace \.app-nav button,[\s\S]*?flex-direction:\s*row\s*;/,
   "workspace mobile navigation must keep each icon and label on a horizontal row");
