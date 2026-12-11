@@ -65,3 +65,24 @@ body.analytics-page .ad-warning{border-radius:3px 10px 10px 3px}
 @media(prefers-reduced-motion:reduce){
   body.workspace .module-tile,body.analytics-page .ad-card,.vi-card,.partner-page .module-card{transition:none}
 }
+
+
+/* Extended operational, legal, robot and resource workspaces */
+.office-hero,.robots-hero,.resource-hero,.legal-hero,.treasury-hero,.bfu-hero{position:relative;overflow:hidden}
+.office-hero:after,.robots-hero:after,.resource-hero:after,.legal-hero:after,.treasury-hero:after,.bfu-hero:after{content:"";position:absolute;width:360px;height:360px;right:-140px;top:-235px;border:1px solid rgba(220,233,183,.22);border-radius:50%;box-shadow:0 0 0 30px rgba(220,233,183,.035),0 0 0 64px rgba(220,233,183,.025);pointer-events:none}
+.office-grid,.robot-grid,.resource-grid,.legal-grid,.treasury-grid,.bfu-grid{gap:16px}
+.office-card,.robot-card,.resource-card,.legal-card,.treasury-card,.bfu-card{border-radius:13px;box-shadow:0 7px 24px rgba(29,53,41,.04);transition:transform .18s,border-color .18s,box-shadow .18s}
+.office-card:hover,.robot-card:hover,.resource-card:hover,.legal-card:hover,.treasury-card:hover,.bfu-card:hover{transform:translateY(-2px);border-color:#b8c8ad;box-shadow:0 12px 28px rgba(29,53,41,.07)}
+.office-banner,.robot-note,.resource-alert,.legal-alert,.demo-alert,.bfu-notice{border-radius:0 10px 10px 0}
+.office-hero h1,.robots-hero h1,.resource-hero h1,.legal-hero h1,.treasury-hero h1,.bfu-hero h1{letter-spacing:-.05em}
+.office-card h2,.robot-card h2,.resource-card h3,.legal-card h3,.treasury-card h3,.bfu-card h3{letter-spacing:-.025em}
+.treasury-metric,.bfu-step{border-radius:11px}
+.treasury-table-wrap,.bfu-table-wrap,.legal-table-wrap{border-radius:12px;box-shadow:0 5px 18px rgba(29,53,41,.025)}
+@media(max-width:760px){
+ .office-grid,.robot-grid,.resource-grid,.legal-grid,.treasury-metrics,.treasury-grid,.bfu-grid,.bfu-flow{grid-template-columns:minmax(0,1fr)}
+ .office-hero,.robots-hero,.resource-hero,.legal-hero,.treasury-hero,.bfu-hero{padding-top:38px;padding-bottom:32px}
+ .office-card,.robot-card,.resource-card,.legal-card,.treasury-card,.bfu-card{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .office-card,.robot-card,.resource-card,.legal-card,.treasury-card,.bfu-card{transition:none}
+}
