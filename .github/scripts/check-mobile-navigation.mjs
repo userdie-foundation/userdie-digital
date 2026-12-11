@@ -142,8 +142,10 @@ assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation[hid
   "collapsed platform navigation must remain hidden on mobile");
 assert.ok(platformCss.includes(".prototype-menu-enhanced .primary-navigation{"),
   "platform navigation must receive the responsive menu layout");
-const primaryNavigation = platformHtml.match(/<nav id="primary-navigation"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
-assert.equal([...primaryNavigation.matchAll(/<a\\b/g)].length, 5,
+const navStart = platformHtml.indexOf('<nav id="primary-navigation"');
+const navEnd = platformHtml.indexOf("</nav>", navStart);
+const primaryNavigation = navStart >= 0 && navEnd > navStart ? platformHtml.slice(navStart, navEnd) : "";
+assert.equal((primaryNavigation.match(/<a /g) ?? []).length, 5,
   "platform primary navigation must stay focused on five user-facing destinations");
 assert.ok(platformHtml.includes('id="directory"'),
   "the full technical module directory must remain directly reachable from the compact navigation");
