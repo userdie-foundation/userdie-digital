@@ -595,25 +595,25 @@
 
   <footer class="footer"><div class="container footer-inner"><a class="brand brand-footer" href="#top"><span class="brand-emblem" aria-hidden="true"><img src="assets/fund-emblem.svg" alt="" loading="lazy" width="48" height="48"></span><span><strong>УСЕРДИЕ</strong><small>Благотворительный фонд</small></span></a><p>Информация о программах и сборах публикуется после подтверждения фондом</p><a href="prototype/platform.html">Карта платформы ↗</a><a href="prototype/platform-status.html">Статус платформы ↗</a><a href="legal/">Правовая информация ↗</a><a href="legal/forms.html">Согласия и разрешения ↗</a><a href="#top">Наверх ↑</a></div></footer>
   <script>
-    // Keep the public homepage visually intact when a third-party image host is unavailable.
-    // The fallback is a first-party asset deployed with this site; it is illustrative, not a report photo.
+    // External stock images are optional; the first-party SVG is the reliable fallback.
     (() => {
-      const fallbackImage = "assets/userdie-hero.webp";
+      const fallbackImage = "/assets/seedling-hero.svg";
       const applyFallback = (image) => {
         if (!image || image.tagName !== "IMG" || image.dataset.fallbackApplied === "true") return;
         const source = image.getAttribute("src") || "";
         if (!/^https?:\/\//i.test(source)) return;
         image.dataset.fallbackApplied = "true";
+        image.removeAttribute("srcset");
+        image.removeAttribute("sizes");
+        image.onerror = () => { image.hidden = true; };
         image.src = fallbackImage;
-        image.alt = "Иллюстрация фонда «УСЕРДИЕ»; не фотоотчёт фонда";
+        image.alt = "Иллюстрация фонда «УСЕРДИЕ» — символ заботы и развития; не фотоотчёт фонда";
         image.classList.add("image-fallback");
       };
-      if (document.images) {
-        Array.from(document.images).forEach((image) => {
-          image.addEventListener("error", () => applyFallback(image), { once: true });
-          if (image.complete && image.naturalWidth === 0) applyFallback(image);
-        });
-      }
+      Array.from(document.images || []).forEach((image) => {
+        image.addEventListener("error", () => applyFallback(image), { once: true });
+        if (image.complete && image.naturalWidth === 0) applyFallback(image);
+      });
       window.addEventListener("error", (event) => applyFallback(event.target), true);
     })();
 
