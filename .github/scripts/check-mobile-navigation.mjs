@@ -165,6 +165,17 @@ assert.match(workspaceCss, /body\.workspace \.leadership-signal:hover\s*\{[\s\S]
   "executive signal rows must not lift like decorative tiles on hover");
 assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspace \.leadership-signal\s*\{[\s\S]*?display:\s*grid[\s\S]*?grid-template-columns:\s*34px minmax\(0,\s*1fr\)/,
   "director dashboard signal rows must reflow into a readable mobile layout");
+const workspaceHtml = fs.readFileSync("website/prototype/workspace.html", "utf8");
+assert.ok(workspaceHtml.includes('<details class="app-sidebar-menu">'),
+  "workspace navigation must use a native disclosure on mobile");
+assert.ok(workspaceHtml.includes('<summary>Разделы рабочего пространства'),
+  "mobile navigation disclosure must have a clear accessible label");
+assert.ok(workspaceHtml.includes("Панель директора</h2>"),
+  "the executive dashboard must be explicitly identified as the director panel");
+assert.match(workspaceCss, /body\.workspace \.app-sidebar-menu:not\(\[open\]\) > :not\(summary\)\s*\{\s*display:\s*block\s*;/,
+  "desktop workspace navigation must remain expanded when the native disclosure is closed");
+assert.match(workspaceCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?body\.workspace \.app-sidebar-menu:not\(\[open\]\) > :not\(summary\)\s*\{\s*display:\s*none\s*;/,
+  "mobile workspace navigation must collapse until the user opens it");
 assert.match(workspaceCss, /body\.workspace \.leadership-signal-state\s*\{[\s\S]*?grid-column:\s*2[\s\S]*?justify-self:\s*start/,
   "mobile status labels must move below the signal description instead of squeezing it");
 
