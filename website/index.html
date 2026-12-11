@@ -602,7 +602,7 @@
       const applyFallback = (image) => {
         if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied === "true") return;
         const source = image.getAttribute("src") || "";
-        if (!/^https?:\\/\\//i.test(source)) return;
+        if (!/^https?:\/\//i.test(source)) return;
         image.dataset.fallbackApplied = "true";
         image.src = fallbackImage;
         image.alt = "Иллюстрация фонда «УСЕРДИЕ»; не фотоотчёт фонда";
