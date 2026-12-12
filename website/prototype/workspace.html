@@ -695,18 +695,8 @@ body.workspace .page-view h3,body.workspace .workspace-notice strong{
 <div class="app-topline"><div class="breadcrumb">USERDIE DIGITAL <span aria-hidden="true"> / </span> <strong id="crumb" aria-live="polite">Обзор</strong></div><span class="demo-label">ИНТЕРАКТИВНЫЙ ПРОТОТИП</span></div>
 <aside class="workspace-notice" role="note" aria-label="Границы демонстрационного рабочего пространства"><strong>Контур решений и ответственности</strong><p>Программа, задача, документ и партнёрская запись в этом макете — демонстрационные объекты. Реальные решения о помощи, утверждение программ и бюджета, доступ к персональным данным и финансовые операции требуют уполномоченного человека, подтверждающих документов и защищённого серверного контура. Не вносите реальные данные заявителей.</p></aside>
 <section class="page-view active" id="view-overview">
-<div class="welcome-row"><div><p class="eyebrow">КОМАНДА · ДЕМО-ПАНЕЛЬ</p><h1>Добро пожаловать в <em>рабочее пространство.</em></h1><p>Единая точка обзора задач и модулей фонда «Усердие».</p></div><button type="button" class="app-button" id="new-task">＋ Добавить демо-задачу</button></div>
+<div class="welcome-row"><div><p class="eyebrow">РУКОВОДСТВО · ОБЗОР ФОНДА</p><h1>Панель руководителя <em>фонда «УСЕРДИЕ».</em></h1><p>Единая точка обзора управленческих сигналов, задач и контрольных сроков. Все показатели на этой странице пока демонстрационные.</p></div><button type="button" class="app-button" id="new-task">＋ Добавить демо-задачу</button></div>
 
-<div class="contour-switcher" aria-labelledby="contour-title">
-  <div class="contour-switcher-head"><div><p class="eyebrow">ОРГАНИЗАЦИОННЫЕ КОНТУРЫ</p><h2 id="contour-title">Выберите рабочий контекст</h2></div><span class="contour-demo-tag">ДЕМО · ЛОКАЛЬНО</span></div>
-  <div class="contour-options" role="group" aria-label="Выбор организационного контура">
-    <button type="button" class="contour-option active" data-contour="fund" aria-pressed="true"><span>01</span><strong>Фонд «УСЕРДИЕ»</strong><small>Программы, обращения, партнёры и отчётность</small></button>
-    <button type="button" class="contour-option" data-contour="assets" aria-pressed="false"><span>02</span><strong>Центр оценки активов</strong><small>Методики, материалы и оценочные задачи</small></button>
-    <button type="button" class="contour-option" data-contour="analytics" aria-pressed="false"><span>03</span><strong>Аналитический центр</strong><small>Исследования, знания и аналитические материалы</small></button>
-  </div>
-  <p class="contour-context" id="contour-context" aria-live="polite">Выбран контур фонда «УСЕРДИЕ». Общие демо-задачи ниже пока не распределены по контурам.</p>
-  <p class="contour-legal-note">Названия показывают целевую организационную модель и не подтверждают самостоятельный юридический статус двух центров. Выбор действует только в этой вкладке.</p>
-</div>
 <section class="leadership-pulse" aria-labelledby="leadership-pulse-title">
   <div class="leadership-pulse-head"><div><p class="eyebrow">УПРАВЛЕНЧЕСКИЙ КОНТУР</p><h2 id="leadership-pulse-title">Панель директора</h2><p>Состояние ключевых направлений и точки, требующие управленческого решения.</p></div><span class="leadership-demo-state">ДЕМО · БЕЗ СЕРВЕРНЫХ ДАННЫХ</span></div>
   <div class="leadership-signal-grid">
@@ -724,6 +714,17 @@ body.workspace .page-view h3,body.workspace .workspace-notice strong{
 <a class="metric-card metric-card-action" href="case-management.html" aria-label="Открыть демонстрационный реестр обращений"><span class="metric-top">Обращения <span class="metric-icon">▣</span></span><strong class="metric-value">—</strong><span class="metric-foot">Реальные обращения не подключены · открыть демонстрационный реестр ↗</span></a>
 <button type="button" class="metric-card metric-card-action" data-go="programs" aria-label="Открыть раздел программ фонда"><span class="metric-top">Программы <span class="metric-icon">◫</span></span><strong class="metric-value">—</strong><span class="metric-foot">Каталог программ пока демонстрационный · открыть раздел →</span></button>
 <a class="metric-card metric-card-action" href="asset-register.html" aria-label="Открыть демонстрационный реестр активов"><span class="metric-top">Активы на проверке <span class="metric-icon">◇</span></span><strong class="metric-value">—</strong><span class="metric-foot">Данные об активах и правах не верифицированы · открыть демонстрационный реестр ↗</span></a>
+</div>
+
+<div class="contour-switcher" aria-labelledby="contour-title">
+  <div class="contour-switcher-head"><div><p class="eyebrow">ОРГАНИЗАЦИОННЫЕ КОНТУРЫ</p><h2 id="contour-title">Выберите рабочий контекст</h2></div><span class="contour-demo-tag">ДЕМО · ЛОКАЛЬНО</span></div>
+  <div class="contour-options" role="group" aria-label="Выбор организационного контура">
+    <button type="button" class="contour-option active" data-contour="fund" aria-pressed="true"><span>01</span><strong>Фонд «УСЕРДИЕ»</strong><small>Программы, обращения, партнёры и отчётность</small></button>
+    <button type="button" class="contour-option" data-contour="assets" aria-pressed="false"><span>02</span><strong>Центр оценки активов</strong><small>Методики, материалы и оценочные задачи</small></button>
+    <button type="button" class="contour-option" data-contour="analytics" aria-pressed="false"><span>03</span><strong>Аналитический центр</strong><small>Исследования, знания и аналитические материалы</small></button>
+  </div>
+  <p class="contour-context" id="contour-context" aria-live="polite">Выбран контур фонда «УСЕРДИЕ». Общие демо-задачи ниже пока не распределены по контурам.</p>
+  <p class="contour-legal-note">Названия показывают целевую организационную модель и не подтверждают самостоятельный юридический статус двух центров. Выбор действует только в этой вкладке.</p>
 </div>
 
 <section class="ux-insights" aria-label="Аналитика и контроль сроков">
