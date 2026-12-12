@@ -233,6 +233,30 @@
   })();
   </script>
 
+  <script>
+  // Keep illustrative photography resilient when the external image host is unavailable.
+  (() => {
+    const fallbackImage = "../assets/seedling-hero.svg";
+    const applyFallback = (image) => {
+      if (!image || image.tagName !== "IMG" || image.dataset.fallbackApplied === "true") return;
+      const source = image.getAttribute("src") || "";
+      if (!/^https?:\\/\\//i.test(source)) return;
+      image.dataset.fallbackApplied = "true";
+      image.removeAttribute("srcset");
+      image.removeAttribute("sizes");
+      image.onerror = () => { image.hidden = true; };
+      image.src = fallbackImage;
+      image.alt = "Иллюстрация фонда «УСЕРДИЕ» — символ заботы и развития; не фотоотчёт фонда";
+      image.classList.add("image-fallback");
+    };
+    Array.from(document.images || []).forEach((image) => {
+      image.addEventListener("error", () => applyFallback(image), { once: true });
+      if (image.complete && image.naturalWidth === 0) applyFallback(image);
+    });
+    window.addEventListener("error", (event) => applyFallback(event.target), true);
+  })();
+  </script>
+
   </main>
 
   <footer class="footer"><div class="container footer-inner"><a class="brand brand-footer" href="#top"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>Благотворительный фонд</small></span></a><p>Экспериментальный макет · Не является подтверждением официальных программ или сборов</p><a href="platform.html">Карта платформы ↗</a><a href="../index.html">Текущая версия сайта ↗</a></div></footer>
