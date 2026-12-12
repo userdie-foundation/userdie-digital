@@ -10,6 +10,7 @@ on:
       - ".github/scripts/check-mobile-navigation.mjs"
       - ".github/scripts/check-document-register.mjs"
       - ".github/scripts/check-html-accessibility.mjs"
+      - ".github/scripts/check-premium-cabinet-assets.mjs"
       - ".github/workflows/website-quality.yml"
   pull_request:
   workflow_dispatch:
@@ -48,5 +49,7 @@ jobs:
         run: node .github/scripts/check-document-register.mjs
       - name: Validate visual enhancement assets
         run: node .github/scripts/apply-visual-enhancements.mjs --check
+      - name: Validate shared cabinet refinement assets
+        run: node .github/scripts/check-premium-cabinet-assets.mjs
       - name: Check required 404 page
         run: test -s website/404.html
