@@ -229,3 +229,10 @@ body.applicant-page,body.partner-page { color:var(--cab-ink); background:#f5f6f0
 .applicant-page .footer,.partner-page .footer{background:#173f32;color:#f3f0e7}
 .applicant-page .footer a,.partner-page .footer a,.applicant-page .footer .brand strong,.partner-page .footer .brand strong{color:#fbfaf6}
 .applicant-page .footer p,.partner-page .footer p,.applicant-page .footer .brand small,.partner-page .footer .brand small{color:#d7dfd7}
+
+
+/* Mobile touch targets: retain compact navigation while meeting the 44px target. */
+@media (max-width: 680px) {
+  .applicant-page .cabinet-sidebar > a { min-height: 44px; display: inline-flex; align-items: center; padding-block: 10px; }
+  .applicant-page .cabinet-quick-links > a { min-height: 56px; }
+}
