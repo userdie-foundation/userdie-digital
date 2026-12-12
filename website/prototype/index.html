@@ -240,7 +240,7 @@
     const applyFallback = (image) => {
       if (!image || image.tagName !== "IMG" || image.dataset.fallbackApplied === "true") return;
       const source = image.getAttribute("src") || "";
-      if (!/^https?:\\/\\//i.test(source)) return;
+      if (!source.startsWith("https://") && !source.startsWith("http://")) return;
       image.dataset.fallbackApplied = "true";
       image.removeAttribute("srcset");
       image.removeAttribute("sizes");
