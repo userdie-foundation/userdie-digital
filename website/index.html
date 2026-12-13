@@ -595,9 +595,10 @@
 
   <footer class="footer"><div class="container footer-inner"><a class="brand brand-footer" href="#top"><span class="brand-emblem" aria-hidden="true"><img src="assets/fund-emblem.svg" alt="" loading="lazy" width="48" height="48"></span><span><strong>УСЕРДИЕ</strong><small>Благотворительный фонд</small></span></a><p>Информация о программах и сборах публикуется после подтверждения фондом</p><a href="prototype/platform.html">Карта платформы ↗</a><a href="prototype/platform-status.html">Статус платформы ↗</a><a href="legal/">Правовая информация ↗</a><a href="legal/forms.html">Согласия и разрешения ↗</a><a href="#top">Наверх ↑</a></div></footer>
   <script>
-    // External stock images are optional; the first-party SVG is the reliable fallback.
+    // External stock photos can fail on mobile networks or content filters.
+    // Resolve the first-party fallback relative to this page, not the domain root.
     (() => {
-      const fallbackImage = "/assets/seedling-hero.svg";
+      const fallbackImage = new URL("assets/seedling-hero.svg", document.baseURI).href;
       const applyFallback = (image) => {
         if (!image || image.tagName !== "IMG" || image.dataset.fallbackApplied === "true") return;
         const source = image.getAttribute("src") || "";
@@ -605,7 +606,14 @@
         image.dataset.fallbackApplied = "true";
         image.removeAttribute("srcset");
         image.removeAttribute("sizes");
-        image.onerror = () => { image.hidden = true; };
+        image.onerror = () => {
+          image.onerror = null;
+          image.hidden = false;
+          image.removeAttribute("src");
+          image.style.minHeight = "190px";
+          image.style.background = "linear-gradient(135deg,#173f32,#285642)";
+          image.alt = "Визуальный материал фонда «УСЕРДИЕ» временно недоступен";
+        };
         image.src = fallbackImage;
         image.alt = "Иллюстрация фонда «УСЕРДИЕ» — символ заботы и развития; не фотоотчёт фонда";
         image.classList.add("image-fallback");
