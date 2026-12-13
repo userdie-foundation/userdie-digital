@@ -73,6 +73,8 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 @media(max-width:560px){.ad-shell{padding:18px 13px 42px}.ad-hero{padding:24px 19px}.ad-card{padding:13px}.ad-card strong{font-size:26px}.ad-panel{padding:15px}.ad-period{width:100%;margin-left:0}.ad-bar-row{grid-template-columns:minmax(95px,1fr) minmax(70px,1.5fr) 22px;gap:7px}}
 
 .ad-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+.ad-kpi-register{margin:18px 0 16px;padding:20px;background:var(--ad-panel);border:1px solid var(--ad-line);border-radius:5px}.ad-kpi-register h2{margin:0 0 7px;font:750 15px Manrope,sans-serif;color:var(--ad-ink)}.ad-kpi-register>p{margin:0 0 14px;color:var(--ad-muted);font-size:10px;line-height:1.7}.ad-kpi-table{width:100%;min-width:680px;border-collapse:collapse}.ad-kpi-table th,.ad-kpi-table td{padding:10px 9px;border-bottom:1px solid #e7e9e1;text-align:left;vertical-align:top;font-size:9px;line-height:1.6}.ad-kpi-table th{background:#f3f4ee;color:#859084;font-size:8px;letter-spacing:.6px;text-transform:uppercase}.ad-kpi-table-wrap{overflow-x:auto}
 </style>
 <link rel="stylesheet" href="premium-cabinet-refinement.css">
 <link rel="stylesheet" href="mobile-a11y.css">
@@ -81,7 +83,7 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="../index.html" aria-label="УСЕРДИЕ — главная"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
-<nav aria-label="Навигация"><a href="platform.html">Платформа</a><a href="workspace.html">Рабочее пространство</a><a href="case-management.html">Обращения</a></nav>
+<nav aria-label="Навигация"><a href="platform.html">Платформа</a><a href="asset-register.html">Центр оценки активов</a><a href="valuation-intelligence.html">Интеллект оценки</a><a href="intellectual-resources.html">Банк знаний</a><a href="workspace.html">Рабочее пространство</a><a href="case-management.html">Обращения</a></nav>
 <a class="button button-dark header-cta" href="workspace.html">В рабочее пространство ↗</a>
 </div></header>
 <main id="main" class="ad-shell">
@@ -91,7 +93,7 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <div class="ad-toolbar">
 <label for="ad-status" class="skip-link">Фильтр статуса</label><select class="ad-select" id="ad-status"><option value="all">Все статусы</option><option value="open">Только открытые</option><option value="closed">Только завершённые</option></select>
 <label for="ad-priority" class="skip-link">Фильтр приоритета</label><select class="ad-select" id="ad-priority"><option value="all">Все приоритеты</option><option value="high">Высокий приоритет</option><option value="normal">Обычный приоритет</option></select>
-<button class="ad-button" id="ad-reset" type="button">Сбросить фильтры</button><span class="ad-period" id="ad-period">Период демо-выборки: 18–31 октября 2026 · срез на 31.10.2026</span>
+<button class="ad-button" id="ad-reset" type="button">Сбросить фильтры</button><button class="ad-button" id="ad-export" type="button">Экспорт выборки CSV</button><span class="ad-period" id="ad-period">Период демо-выборки: 18–31 октября 2026 · срез на 31.10.2026</span>
 </div>
 <section class="ad-kpis" aria-label="Ключевые показатели" aria-live="polite" aria-atomic="true">
 <article class="ad-card"><span>Обращений в выборке</span><strong id="kpi-total">8</strong><small>Условные записи · всего</small></article>
@@ -115,6 +117,13 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <div class="ad-method"><strong>Методика и ограничения.</strong> Единица учёта — одна строка реестра. Открытое дело — запись, статус которой не равен «Закрыто» и «Решение принято». Высокий приоритет учитывается по явной отметке в реестре. Нагрузка — количество активных дел по роли на дату среза, а не оценка трудозатрат. Индикатор истёкшей контрольной даты в этой демонстрационной версии рассчитывается календарно на фиксированную дату 31.10.2026: у открытой записи дата указана раньше даты среза. Это не подтверждает нарушение SLA и не учитывает допустимые приостановки. Показатели не меняются от даты на устройстве. Это не расчёт SLA: рабочие дни, переносы сроков и официальные регламенты не подключены. До интеграции показатели не использовать для кадровых или финансовых решений.</div>
 </div>
 </div>
+<section class="ad-kpi-register" aria-labelledby="ad-kpi-register-title"><h2 id="ad-kpi-register-title">Паспорт управленческих показателей</h2><p>Словарь фиксирует формулу, источник, период и ограничение каждого KPI. Пока источники — только условные записи на этой странице; серверная витрина фонда не подключена.</p><div class="ad-kpi-table-wrap"><table class="ad-kpi-table"><thead><tr><th>Показатель</th><th>Правило расчёта</th><th>Источник / период</th><th>Ограничение</th></tr></thead><tbody>
+<tr><td><strong>Всего обращений</strong></td><td>Количество записей после выбранных фильтров.</td><td>Демо-реестр · 18–31.10.2026</td><td>Не равно числу уникальных заявителей.</td></tr>
+<tr><td><strong>Открытые дела</strong></td><td>Записи без статуса «Закрыто» и «Решение принято».</td><td>Демо-реестр · срез 31.10.2026</td><td>Не отражает фактическую нагрузку или SLA.</td></tr>
+<tr><td><strong>Высокий приоритет</strong></td><td>Записи с явной отметкой priority = high.</td><td>Поле приоритета в демо-реестре</td><td>Не является клинической или юридической оценкой срочности.</td></tr>
+<tr><td><strong>Завершённые дела</strong></td><td>Статус «Закрыто» или «Решение принято».</td><td>Поле статуса в демо-реестре</td><td>Не подтверждает качество результата помощи.</td></tr>
+<tr><td><strong>Истёкшая контрольная дата</strong></td><td>Срок раньше фиксированной даты среза 31.10.2026 для открытой записи.</td><td>Поле due · демо-срез 31.10.2026</td><td>Не учитывает переносы, приостановки и рабочие дни; не SLA.</td></tr>
+</tbody></table></div></section>
 <div class="ad-links"><a href="case-management.html">Открыть кабинет обращений ↗</a><a href="workspace.html">Рабочее пространство ↗</a><a href="platform.html#organizational-model">Организационная модель ↗</a><a href="analytics-data-contract.html">Контракт данных и KPI ↗</a><a href="backend-architecture.html">Архитектура backend / API ↗</a></div>
 </main>
 <script>
@@ -145,7 +154,7 @@ $("ad-quality").innerHTML=quality.map(q=>"<div class='ad-quality-item'><strong>"
 const signals=[];if(overdue)signals.push(["Контрольные даты","Открытых записей с датой раньше среза: "+overdue+". Требуется проверить актуальность даты и наличие допустимой приостановки."]);if(high)signals.push(["Приоритет","В выборке "+high+" обращений с высоким приоритетом."]);if(open)signals.push(["Незавершённые дела","Открытых записей: "+open+". Нужен контроль оснований и сроков по регламенту."]);if(withDue<open)signals.push(["Полнота сроков","Не у всех открытых записей указана контрольная дата."]);signals.push(["Интеграция","Связь с реестром дел и программами пока не подключена."]);
 $("ad-signals").innerHTML=signals.map(s=>"<div class='ad-list-item'><div><strong>"+safe(s[0])+"</strong><small>"+safe(s[1])+"</small></div><span class='ad-value'>ДЕМО</span></div>").join("");
 }
-$("ad-status").addEventListener("change",render);$("ad-priority").addEventListener("change",render);$("ad-reset").addEventListener("click",()=>{$("ad-status").value="all";$("ad-priority").value="all";render();});render();
+$("ad-status").addEventListener("change",render);$("ad-priority").addEventListener("change",render);$("ad-reset").addEventListener("click",()=>{$("ad-status").value="all";$("ad-priority").value="all";render();});$("ad-export").addEventListener("click",()=>{const list=filtered();if(!list.length){alert("Нет записей для экспорта.");return;}const cols=["id","date","direction","owner","status","priority","due"],q=v=>"\""+String(v??"").replace(/"/g,"\"\"")+"\"",csv="\uFEFF"+[cols.join(";"),...list.map(x=>cols.map(k=>q(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-analytics-demo-selection.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});render();
 })();
 </script>
 </body></html>
