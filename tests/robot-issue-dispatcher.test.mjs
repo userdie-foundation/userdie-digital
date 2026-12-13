@@ -31,6 +31,15 @@ describe("robot issue dispatcher dry-run", () => {
     expect(selectNextIssue(issues, pulls)?.number).toBe(6);
   });
 
+  it("skips an issue identified only by its robot branch name", () => {
+    const issues = [
+      issue(10, ["robot-approved", "robot:a11y", "priority:high"]),
+      issue(11, ["robot-approved", "robot:docs"])
+    ];
+    const pulls = [{ title: "Routine work", body: "No issue reference in text", head: { ref: "robot/issue-10-a11y" } }];
+    expect(selectNextIssue(issues, pulls)?.number).toBe(11);
+  });
+
   it("returns null for an empty or fully blocked queue", () => {
     expect(selectNextIssue([])).toBe(null);
     expect(selectNextIssue([issue(9, ["robot-approved", "backend"])] )).toBe(null);
