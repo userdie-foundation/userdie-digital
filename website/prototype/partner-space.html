@@ -17,6 +17,31 @@
 .partner-photo-feature figcaption strong{font-weight:700}
 .partner-photo-feature figcaption span{flex-shrink:0;color:#718071;font-size:10px;letter-spacing:.04em}
 @media(max-width:680px){.partner-photo-feature{margin-top:18px;border-radius:12px}.partner-photo-feature img{height:190px}.partner-photo-feature figcaption{align-items:flex-start;flex-direction:column;gap:3px;padding:12px 14px;font-size:12px}}
+
+/* Partner space accessibility: visible keyboard focus, comfortable touch targets, reduced motion. */
+.partner-page a:focus-visible,
+.partner-page button:focus-visible,
+.partner-page summary:focus-visible {
+  outline: 3px solid #b99b5b;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.partner-page .prototype-menu-toggle,
+.partner-page .primary-navigation a,
+.partner-page .button {
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-page *,
+  .partner-page *::before,
+  .partner-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 </style>
   <link rel="stylesheet" href="cabinet-refinement.css">
   <link rel="canonical" href="https://xn--d1abbl2ben.online/prototype/partner-space.html">
