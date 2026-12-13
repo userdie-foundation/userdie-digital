@@ -119,6 +119,13 @@ body.applicant-page{background:#f7f8f3}
  .applicant-page .documents-panel{margin-top:32px}
 }
 @media(prefers-reduced-motion:reduce){.applicant-page .cabinet-quick-links a,.applicant-page .cabinet-sidebar>a{transition:none}.applicant-page .cabinet-quick-links a:hover{transform:none}}
+/* Applicant cabinet photo restoration: retain a real photographic visual without changing the workflow. */
+.applicant-page .cabinet-photo-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:24px 0 0;overflow:hidden;border:1px solid rgba(58,86,61,.16);border-radius:16px;background:#e8ede3;box-shadow:0 12px 30px rgba(34,53,40,.08)}
+.applicant-page .cabinet-photo-feature img{display:block;width:100%;height:clamp(190px,28vw,280px);object-fit:cover;object-position:center 42%;background:linear-gradient(135deg,#173f32,#285642)}
+.applicant-page .cabinet-photo-feature figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 17px;color:#294735;font-size:13px;line-height:1.5}
+.applicant-page .cabinet-photo-feature figcaption strong{font-weight:700}
+.applicant-page .cabinet-photo-feature figcaption span{flex-shrink:0;color:#718071;font-size:10px;letter-spacing:.04em}
+@media(max-width:680px){.applicant-page .cabinet-photo-feature{margin-top:18px;border-radius:12px}.applicant-page .cabinet-photo-feature img{height:190px}.applicant-page .cabinet-photo-feature figcaption{align-items:flex-start;flex-direction:column;gap:3px;padding:12px 14px;font-size:12px}}
 </style>
   <link rel="stylesheet" href="cabinet-refinement.css">
   <link rel="canonical" href="https://xn--d1abbl2ben.online/prototype/applicant-cabinet.html">
@@ -155,6 +162,10 @@ body.applicant-page{background:#f7f8f3}
         <h1>Помощь должна быть <em>понятной.</em></h1>
         <p class="lead">Концепция личного пространства для общения с фондом: ясные этапы, аккуратные уведомления и объяснение дальнейших действий.</p>
         <div class="demo-warning" role="note"><strong>Демонстрационный экран.</strong> Это не личный кабинет: вход, отправка обращений и уведомления не работают. Все примеры ниже условные, реальные данные не используются.</div>
+        <figure class="cabinet-photo-feature">
+          <img src="https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&amp;fit=crop&amp;w=1500&amp;q=85" alt="Пожилой человек получает внимание, уважение и поддержку" loading="lazy" decoding="async">
+          <figcaption><strong>Внимание к человеку — в основе каждого обращения.</strong><span>Фотоиллюстрация социальной поддержки</span></figcaption>
+        </figure>
         </div>
     </section>
 
