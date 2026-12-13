@@ -16,8 +16,8 @@ export function selectNextIssue(issues, existingPulls = []) {
   const alreadyInProgress = new Set();
   for (const pull of existingPulls) {
     const text = `${pull.title || ""}\n${pull.body || ""}\n${pull.head?.ref || ""}`;
-    for (const match of text.matchAll(/#(\\d+)/g)) alreadyInProgress.add(Number(match[1]));
-    const branchMatch = String(pull.head?.ref || "").match(/^robot\\/issue-(\\d+)-/);
+    for (const match of text.matchAll(/#(\d+)/g)) alreadyInProgress.add(Number(match[1]));
+    const branchMatch = String(pull.head?.ref || "").match(/^robot\/issue-(\d+)-/);
     if (branchMatch) alreadyInProgress.add(Number(branchMatch[1]));
   }
   const priority = issue => {
