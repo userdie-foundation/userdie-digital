@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "29 5 * * *"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/scripts/robot-issue-dispatcher.mjs"
+      - "tests/robot-issue-dispatcher.test.js"
+      - ".github/workflows/robot-team.yml"
   push:
     branches: [main]
     paths:
