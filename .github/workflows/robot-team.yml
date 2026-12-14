@@ -9,7 +9,7 @@ on:
       - "website/**"
       - "backend/**"
       - "docs/**"
-      - ".github/scripts/run-robot-team.mjs"
+      - ".github/scripts/run-robot-team.mjs"\n      - ".github/scripts/robot-issue-dispatcher.mjs"\n      - "tests/robot-issue-dispatcher.test.js"
       - ".github/scripts/check-public-site.mjs"
       - ".github/scripts/check-site-links.mjs"
       - ".github/scripts/check-public-secrets.mjs"
@@ -55,7 +55,7 @@ jobs:
       - name: Add summary
         if: always()
         env:
-          TEAM_RESULT: ${{ steps.team.outcome }}
+          DISPATCHER_RESULT: ${{ steps.dispatcher.outcome }}\n          DISPATCHER_TEST_RESULT: ${{ steps.dispatcher_tests.outcome }}\n          TEAM_RESULT: ${{ steps.team.outcome }}
           LINKS_RESULT: ${{ steps.links.outcome }}
           SECURITY_RESULT: ${{ steps.security.outcome }}
           JS_RESULT: ${{ steps.javascript.outcome }}
@@ -67,14 +67,14 @@ jobs:
             echo "## USERDIE DIGITAL — команда роботов"
             echo
             echo "- Запуск: [${GITHUB_RUN_ID}](${RUN_URL})"
-            echo "- Команда: ${TEAM_RESULT}"
+            echo "- Планировщик очереди: ${DISPATCHER_RESULT}"\n            echo "- Тесты планировщика: ${DISPATCHER_TEST_RESULT}"\n            echo "- Команда: ${TEAM_RESULT}"
             echo "- Ссылки и якоря: ${LINKS_RESULT}"
             echo "- Сканер публичных секретов: ${SECURITY_RESULT}"
             echo "- JavaScript: ${JS_RESULT}"
             echo "- Мобильная навигация: ${MOBILE_NAV_RESULT}"
             echo "- Доступность сайта: ${UPTIME_RESULT}"
             echo
-            cat robot-team-report.md
+            cat robot-dispatcher-report.md\n            cat robot-team-report.md
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload robot team reports
         if: always()
@@ -82,7 +82,7 @@ jobs:
         with:
           name: userdie-robot-team-${{ github.run_id }}
           path: |
-            robot-team-report.md
+            robot-dispatcher-report.md\n            robot-team-report.md
             robot-team-report.json
           if-no-files-found: warn
       - name: Create or update operations issue on failure
