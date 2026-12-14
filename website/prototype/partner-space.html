@@ -17,6 +17,24 @@
 .partner-photo-feature figcaption strong{font-weight:700}
 .partner-photo-feature figcaption span{flex-shrink:0;color:#718071;font-size:10px;letter-spacing:.04em}
 @media(max-width:680px){.partner-photo-feature{margin-top:18px;border-radius:12px}.partner-photo-feature img{height:190px}.partner-photo-feature figcaption{align-items:flex-start;flex-direction:column;gap:3px;padding:12px 14px;font-size:12px}}
+
+/* Partner onboarding guide: native disclosure controls, readable on touch and keyboard. */
+.partner-preflight{padding:58px 0;background:#f2f4ed}
+.partner-preflight .preflight-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.75fr);gap:24px;align-items:end;margin-bottom:22px}
+.partner-preflight .preflight-head h2{margin:0;color:#244432;font-size:clamp(25px,3vw,36px);line-height:1.15}
+.partner-preflight .preflight-head p{margin:0;color:#68786b;font-size:13px;line-height:1.75}
+.partner-preflight-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.partner-preflight-list details{background:#fff;border:1px solid #dce4d8;border-radius:10px;padding:0 17px;min-width:0}
+.partner-preflight-list summary{display:flex;align-items:center;gap:12px;min-height:64px;color:#294735;font-size:14px;font-weight:750;cursor:pointer;list-style:none}
+.partner-preflight-list summary::-webkit-details-marker{display:none}
+.partner-preflight-list summary:after{content:"+";margin-left:auto;color:#9b814d;font-size:22px;font-weight:400}
+.partner-preflight-list details[open] summary:after{content:"−"}
+.partner-preflight-list summary:focus-visible{outline:3px solid #b99a55;outline-offset:4px;border-radius:4px}
+.partner-preflight-list summary span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#edf2e8;color:#54704f;font-size:10px}
+.partner-preflight-list details p{margin:0;padding:0 0 17px 42px;color:#68766a;font-size:12px;line-height:1.8}
+.partner-preflight-note{margin:17px 0 0;padding:13px 16px;border-left:3px solid #b99a55;background:#e7ecdf;color:#526451;font-size:11px;line-height:1.75}
+@media(max-width:700px){.partner-preflight{padding:42px 0}.partner-preflight .preflight-head{grid-template-columns:1fr;gap:10px}.partner-preflight-list{grid-template-columns:1fr}.partner-preflight-list summary{min-height:58px}}
+
 </style>
   <link rel="stylesheet" href="cabinet-refinement.css">
   <link rel="canonical" href="https://xn--d1abbl2ben.online/prototype/partner-space.html">
@@ -102,7 +120,24 @@
       </div>
     </section>
 
-    <section class="section platform-modules" id="access">
+    
+<section class="partner-preflight" aria-labelledby="partner-preflight-title">
+  <div class="container">
+    <div class="preflight-head">
+      <div><p class="eyebrow">ПОДГОТОВКА К СОТРУДНИЧЕСТВУ</p><h2 id="partner-preflight-title">Что подготовить <em>до первого шага.</em></h2></div>
+      <p>Краткий ориентир для организаций и инициативных групп. Он помогает заранее собрать сведения для предметного разговора с фондом — без отправки документов через этот демонстрационный экран.</p>
+    </div>
+    <div class="partner-preflight-list">
+      <details><summary><span>01</span>Сведения об организации</summary><p>Полное наименование, организационно-правовая форма, регион деятельности и официальный сайт или публичная страница. Для инициативной группы — краткое описание состава и основания деятельности.</p></details>
+      <details><summary><span>02</span>Представитель и полномочия</summary><p>Фамилия, имя, должность и рабочий способ связи уполномоченного представителя. Документы, подтверждающие полномочия, предоставляются только по согласованному защищённому каналу.</p></details>
+      <details><summary><span>03</span>Предмет и география инициативы</summary><p>Какую задачу предлагается решить, для кого предназначен проект, в каком населённом пункте или регионе он будет реализован и какой результат предполагается получить.</p></details>
+      <details><summary><span>04</span>Ресурсы и ожидаемое участие</summary><p>Какие ресурсы уже есть, какая поддержка требуется от фонда или других партнёров, предполагаемые сроки, ответственные стороны и возможные ограничения.</p></details>
+    </div>
+    <p class="partner-preflight-note"><strong>Важно:</strong> не размещайте здесь паспортные данные, банковские реквизиты, медицинские сведения или сканы документов. На странице нет формы отправки, авторизации и защищённого обмена файлами.</p>
+  </div>
+</section>
+
+<section class="section platform-modules" id="access">
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow">03 / ДОПУСК И КОНТРОЛЬ</p><h2>Партнёр видит <em>только своё.</em></h2></div>
