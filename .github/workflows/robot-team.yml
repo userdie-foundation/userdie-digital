@@ -11,7 +11,7 @@ on:
       - "docs/**"
       - ".github/scripts/run-robot-team.mjs"
       - ".github/scripts/robot-issue-dispatcher.mjs"
-      - "tests/robot-issue-dispatcher.test.js"\n      - ".github/scripts/robot-issue-dispatcher.mjs"\n      - "tests/robot-issue-dispatcher.test.js"
+      - "tests/robot-issue-dispatcher.test.js"
       - ".github/scripts/check-public-site.mjs"
       - ".github/scripts/check-site-links.mjs"
       - ".github/scripts/check-public-secrets.mjs"
@@ -67,7 +67,7 @@ jobs:
       - name: Add summary
         if: always()
         env:
-          DISPATCHER_RESULT: ${{ steps.dispatcher.outcome }}\n          DISPATCHER_TEST_RESULT: ${{ steps.dispatcher_tests.outcome }}\n          DISPATCHER_RESULT: ${{ steps.dispatcher.outcome }}
+          DISPATCHER_RESULT: ${{ steps.dispatcher.outcome }}
           DISPATCHER_TEST_RESULT: ${{ steps.dispatcher_tests.outcome }}
           TEAM_RESULT: ${{ steps.team.outcome }}
           LINKS_RESULT: ${{ steps.links.outcome }}
@@ -81,7 +81,7 @@ jobs:
             echo "## USERDIE DIGITAL — команда роботов"
             echo
             echo "- Запуск: [${GITHUB_RUN_ID}](${RUN_URL})"
-            echo "- Планировщик очереди: ${DISPATCHER_RESULT}"\n            echo "- Тесты планировщика: ${DISPATCHER_TEST_RESULT}"\n            echo "- Планировщик очереди: ${DISPATCHER_RESULT}"
+            echo "- Планировщик очереди: ${DISPATCHER_RESULT}"
             echo "- Тесты планировщика: ${DISPATCHER_TEST_RESULT}"
             echo "- Команда: ${TEAM_RESULT}"
             echo "- Ссылки и якоря: ${LINKS_RESULT}"
@@ -90,7 +90,7 @@ jobs:
             echo "- Мобильная навигация: ${MOBILE_NAV_RESULT}"
             echo "- Доступность сайта: ${UPTIME_RESULT}"
             echo
-            cat robot-dispatcher-report.md\n            cat robot-dispatcher-report.md
+            cat robot-dispatcher-report.md
             cat robot-team-report.md
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload robot team reports
@@ -99,7 +99,7 @@ jobs:
         with:
           name: userdie-robot-team-${{ github.run_id }}
           path: |
-            robot-dispatcher-report.md\n            robot-dispatcher-report.md
+            robot-dispatcher-report.md
             robot-team-report.md
             robot-team-report.json
           if-no-files-found: warn
