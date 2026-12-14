@@ -44,6 +44,18 @@ body.data-contract{background:var(--dc-bg);min-height:100vh;font-size:14px}
 .dc-footer{padding:16px;background:#e3e9d9;border:1px solid #d4deca;color:#53634f;font-size:10px;line-height:1.8}
 @media(max-width:850px){.dc-layout{grid-template-columns:1fr}.dc-toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.dc-toc strong{grid-column:1/-1}.dc-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.dc-shell{padding:18px 13px 42px}.dc-hero{padding:24px 19px}.dc-card{padding:16px}.dc-row{grid-template-columns:1fr;gap:3px}.dc-flow{grid-template-columns:1fr}.dc-toc{grid-template-columns:1fr 1fr}}
+
+/* Executive readiness strip: make the approval gates scannable on desktop and mobile. */
+.dc-readiness{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.dc-readiness article{padding:14px;background:#fbfaf6;border:1px solid var(--dc-line);border-top:3px solid #b99a55;border-radius:5px;min-width:0}
+.dc-readiness span{display:block;color:#7b8578;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dc-readiness strong{display:block;margin:7px 0 5px;color:var(--dc-ink);font-size:12px;line-height:1.4}
+.dc-readiness p{margin:0;color:var(--dc-muted);font-size:9px;line-height:1.65}
+.dc-readiness-note{padding:12px 15px;margin:0 0 16px;background:#e8eee3;border:1px solid #d5dfce;color:#435a46;font-size:10px;line-height:1.7}
+.dc-readiness a{color:#365c40;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+@media(max-width:850px){.dc-readiness{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dc-readiness{grid-template-columns:1fr 1fr}.dc-readiness article{padding:11px}.dc-readiness strong{font-size:11px}}
+
 </style>
 <link rel="stylesheet" href="mobile-a11y.css">
 </head>
@@ -58,6 +70,15 @@ body.data-contract{background:var(--dc-bg);min-height:100vh;font-size:14px}
 <div class="dc-top"><span><a href="platform.html">USERDIE DIGITAL</a> / Аналитический центр / Контракт данных</span><span class="dc-flag">ПРОЕКТНЫЙ ДОКУМЕНТ · НЕ ВВЕДЁН</span></div>
 <section class="dc-hero"><div class="dc-kicker">DATA GOVERNANCE · ANALYTICS SPECIFICATION</div><h1>Сначала достоверные данные.<br><em>Затем управленческие решения.</em></h1><p>Проектный контракт данных определяет, какие сведения система вправе собирать, как связываются обращения и программы, кто отвечает за качество, как рассчитываются показатели и каким образом обезличенная аналитика передаётся руководителю.</p></section>
 <div class="dc-note"><strong>Статус документа: проект на согласование.</strong> Это архитектурная спецификация, а не действующий backend, утверждённый регламент обработки персональных данных или юридическое заключение. Реальные данные фонда нельзя загружать в демонстрационные страницы. Ввод в эксплуатацию возможен только после утверждения руководством, правовой проверки, выбора защищённой инфраструктуры и приёмочных испытаний.</div>
+
+<section class="dc-readiness" aria-label="Контроль готовности аналитического контура">
+<article><span>01 · ИСТОЧНИКИ</span><strong>Не подключены</strong><p>Панель использует только условные записи. Реестр фонда не интегрирован.</p></article>
+<article><span>02 · МЕТОДИКА</span><strong>На согласовании</strong><p>Формулы KPI и календарь контрольных сроков требуют утверждения владельцами процессов.</p></article>
+<article><span>03 · ДОСТУП</span><strong>Не введён</strong><p>Матрица ролей, правовой режим и защищённая инфраструктура ещё не утверждены.</p></article>
+<article><span>04 · ПРИЁМКА</span><strong>Не пройдена</strong><p>До запуска нужны тесты качества, безопасности, аудита и сверки показателей.</p></article>
+</section>
+<p class="dc-readiness-note"><strong>Управленческий вывод:</strong> аналитический контур пока находится на стадии проектирования. Демонстрационные KPI можно использовать для проверки интерфейса и методики, но не для оценки фактической деятельности фонда, сотрудников или объёма помощи.</p>
+
 <div class="dc-layout">
 <aside class="dc-toc"><strong>Содержание</strong><a href="#principles">01 · Принципы управления</a><a href="#entities">02 · Сущности и связи</a><a href="#dictionary">03 · Словарь полей</a><a href="#kpi">04 · Методика KPI</a><a href="#privacy">05 · Приватность и доступ</a><a href="#quality">06 · Качество данных</a><a href="#integration">07 · Интеграционный контур</a><a href="#acceptance">08 · Условия запуска</a></aside>
 <div class="dc-content">
