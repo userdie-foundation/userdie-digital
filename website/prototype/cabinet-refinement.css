@@ -236,3 +236,17 @@ body.applicant-page,body.partner-page { color:var(--cab-ink); background:#f5f6f0
   .applicant-page .cabinet-sidebar > a { min-height: 44px; display: inline-flex; align-items: center; padding-block: 10px; }
   .applicant-page .cabinet-quick-links > a { min-height: 56px; }
 }
+
+
+/* Cabinet section navigation: prevent sticky headers from covering anchored headings. */
+body.applicant-page main [id],
+body.partner-page main [id] {
+  scroll-margin-top: 104px;
+}
+
+@media (max-width: 680px) {
+  body.applicant-page main [id],
+  body.partner-page main [id] {
+    scroll-margin-top: 82px;
+  }
+}
