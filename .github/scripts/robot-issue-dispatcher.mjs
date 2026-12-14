@@ -1,7 +1,7 @@
 import fs from "node:fs";
 
 const allowedTaskLabels = new Set(["robot:docs", "robot:copy", "robot:a11y", "robot:tests"]);
-const blockedTerms = /legal|lawyer|юрид|финанс|бюджет|плат[её]ж|персональн|medical|credential|secret|dns|mx|production data|real user data/i;
+const blockedTerms = /legal|lawyer|юрид|финанс|бюджет|плат[её]ж|персональн|personal|medical|credential|secret|dns|mx|production data|real user data/i;
 
 const labelNames = issue => (issue.labels || []).map(label => typeof label === "string" ? label : label.name);
 
