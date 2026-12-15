@@ -72,7 +72,27 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 @media(max-width:900px){.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.ad-shell{padding:18px 13px 42px}.ad-hero{padding:24px 19px}.ad-card{padding:13px}.ad-card strong{font-size:26px}.ad-panel{padding:15px}.ad-period{width:100%;margin-left:0}.ad-bar-row{grid-template-columns:minmax(95px,1fr) minmax(70px,1.5fr) 22px;gap:7px}.ad-toolbar>.ad-select,.ad-toolbar>.ad-button{width:100%;min-height:44px;font-size:16px}.ad-toolbar>.ad-button{font-size:14px}}
 
-.ad-select:focus-visible,.ad-button:focus-visible,.ad-links a:focus-visible{outline:3px solid #c5a66f;outline-offset:3px}\n.ad-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.ad-select:focus-visible,.ad-button:focus-visible,.ad-links a:focus-visible{outline:3px solid #c5a66f;outline-offset:3px}
+
+.ad-button.ad-print{background:#f5f0e3;border-color:#d9cba8;color:#665637}
+@media print{
+ @page{size:A4;margin:14mm}
+ body.analytics-page{background:#fff!important;color:#172b20!important;font-size:10pt}
+ .header,.ad-top,.ad-toolbar,.ad-links,.skip-link{display:none!important}
+ .ad-shell{max-width:none;padding:0}
+ .ad-hero{padding:18px;background:#173f32!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ad-warning,.ad-panel,.ad-card,.ad-kpi-register,.ad-method{break-inside:avoid;box-shadow:none!important}
+ .ad-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .ad-card{padding:10px}.ad-card strong{font-size:20px}
+ .ad-grid{grid-template-columns:1.1fr .9fr;gap:10px}
+ .ad-panel{padding:12px;margin-bottom:10px}
+ .ad-table-wrap,.ad-kpi-table-wrap{overflow:visible}
+ .ad-table,.ad-kpi-table{min-width:0;font-size:8pt}
+ .ad-table th,.ad-table td,.ad-kpi-table th,.ad-kpi-table td{padding:5px 4px;font-size:7pt}
+ .ad-method,.ad-warning{font-size:8pt}
+ a{color:inherit!important;text-decoration:none!important}
+}
+\n.ad-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
 .ad-kpi-register{margin:18px 0 16px;padding:20px;background:var(--ad-panel);border:1px solid var(--ad-line);border-radius:5px}.ad-kpi-register h2{margin:0 0 7px;font:750 15px Manrope,sans-serif;color:var(--ad-ink)}.ad-kpi-register>p{margin:0 0 14px;color:var(--ad-muted);font-size:10px;line-height:1.7}.ad-kpi-table{width:100%;min-width:680px;border-collapse:collapse}.ad-kpi-table th,.ad-kpi-table td{padding:10px 9px;border-bottom:1px solid #e7e9e1;text-align:left;vertical-align:top;font-size:9px;line-height:1.6}.ad-kpi-table th{background:#f3f4ee;color:#859084;font-size:8px;letter-spacing:.6px;text-transform:uppercase}.ad-kpi-table-wrap{overflow-x:auto}
 </style>
@@ -93,7 +113,7 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <div class="ad-toolbar">
 <label for="ad-status" class="skip-link">Фильтр статуса</label><select class="ad-select" id="ad-status"><option value="all">Все статусы</option><option value="open">Только открытые</option><option value="closed">Только завершённые</option></select>
 <label for="ad-priority" class="skip-link">Фильтр приоритета</label><select class="ad-select" id="ad-priority"><option value="all">Все приоритеты</option><option value="high">Высокий приоритет</option><option value="normal">Обычный приоритет</option></select>
-<button class="ad-button" id="ad-reset" type="button">Сбросить фильтры</button><button class="ad-button" id="ad-export" type="button">Экспорт выборки CSV</button><span class="ad-period" id="ad-period">Период демо-выборки: 18–31 октября 2026 · контроль сроков обновляется ежедневно</span>
+<button class="ad-button" id="ad-reset" type="button">Сбросить фильтры</button><button class="ad-button" id="ad-export" type="button">Экспорт выборки CSV</button><button class="ad-button ad-print" id="ad-print" type="button">Печать отчёта</button><span class="ad-period" id="ad-period">Период демо-выборки: 18–31 октября 2026 · контроль сроков обновляется ежедневно</span>
 </div>
 <section class="ad-kpis" aria-label="Ключевые показатели" aria-live="polite" aria-atomic="true">
 <article class="ad-card"><span>Обращений в выборке</span><strong id="kpi-total">8</strong><small>Условные записи · всего</small></article>
@@ -154,7 +174,7 @@ $("ad-quality").innerHTML=quality.map(q=>"<div class='ad-quality-item'><strong>"
 const signals=[];if(overdue)signals.push(["Контрольные даты","Открытых записей с датой раньше среза: "+overdue+". Требуется проверить актуальность даты и наличие допустимой приостановки."]);if(high)signals.push(["Приоритет","В выборке "+high+" обращений с высоким приоритетом."]);if(open)signals.push(["Незавершённые дела","Открытых записей: "+open+". Нужен контроль оснований и сроков по регламенту."]);if(withDue<open)signals.push(["Полнота сроков","Не у всех открытых записей указана контрольная дата."]);signals.push(["Интеграция","Связь с реестром дел и программами пока не подключена."]);
 $("ad-signals").innerHTML=signals.map(s=>"<div class='ad-list-item'><div><strong>"+safe(s[0])+"</strong><small>"+safe(s[1])+"</small></div><span class='ad-value'>ДЕМО</span></div>").join("");
 }
-$("ad-status").addEventListener("change",render);$("ad-priority").addEventListener("change",render);$("ad-reset").addEventListener("click",()=>{$("ad-status").value="all";$("ad-priority").value="all";render();});$("ad-export").addEventListener("click",()=>{const list=filtered();if(!list.length){alert("Нет записей для экспорта.");return;}const cols=["id","date","direction","owner","status","priority","due"],q=v=>"\""+String(v??"").replace(/"/g,"\"\"")+"\"",csv="\uFEFF"+[cols.join(";"),...list.map(x=>cols.map(k=>q(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-analytics-demo-selection.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});render();
+$("ad-print").addEventListener("click",()=>window.print());$("ad-status").addEventListener("change",render);$("ad-priority").addEventListener("change",render);$("ad-reset").addEventListener("click",()=>{$("ad-status").value="all";$("ad-priority").value="all";render();});$("ad-export").addEventListener("click",()=>{const list=filtered();if(!list.length){alert("Нет записей для экспорта.");return;}const cols=["id","date","direction","owner","status","priority","due"],q=v=>"\""+String(v??"").replace(/"/g,"\"\"")+"\"",csv="\uFEFF"+[cols.join(";"),...list.map(x=>cols.map(k=>q(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-analytics-demo-selection.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});render();
 })();
 </script>
 </body></html>
