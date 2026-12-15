@@ -1,7 +1,7 @@
 name: USERDIE Digital robot team
 on:
   schedule:
-    - cron: "29 5 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
   pull_request:
     paths:
