@@ -1,8 +1,13 @@
 name: USERDIE Digital robot team
 on:
   schedule:
-    - cron: "29 5 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/scripts/robot-issue-dispatcher.mjs"
+      - "tests/robot-issue-dispatcher.test.js"
+      - ".github/workflows/robot-team.yml"
   push:
     branches: [main]
     paths:
@@ -10,6 +15,8 @@ on:
       - "backend/**"
       - "docs/**"
       - ".github/scripts/run-robot-team.mjs"
+      - ".github/scripts/robot-issue-dispatcher.mjs"
+      - "tests/robot-issue-dispatcher.test.js"
       - ".github/scripts/check-public-site.mjs"
       - ".github/scripts/check-site-links.mjs"
       - ".github/scripts/check-public-secrets.mjs"
@@ -20,6 +27,7 @@ permissions:
   contents: read
   actions: read
   issues: write
+  pull-requests: read
 concurrency:
   group: userdie-robot-team
   cancel-in-progress: true
@@ -29,6 +37,15 @@ jobs:
     steps:
       - name: Checkout main repository
         uses: actions/checkout@v4
+      - name: Build safe issue queue plan (dry-run only)
+        id: dispatcher
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node .github/scripts/robot-issue-dispatcher.mjs
+      - name: Test safe issue queue rules
+        id: dispatcher_tests
+        run: node --test tests/robot-issue-dispatcher.test.js
       - name: Run team of bounded repository robots
         id: team
         run: node .github/scripts/run-robot-team.mjs
@@ -55,6 +72,8 @@ jobs:
       - name: Add summary
         if: always()
         env:
+          DISPATCHER_RESULT: ${{ steps.dispatcher.outcome }}
+          DISPATCHER_TEST_RESULT: ${{ steps.dispatcher_tests.outcome }}
           TEAM_RESULT: ${{ steps.team.outcome }}
           LINKS_RESULT: ${{ steps.links.outcome }}
           SECURITY_RESULT: ${{ steps.security.outcome }}
@@ -67,6 +86,8 @@ jobs:
             echo "## USERDIE DIGITAL — команда роботов"
             echo
             echo "- Запуск: [${GITHUB_RUN_ID}](${RUN_URL})"
+            echo "- Планировщик очереди: ${DISPATCHER_RESULT}"
+            echo "- Тесты планировщика: ${DISPATCHER_TEST_RESULT}"
             echo "- Команда: ${TEAM_RESULT}"
             echo "- Ссылки и якоря: ${LINKS_RESULT}"
             echo "- Сканер публичных секретов: ${SECURITY_RESULT}"
@@ -74,6 +95,7 @@ jobs:
             echo "- Мобильная навигация: ${MOBILE_NAV_RESULT}"
             echo "- Доступность сайта: ${UPTIME_RESULT}"
             echo
+            cat robot-dispatcher-report.md
             cat robot-team-report.md
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload robot team reports
@@ -82,6 +104,7 @@ jobs:
         with:
           name: userdie-robot-team-${{ github.run_id }}
           path: |
+            robot-dispatcher-report.md
             robot-team-report.md
             robot-team-report.json
           if-no-files-found: warn
