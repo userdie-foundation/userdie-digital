@@ -21,6 +21,16 @@
     /* Portfolio photography: one consistent image treatment for every initiative card. */
     .module-card .program-photo{display:block;width:100%;height:clamp(170px,18vw,225px);margin:2px 0 18px;object-fit:cover;object-position:center;border:1px solid rgba(30,48,40,.12);border-radius:8px;}
     .module-card{overflow:hidden;}
+    .portfolio-tools{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(190px,1fr) auto;gap:12px;align-items:end;margin:0 0 22px;padding:17px;background:#f2f1e9;border:1px solid rgba(30,48,40,.12);border-radius:9px}
+    .portfolio-tools label{display:grid;gap:7px;color:#35533d;font-size:11px;font-weight:700;letter-spacing:.03em}
+    .portfolio-tools input,.portfolio-tools select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd2c4;border-radius:6px;background:#fff;color:#263b2d;font:inherit;font-size:14px}
+    .portfolio-tools input:focus-visible,.portfolio-tools select:focus-visible,.portfolio-reset:focus-visible{outline:3px solid #b28b42;outline-offset:2px}
+    .portfolio-reset{min-height:44px;padding:10px 15px;border:1px solid #71836d;border-radius:6px;background:transparent;color:#35533d;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .portfolio-result-count{grid-column:1/-1;margin:0;color:#647168;font-size:12px}
+    .portfolio-empty{margin:18px 0;padding:22px;border:1px dashed #aab5a4;border-radius:8px;color:#59695d;text-align:center}
+    .module-card[hidden],.portfolio-empty[hidden]{display:none!important}
+    @media(max-width:680px){.portfolio-tools{grid-template-columns:1fr;padding:14px}.portfolio-result-count{grid-column:auto}}
+
     @media(max-width:680px){.module-card .program-photo{height:205px;margin-bottom:15px}}
   </style>
 
@@ -71,6 +81,21 @@
           <article><strong>Утверждение требует документальной сверки</strong><p>Дата и факт решения могут быть указаны в рабочих материалах, но до размещения подписанного решения и полного текста программы утверждение не считается публично подтверждённым.</p></article>
           <article><strong>Компонент концепции</strong><p>Направление описано в комплексной концепции, но отдельный паспорт и самостоятельное решение о запуске не подтверждены.</p></article>
           <article><strong>Кандидатные показатели</strong><p>Предложение для будущей системы мониторинга. Это не утверждённые KPI, целевые значения или отчёт о достигнутом.</p></article>
+        </div>
+        <div class="portfolio-tools" role="search" aria-label="Поиск и фильтрация проектов">
+          <label for="portfolio-search">Поиск по портфелю
+            <input id="portfolio-search" type="search" placeholder="Название, цель, аудитория…" autocomplete="off">
+          </label>
+          <label for="portfolio-status-filter">Статус инициативы
+            <select id="portfolio-status-filter">
+              <option value="all">Все статусы</option>
+              <option value="verify">Требует документальной сверки</option>
+              <option value="concept">Концепция / планирование</option>
+              <option value="missing">Недостаточно исходных данных</option>
+            </select>
+          </label>
+          <button class="portfolio-reset" id="portfolio-reset" type="button">Сбросить</button>
+          <p class="portfolio-result-count" id="portfolio-result-count" aria-live="polite">Показаны все инициативы</p>
         </div>
         <div class="module-grid">
           <article class="module-card" id="open-world">
@@ -235,6 +260,58 @@
     });
     window.addEventListener("error", (event) => applyFallback(event.target), true);
   })();
+</script>
+
+
+<script>
+(() => {
+  const section = document.querySelector("#portfolio");
+  const search = document.querySelector("#portfolio-search");
+  const status = document.querySelector("#portfolio-status-filter");
+  const reset = document.querySelector("#portfolio-reset");
+  const count = document.querySelector("#portfolio-result-count");
+  const grid = section && section.querySelector(".module-grid");
+  if (!section || !search || !status || !reset || !count || !grid) return;
+
+  const cards = Array.from(grid.querySelectorAll(".module-card"));
+  const empty = document.createElement("p");
+  empty.className = "portfolio-empty";
+  empty.hidden = true;
+  empty.textContent = "По заданным условиям инициативы не найдены. Измените запрос или сбросьте фильтры.";
+  grid.insertAdjacentElement("afterend", empty);
+
+  const classify = (card) => {
+    const label = (card.querySelector(".module-status")?.textContent || "").toLocaleLowerCase("ru");
+    if (label.includes("недостаточно исходных данных")) return "missing";
+    if (label.includes("концепция") || label.includes("планирован")) return "concept";
+    return "verify";
+  };
+
+  const applyFilters = () => {
+    const query = search.value.trim().toLocaleLowerCase("ru");
+    const selectedStatus = status.value;
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchesQuery = !query || card.textContent.toLocaleLowerCase("ru").includes(query);
+      const matchesStatus = selectedStatus === "all" || classify(card) === selectedStatus;
+      const show = matchesQuery && matchesStatus;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    empty.hidden = visible !== 0;
+    count.textContent = "Найдено инициатив: " + visible + " из " + cards.length;
+  };
+
+  search.addEventListener("input", applyFilters);
+  status.addEventListener("change", applyFilters);
+  reset.addEventListener("click", () => {
+    search.value = "";
+    status.value = "all";
+    applyFilters();
+    search.focus();
+  });
+  applyFilters();
+})();
 </script>
 
 </body>
