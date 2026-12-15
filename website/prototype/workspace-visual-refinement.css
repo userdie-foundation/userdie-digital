@@ -658,3 +658,22 @@ body.workspace .app-sidebar-menu:not([open]) > :not(summary) {
     margin-bottom: 12px;
   }
 }
+
+
+/* Mobile calendar and action-tracker controls: reliable touch targets and wrapping. */
+@media (max-width: 720px) {
+  body.workspace .ux-calendar-head { align-items: stretch; gap: 14px; }
+  body.workspace .ux-calendar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+  body.workspace .ux-calendar-controls button,
+  body.workspace .ux-calendar-export,
+  body.workspace .ux-calendar-add-task { min-width: 44px; min-height: 44px; }
+  body.workspace .ux-calendar-month { flex: 1 1 120px; min-width: 120px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  body.workspace .ux-calendar-export { flex: 1 1 100%; justify-content: center; }
+  body.workspace .ux-calendar-add-task { width: 100%; white-space: normal; line-height: 1.35; }
+  body.workspace .ux-calendar-day { min-width: 0; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.workspace .ux-calendar-controls button,
+  body.workspace .ux-calendar-day,
+  body.workspace .ux-calendar-task { transition: none; }
+}
