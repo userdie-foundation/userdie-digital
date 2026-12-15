@@ -64,7 +64,7 @@ jobs:
       - name: Check custom-domain HTTPS readiness (non-blocking)
         id: domain
         run: |
-          if curl --fail --location --silent --show-error --max-time 25 https://xn--d1abbl2ben.online/ --output /dev/null; then
+          if curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 https://xn--d1abbl2ben.online/ --output /dev/null; then
             echo "status=PASS — HTTPS доступен" >> "$GITHUB_OUTPUT"
             echo "Custom-domain HTTPS check passed."
           else
@@ -76,13 +76,13 @@ jobs:
         run: |
           set -euo pipefail
           base="https://xn--d1abbl2ben.online"
-          robots="$(curl --fail --location --silent --show-error --max-time 25 "$base/robots.txt")"
+          robots="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base/robots.txt")"
           if ! grep -Fq -- "Sitemap: $base/sitemap.xml" <<< "$robots"; then
             echo "::error::robots.txt does not advertise the expected sitemap URL."
             exit 1
           fi
           echo "robots.txt OK."
-          sitemap="$(curl --fail --location --silent --show-error --max-time 25 "$base/sitemap.xml")"
+          sitemap="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base/sitemap.xml")"
           url_count="$(printf '%s' "$sitemap" | grep -o '<loc>' | wc -l | tr -d ' ')"
           if [ "$url_count" -ne 5 ]; then
             echo "::error::Expected 5 indexable sitemap URLs, received $url_count."
@@ -91,7 +91,7 @@ jobs:
           echo "Sitemap OK: $url_count URLs."
           # Only the five approved public pages must remain indexable.
           while IFS='|' read -r path; do
-            html="$(curl --fail --location --silent --show-error --max-time 25 "$base$path")"
+            html="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base$path")"
             if grep -Eiq '<meta[^>]+name=["\\047]robots["\\047][^>]+content=["\\047][^"\\047]*noindex|<meta[^>]+content=["\\047][^"\\047]*noindex[^"\\047]*["\\047][^>]+name=["\\047]robots["\\047]' <<< "$html"; then
               echo "::error::Indexable sitemap page unexpectedly contains noindex: $path"
               exit 1
@@ -106,7 +106,7 @@ jobs:
           INDEXABLE_PAGES
           # Internal workspaces, technical documentation and demo cabinets stay reachable by direct link but must not enter search results.
           while IFS='|' read -r path; do
-            html="$(curl --fail --location --silent --show-error --max-time 25 "$base$path")"
+            html="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base$path")"
             if ! grep -Eiq '<meta[^>]+name=["\\047]robots["\\047][^>]+content=["\\047][^"\\047]*noindex|<meta[^>]+content=["\\047][^"\\047]*noindex[^"\\047]*["\\047][^>]+name=["\\047]robots["\\047]' <<< "$html"; then
               echo "::error::Demo page is missing noindex directive: $path"
               exit 1
@@ -136,14 +136,14 @@ jobs:
           /prototype/data-contract.html
           /prototype/database-schema.html
           NOINDEX_PAGES
-          verification="$(curl --fail --location --silent --show-error --max-time 25 "$base/yandex_85472297227dd2a2.html")"
+          verification="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base/yandex_85472297227dd2a2.html")"
           if ! grep -Fq -- "Verification: 85472297227dd2a2" <<< "$verification"; then
             echo "::error::Yandex verification file is reachable but its expected token is missing."
             exit 1
           fi
           echo "Yandex verification file OK."
           while IFS='|' read -r path canonical; do
-            html="$(curl --fail --location --silent --show-error --max-time 25 "$base$path")"
+            html="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base$path")"
             expected_canonical="<link rel=\"canonical\" href=\"$base$canonical\">"
             if ! grep -Fq -- "$expected_canonical" <<< "$html"; then
               echo "::error::Canonical URL mismatch on $path (expected $base$canonical)."
