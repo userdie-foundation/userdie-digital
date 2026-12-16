@@ -30,7 +30,8 @@ permissions:
   pull-requests: read
 concurrency:
   group: userdie-robot-team
-  cancel-in-progress: true
+  # Queue overlapping runs instead of cancelling the active worker.
+  cancel-in-progress: false
 jobs:
   robots:
     runs-on: ubuntu-latest
