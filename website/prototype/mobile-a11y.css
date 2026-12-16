@@ -140,7 +140,7 @@ body{width:100%;max-width:100%;overflow-x:clip}
 @media (max-width: 480px) {
   body.workspace .ux-calendar-controls {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     grid-template-rows: auto auto;
     align-items: stretch;
     gap: 8px;
