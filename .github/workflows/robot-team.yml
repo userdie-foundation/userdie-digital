@@ -30,7 +30,8 @@ permissions:
   pull-requests: read
 concurrency:
   group: userdie-robot-team
-  cancel-in-progress: true
+  # Queue overlapping runs instead of cancelling the active worker.
+  cancel-in-progress: false
 jobs:
   robots:
     runs-on: ubuntu-latest
@@ -122,7 +123,7 @@ jobs:
               `- Commit: ${context.sha}`,
               '',
               'Откройте журнал запуска и приложенный отчёт. Workflow не исправляет код и не публикует изменения автоматически.'
-            ].join('\\n');
+            ].join('\n');
             const { owner, repo } = context.repo;
             const issues = await github.rest.issues.listForRepo({ owner, repo, state: 'open', per_page: 100 });
             const existing = issues.data.find(i => !i.pull_request && i.title === title);
