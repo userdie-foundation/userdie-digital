@@ -250,6 +250,20 @@
   });
   mobile.addEventListener('change', syncLayout);
   syncLayout();
+
+  // Dismiss the expanded mobile menu when interaction moves outside the header.
+  document.addEventListener('pointerdown', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) {
+      closeMenu();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) {
+      closeMenu();
+    }
+  });
 })();
 </script>
 
