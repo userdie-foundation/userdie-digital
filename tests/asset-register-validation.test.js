@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { validateAssetValuationEntry } from "../website/prototype/asset-register-validation.js";
+
+const complete = {
+  value: "1250000",
+  basis: "Отчёт оценщика № 12",
+  valuationSource: "Отчёт оценщика от 2026-12-10",
+  valuationMethod: "Сравнительный",
+  valuationDate: "2026-12-10",
+  asOfDate: "2026-12-18",
+  status: "Документы получены",
+};
+
+describe("asset register valuation evidence gate", () => {
+  it("allows inventory records without a monetary estimate", () => {
+    expect(validateAssetValuationEntry({ value: "", status: "Не проверено" }).valid).toBe(true);
+  });
+  it("allows an amount only when evidence, method and both dates are present", () => {
+    expect(validateAssetValuationEntry(complete)).toEqual({ valid: true, field: null, message: "" });
+  });
+  it("rejects an amount without a documentary basis", () => {
+    expect(validateAssetValuationEntry({ ...complete, basis: "" }).field).toBe("awb-basis");
+  });
+  it("rejects an amount without a valuation source or method", () => {
+    expect(validateAssetValuationEntry({ ...complete, valuationSource: "" }).field).toBe("awb-source");
+    expect(validateAssetValuationEntry({ ...complete, valuationMethod: "" }).field).toBe("awb-method");
+  });
+  it("rejects impossible or missing valuation dates", () => {
+    expect(validateAssetValuationEntry({ ...complete, valuationDate: "2026-02-30" }).field).toBe("awb-valuation-date");
+    expect(validateAssetValuationEntry({ ...complete, asOfDate: "" }).field).toBe("awb-date");
+  });
+  it("does not allow monetary estimates in an unchecked state", () => {
+    expect(validateAssetValuationEntry({ ...complete, status: "Не проверено" }).field).toBe("awb-status");
+  });
+  it("rejects negative and non-numeric amounts", () => {
+    expect(validateAssetValuationEntry({ ...complete, value: "-1" }).field).toBe("awb-value");
+    expect(validateAssetValuationEntry({ ...complete, value: "не число" }).field).toBe("awb-value");
+  });
+});
