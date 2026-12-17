@@ -233,7 +233,12 @@ console.log("Homepage assistant status badge checks passed: markup, cascade orde
 const prototypePages = [
   "website/prototype/applicant-cabinet.html",
   "website/prototype/partner-space.html",
-  "website/prototype/asset-register.html"
+  "website/prototype/asset-register.html",
+  "website/prototype/robots.html",
+  "website/prototype/analytics-dashboard.html",
+  "website/prototype/case-management.html",
+  "website/prototype/intellectual-resources.html",
+  "website/prototype/valuation-intelligence.html"
 ];
 
 class PrototypeElement {

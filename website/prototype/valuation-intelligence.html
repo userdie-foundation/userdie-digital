@@ -25,7 +25,8 @@
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
-<nav aria-label="Навигация"><a href="platform.html">Платформа</a><a href="asset-register.html">Реестр активов</a><a href="analytics-dashboard.html">Аналитический центр</a><a href="intellectual-resources.html">Банк знаний</a><a href="robots.html">Роботы</a></nav>
+<button class="prototype-menu-toggle" type="button" aria-controls="prototype-navigation" aria-expanded="false"><span class="prototype-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Меню</span></button>
+<nav id="prototype-navigation" class="primary-navigation" aria-label="Навигация"><a href="platform.html">Платформа</a><a href="asset-register.html">Реестр активов</a><a href="analytics-dashboard.html">Аналитический центр</a><a href="intellectual-resources.html">Банк знаний</a><a href="robots.html">Роботы</a></nav>
 <a class="button button-dark header-cta" href="workspace.html">Рабочее пространство ↗</a></div></header>
 <main id="main">
 <section class="vi-hero"><div class="container"><div class="vi-kicker" style="color:#dce9b7">ЦЕНТР ОЦЕНКИ АКТИВОВ · USERDIE VALUATION INTELLIGENCE</div><h1>Интеллект оценки.<br><em>Решения — на основе доказательств.</em></h1><p>Единый интеллектуальный контур для предварительного анализа финансовых, имущественных и интеллектуальных активов, подготовки оценочных сценариев и проверки полноты доказательной базы.</p><span class="vi-pill">Архитектура встроена в рабочий контур · подключение модели ожидает серверной конфигурации</span></div></section>
@@ -84,5 +85,50 @@
 
 <script>
 (()=>{const key="userdie.valuation.dossiers.local.v1",form=document.getElementById("vi-case-form"),root=document.getElementById("vi-case-list");if(!form||!root)return;const $=id=>document.getElementById(id),safe=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));let cases=[];try{const x=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(x))cases=x.filter(v=>v&&typeof v.id==="string");}catch(_){cases=[];}const save=()=>{try{localStorage.setItem(key,JSON.stringify(cases));return true;}catch(_){alert("Не удалось сохранить досье в локальном браузере.");return false;}};function readiness(x){const gates=[{ok:!!String(x.asset||"").trim(),label:"ID актива"},{ok:!!String(x.evidence||"").trim(),label:"доказательства"},{ok:!!x.approach&&x.approach!=="Не определён",label:"метод"},{ok:!!String(x.reviewer||"").trim(),label:"эксперт"},{ok:!!x.date,label:"дата проверки"}];return {done:gates.filter(g=>g.ok).length,total:gates.length,missing:gates.filter(g=>!g.ok).map(g=>g.label),complete:gates.every(g=>g.ok)};}function render(){const $=id=>document.getElementById(id);$("vi-count-total").textContent=cases.length;$("vi-count-evidence").textContent=cases.filter(x=>!String(x.evidence||"").trim()).length;$("vi-count-method").textContent=cases.filter(x=>!x.approach||x.approach==="Не определён").length;$("vi-count-date").textContent=cases.filter(x=>!x.date).length;$("vi-count-reviewer").textContent=cases.filter(x=>!String(x.reviewer||"").trim()).length;const term=String($("vi-case-search").value||"").trim().toLocaleLowerCase("ru"),filter=$("vi-readiness-filter").value;const shown=cases.filter(x=>[x.name,x.id,x.asset,x.purpose,x.approach,x.reviewer].join(" ").toLocaleLowerCase("ru").includes(term)).filter(x=>filter==="all"||(filter==="complete"?readiness(x).complete:!readiness(x).complete));$("vi-filter-count").textContent="Показано: "+shown.length+" из "+cases.length+(filter==="complete"?" · заполнены все контрольные поля":filter==="incomplete"?" · требуют заполнения":"");root.replaceChildren();if(!shown.length){const e=document.createElement("div");e.className="vi-empty";e.textContent=cases.length?"По выбранным условиям досье не найдены.":"Оценочные задания пока не созданы.";root.append(e);return;}shown.forEach(x=>{const card=document.createElement("article");card.className="vi-case";const r=readiness(x),status=x.approach==="Не определён"?"pending":"";card.innerHTML="<div class='vi-case-top'><strong>"+safe(x.name)+"</strong><span class='vi-readiness "+(r.complete?"complete":"")+"'>"+(r.complete?"Карточка заполнена":"Требует подготовки")+" · "+r.done+"/"+r.total+"</span></div><div class='vi-progress "+(r.complete?"complete":"")+"' role='progressbar' aria-label='Заполнение контрольных полей' aria-valuemin='0' aria-valuemax='5' aria-valuenow='"+r.done+"'><span style='width:"+Math.round(r.done/r.total*100)+"%'></span></div><p class='vi-gates'>"+(r.complete?"Все пять контрольных полей заполнены.":"Не заполнено: "+r.missing.map(safe).join(", "))+"</p><div class='vi-case-meta'><span>"+safe(x.purpose)+"</span><span class='"+status+"'>Подход: "+safe(x.approach||"Не определён")+"</span><span>"+(x.asset?"Актив: "+safe(x.asset):"ID актива не указан")+"</span><span>"+(x.date?"Проверка: "+safe(x.date):"Дата не назначена")+"</span></div><p>"+(x.evidence?"Требуемые доказательства: "+safe(x.evidence):"Перечень доказательств не указан")+"</p><small>Ответственный: "+safe(x.reviewer||"Не назначен")+" · Создано: "+safe(new Date(x.createdAt).toLocaleDateString("ru-RU"))+"</small><br><button type='button' data-delete='"+safe(x.id)+"' aria-label='Удалить досье "+safe(x.name)+"'>Удалить локальную запись</button>";root.append(card);});}form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),x={id:"VAL-"+Date.now().toString(36).toUpperCase(),name:String(d.get("name")).trim(),asset:String(d.get("asset")||"").trim(),purpose:d.get("purpose"),approach:d.get("approach"),reviewer:String(d.get("reviewer")||"").trim(),date:d.get("date")||"",evidence:String(d.get("evidence")||"").trim(),createdAt:new Date().toISOString()};cases.unshift(x);if(save()){form.reset();render();$("vi-case-name").focus();}});root.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;cases=cases.filter(x=>x.id!==b.dataset.delete);if(save())render();});$("vi-case-search").addEventListener("input",render);$("vi-readiness-filter").addEventListener("change",render);$("vi-export").addEventListener("click",()=>{if(!cases.length){alert("Нет досье для экспорта.");return;}const cols=["id","name","asset","purpose","approach","reviewer","date","evidence","createdAt"],q=v=>"\""+String(v??"").replace(/"/g,"\"\"")+"\"",csv="\uFEFF"+[cols.join(";"),...cases.map(x=>cols.map(k=>q(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-valuation-dossiers-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});render();})();
+</script>
+<script>
+(() => {
+  const header = document.querySelector('.header');
+  const button = document.querySelector('.prototype-menu-toggle');
+  const navigation = document.getElementById('prototype-navigation');
+  if (!header || !button || !navigation) return;
+  header.classList.add('prototype-menu-enhanced');
+  const mobile = window.matchMedia('(max-width: 680px)');
+  const closeMenu = () => {
+    button.setAttribute('aria-expanded', 'false');
+    navigation.hidden = mobile.matches;
+  };
+  const syncLayout = () => {
+    if (mobile.matches) closeMenu();
+    else {
+      navigation.hidden = false;
+      button.setAttribute('aria-expanded', 'false');
+    }
+  };
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    navigation.hidden = expanded;
+  });
+  navigation.addEventListener('click', event => {
+    if (event.target.closest('a') && mobile.matches) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      button.focus();
+    }
+  });
+  mobile.addEventListener('change', syncLayout);
+  syncLayout();
+  document.addEventListener('pointerdown', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
+})();
 </script>
 </body></html>

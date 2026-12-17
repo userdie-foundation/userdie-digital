@@ -104,7 +104,8 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="../index.html" aria-label="УСЕРДИЕ — главная"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
-<nav aria-label="Навигация"><a href="platform.html">Платформа</a><a href="asset-register.html">Центр оценки активов</a><a href="valuation-intelligence.html">Интеллект оценки</a><a href="intellectual-resources.html">Банк знаний</a><a href="workspace.html">Рабочее пространство</a><a href="case-management.html">Обращения</a></nav>
+<button class="prototype-menu-toggle" type="button" aria-controls="prototype-navigation" aria-expanded="false"><span class="prototype-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Меню</span></button>
+<nav id="prototype-navigation" class="primary-navigation" aria-label="Навигация"><a href="platform.html">Платформа</a><a href="asset-register.html">Центр оценки активов</a><a href="valuation-intelligence.html">Интеллект оценки</a><a href="intellectual-resources.html">Банк знаний</a><a href="workspace.html">Рабочее пространство</a><a href="case-management.html">Обращения</a></nav>
 <a class="button button-dark header-cta" href="workspace.html">В рабочее пространство ↗</a>
 </div></header>
 <main id="main" class="ad-shell">
@@ -176,6 +177,51 @@ const signals=[];if(overdue)signals.push(["Контрольные даты","О�
 $("ad-signals").innerHTML=signals.map(s=>"<div class='ad-list-item'><div><strong>"+safe(s[0])+"</strong><small>"+safe(s[1])+"</small></div><span class='ad-value'>ДЕМО</span></div>").join("");
 }
 $("ad-print").addEventListener("click",()=>window.print());$("ad-status").addEventListener("change",render);$("ad-priority").addEventListener("change",render);$("ad-reset").addEventListener("click",()=>{$("ad-status").value="all";$("ad-priority").value="all";render();});$("ad-export").addEventListener("click",()=>{const list=filtered();if(!list.length){alert("Нет записей для экспорта.");return;}const cols=["id","date","direction","owner","status","priority","due"],q=v=>"\""+String(v??"").replace(/"/g,"\"\"")+"\"",csv="\uFEFF"+[cols.join(";"),...list.map(x=>cols.map(k=>q(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-analytics-demo-selection.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});render();
+})();
+</script>
+<script>
+(() => {
+  const header = document.querySelector('.header');
+  const button = document.querySelector('.prototype-menu-toggle');
+  const navigation = document.getElementById('prototype-navigation');
+  if (!header || !button || !navigation) return;
+  header.classList.add('prototype-menu-enhanced');
+  const mobile = window.matchMedia('(max-width: 680px)');
+  const closeMenu = () => {
+    button.setAttribute('aria-expanded', 'false');
+    navigation.hidden = mobile.matches;
+  };
+  const syncLayout = () => {
+    if (mobile.matches) closeMenu();
+    else {
+      navigation.hidden = false;
+      button.setAttribute('aria-expanded', 'false');
+    }
+  };
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    navigation.hidden = expanded;
+  });
+  navigation.addEventListener('click', event => {
+    if (event.target.closest('a') && mobile.matches) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      button.focus();
+    }
+  });
+  mobile.addEventListener('change', syncLayout);
+  syncLayout();
+  document.addEventListener('pointerdown', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
 })();
 </script>
 </body></html>
