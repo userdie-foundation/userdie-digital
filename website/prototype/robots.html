@@ -75,7 +75,8 @@
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
-<nav aria-label="Главная навигация"><a href="../index.html">Главная</a><a href="platform.html">Карта платформы</a><a href="office.html">Операционный офис</a><a href="workspace.html">Рабочее пространство</a></nav>
+<button class="prototype-menu-toggle" type="button" aria-controls="prototype-navigation" aria-expanded="false"><span class="prototype-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Меню</span></button>
+<nav id="prototype-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html">Главная</a><a href="platform.html">Карта платформы</a><a href="office.html">Операционный офис</a><a href="workspace.html">Рабочее пространство</a></nav>
 <a class="button button-dark header-cta" href="platform.html">К платформе ↗</a>
 </div></header>
 <main id="main">
@@ -110,4 +111,49 @@
 <section class="help-section"><div class="container"><div class="help-panel"><div><p class="eyebrow">03 / СЛЕДУЮЩИЕ ШАГИ</p><h2>Сначала надёжность.<br><em>Затем масштабирование.</em></h2><p>Ежедневный робот-комплекс работает в основном репозитории. Следующие контрольные точки: завершить визуальную приёмку, продолжать отдельный контроль публичного домена, HTTPS и индексации, затем внедрять безопасные рабочие процессы для активов, обращений, партнёров и резервного восстановления.</p></div><div class="help-actions"><a class="button button-light" href="workspace.html">Открыть рабочее пространство ↗</a><a class="light-link" href="../index.html">Вернуться на сайт фонда</a></div></div></div></section>
 </main>
 <footer class="footer"><div class="container footer-inner"><a class="brand brand-footer" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a><p>Реестр помощников · демонстрационный режим</p><a href="platform.html">Карта платформы ↗</a></div></footer>
+<script>
+(() => {
+  const header = document.querySelector('.header');
+  const button = document.querySelector('.prototype-menu-toggle');
+  const navigation = document.getElementById('prototype-navigation');
+  if (!header || !button || !navigation) return;
+  header.classList.add('prototype-menu-enhanced');
+  const mobile = window.matchMedia('(max-width: 680px)');
+  const closeMenu = () => {
+    button.setAttribute('aria-expanded', 'false');
+    navigation.hidden = mobile.matches;
+  };
+  const syncLayout = () => {
+    if (mobile.matches) closeMenu();
+    else {
+      navigation.hidden = false;
+      button.setAttribute('aria-expanded', 'false');
+    }
+  };
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    navigation.hidden = expanded;
+  });
+  navigation.addEventListener('click', event => {
+    if (event.target.closest('a') && mobile.matches) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      button.focus();
+    }
+  });
+  mobile.addEventListener('change', syncLayout);
+  syncLayout();
+  document.addEventListener('pointerdown', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
+})();
+</script>
 </body></html>
