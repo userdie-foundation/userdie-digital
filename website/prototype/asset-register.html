@@ -23,7 +23,8 @@
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="../index.html#top" aria-label="Усердие — на главную"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
-<nav aria-label="Навигация"><a href="platform.html">Карта платформы</a><a href="assets-and-intellectual-capital.html">Активы</a><a href="intellectual-resources.html">Банк интеллектуальных ресурсов</a><a href="valuation-intelligence.html">Интеллект оценки</a><a href="analytics-dashboard.html">Аналитический центр</a><a href="robots.html">Команда роботов</a></nav>
+<button class="prototype-menu-toggle" type="button" aria-controls="prototype-navigation" aria-expanded="false"><span class="prototype-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Меню</span></button>
+<nav id="prototype-navigation" class="primary-navigation" aria-label="Навигация"><a href="platform.html">Карта платформы</a><a href="assets-and-intellectual-capital.html">Активы</a><a href="intellectual-resources.html">Банк интеллектуальных ресурсов</a><a href="valuation-intelligence.html">Интеллект оценки</a><a href="analytics-dashboard.html">Аналитический центр</a><a href="robots.html">Команда роботов</a></nav>
 <a class="button button-dark header-cta" href="workspace.html">Рабочее пространство ↗</a>
 </div></header>
 <main id="main">
@@ -100,6 +101,51 @@
  byId("awb-clear").addEventListener("click",()=>{if(!items.length)return;if(!confirm("Удалить все локальные записи этого браузера?"))return;items=[];if(persist())render();});
  byId("awb-export").addEventListener("click",()=>{if(!items.length){alert("Нет локальных записей для экспорта.");return;}const cols=["id","name","type","basis","value","currency","status","date","createdAt"],quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv="\uFEFF"+[cols.join(";"),...items.map(x=>cols.map(k=>quote(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-asset-register-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
  render();
+})();
+</script>
+<script>
+(() => {
+  const header = document.querySelector('.header');
+  const button = document.querySelector('.prototype-menu-toggle');
+  const navigation = document.getElementById('prototype-navigation');
+  if (!header || !button || !navigation) return;
+  header.classList.add('prototype-menu-enhanced');
+  const mobile = window.matchMedia('(max-width: 680px)');
+  const closeMenu = () => {
+    button.setAttribute('aria-expanded', 'false');
+    navigation.hidden = mobile.matches;
+  };
+  const syncLayout = () => {
+    if (mobile.matches) closeMenu();
+    else {
+      navigation.hidden = false;
+      button.setAttribute('aria-expanded', 'false');
+    }
+  };
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    navigation.hidden = expanded;
+  });
+  navigation.addEventListener('click', event => {
+    if (event.target.closest('a') && mobile.matches) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      button.focus();
+    }
+  });
+  mobile.addEventListener('change', syncLayout);
+  syncLayout();
+  document.addEventListener('pointerdown', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
 })();
 </script>
 </body></html>
