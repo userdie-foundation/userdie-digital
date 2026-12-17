@@ -53,7 +53,8 @@ body.case-page{background:var(--cm-bg);min-height:100vh;font-size:14px}
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="../index.html" aria-label="УСЕРДИЕ — главная"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
-<nav aria-label="Навигация"><a href="platform.html">Платформа</a><a href="workspace.html">Рабочее пространство</a><a href="robots.html">Роботы</a></nav>
+<button class="prototype-menu-toggle" type="button" aria-controls="prototype-navigation" aria-expanded="false"><span class="prototype-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Меню</span></button>
+<nav id="prototype-navigation" class="primary-navigation" aria-label="Навигация"><a href="platform.html">Платформа</a><a href="workspace.html">Рабочее пространство</a><a href="robots.html">Роботы</a></nav>
 <a class="button button-dark header-cta" href="platform.html">К карте ↗</a>
 </div></header>
 <main id="main" class="cm-shell">
@@ -169,6 +170,51 @@ body.case-page{background:var(--cm-bg);min-height:100vh;font-size:14px}
   applyFilters();
   const requestedCase=new URLSearchParams(window.location.search).get("case");
   if(requestedCase&&/^UD-26-[0-9]{3}$/.test(requestedCase)){const target=document.getElementById("case-"+requestedCase);if(target){target.scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});target.focus({preventScroll:true});}}
+})();
+</script>
+<script>
+(() => {
+  const header = document.querySelector('.header');
+  const button = document.querySelector('.prototype-menu-toggle');
+  const navigation = document.getElementById('prototype-navigation');
+  if (!header || !button || !navigation) return;
+  header.classList.add('prototype-menu-enhanced');
+  const mobile = window.matchMedia('(max-width: 680px)');
+  const closeMenu = () => {
+    button.setAttribute('aria-expanded', 'false');
+    navigation.hidden = mobile.matches;
+  };
+  const syncLayout = () => {
+    if (mobile.matches) closeMenu();
+    else {
+      navigation.hidden = false;
+      button.setAttribute('aria-expanded', 'false');
+    }
+  };
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    navigation.hidden = expanded;
+  });
+  navigation.addEventListener('click', event => {
+    if (event.target.closest('a') && mobile.matches) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      button.focus();
+    }
+  });
+  mobile.addEventListener('change', syncLayout);
+  syncLayout();
+  document.addEventListener('pointerdown', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (mobile.matches && button.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !header.contains(event.target)) closeMenu();
+  });
 })();
 </script>
 </body></html>
