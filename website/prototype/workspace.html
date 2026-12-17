@@ -1336,12 +1336,12 @@ function renderOverviewTasks(){
 function renderOverviewCases(){
  const root=document.getElementById("overview-cases"),summary=document.getElementById("overview-case-summary");
  if(!root)return;
- const today=localDateKey();
+ const today=localDateKey(),todayTime=Date.parse(today+"T12:00:00");
  const allCases=objects.filter(item=>item.type==="case");
  const isClosed=item=>item.status==="Завершено"||item.status==="Закрыто"||item.status==="Решение принято";
  const open=allCases.filter(item=>!isClosed(item));
- const dueDate=item=>typeof item.deadline==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.deadline)?item.deadline:"";
- const priority=item=>{const due=dueDate(item);if(due&&due<today)return 0;if(due===today)return 1;if(due&&due>today&&due<=new Date(Date.now()+7*86400000).toISOString().slice(0,10))return 2;return 3;};
+ const dueDate=item=>typeof item.deadline==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(item.deadline)?item.deadline:"";
+ const priority=item=>{const due=dueDate(item);if(!due)return 3;const delta=Math.round((Date.parse(due+"T12:00:00")-todayTime)/86400000);if(delta<0)return 0;if(delta===0)return 1;if(delta<=7)return 2;return 3;};
  const ordered=open.slice().sort((a,b)=>priority(a)-priority(b)||(dueDate(a)||"9999-12-31").localeCompare(dueDate(b)||"9999-12-31")||a.id.localeCompare(b.id));
  root.replaceChildren();
  const selected=ordered.slice(0,4);
