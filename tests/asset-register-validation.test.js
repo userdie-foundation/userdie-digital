@@ -36,4 +36,21 @@ describe("asset register valuation evidence gate", () => {
     expect(validateAssetValuationEntry({ ...complete, value: "-1" }).field).toBe("awb-value");
     expect(validateAssetValuationEntry({ ...complete, value: "не число" }).field).toBe("awb-value");
   });
+  it("flags legacy monetary records without complete evidence for review", async () => {
+    const { getAssetValuationDisplay } = await import("../website/prototype/asset-register-validation.js");
+    expect(getAssetValuationDisplay({ value: "950000", status: "Не проверено" })).toEqual({
+      hasValue: true,
+      verified: false,
+      label: "Не подтверждена — требует проверки",
+    });
+  });
+  it("keeps a legacy inventory-only record without a monetary amount", async () => {
+    const { getAssetValuationDisplay } = await import("../website/prototype/asset-register-validation.js");
+    expect(getAssetValuationDisplay({ value: "", status: "Не проверено" })).toEqual({
+      hasValue: false,
+      verified: false,
+      label: "Не указана",
+    });
+  });
+
 });
