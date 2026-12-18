@@ -114,7 +114,8 @@ import { validateAssetValuationEntry, getAssetValuationDisplay } from "./asset-r
    valuationMethod:String(d.get("valuationMethod")||""),
    valuationDate:String(d.get("valuationDate")||""),
    asOfDate:String(d.get("date")||""),
-   status:String(d.get("status")||"")
+   status:String(d.get("status")||""),
+   currency:String(d.get("currency")||"")
   });
   if(!gate.valid){alert(gate.message);byId(gate.field)?.focus();return;}
   const item={id:"LOCAL-"+Date.now().toString(36).toUpperCase(),name:String(d.get("name")).trim(),type:d.get("type"),status:d.get("status"),basis:String(d.get("basis")||"").trim(),owner:String(d.get("owner")||"").trim(),rightsBasis:String(d.get("rightsBasis")||"").trim(),encumbrances:String(d.get("encumbrances")||"").trim(),valuationMethod:String(d.get("valuationMethod")||""),valuationSource:String(d.get("valuationSource")||"").trim(),valuationDate:d.get("valuationDate")||"",expert:String(d.get("expert")||"").trim(),value:String(d.get("value")||""),currency:d.get("currency"),date:d.get("date")||"",createdAt:new Date().toISOString()};
