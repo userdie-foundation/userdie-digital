@@ -6,8 +6,10 @@ const REQUIRED_VALUATION_FIELDS = [
   ["asOfDate", "Укажите дату актуальности оценочного значения.", "awb-date"],
 ];
 
+const ALLOWED_CURRENCIES = new Set(["RUB", "USD", "EUR", "GBP"]);
+
 function isCalendarDate(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
   const date = new Date(value + "T00:00:00.000Z");
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
@@ -38,11 +40,11 @@ export function validateAssetValuationEntry(input = {}) {
   }
 
   const currency = String(input.currency ?? "").trim();
-  if (!currency || currency === "Не определена") {
+  if (!ALLOWED_CURRENCIES.has(currency)) {
     return {
       valid: false,
       field: "awb-currency",
-      message: "Для оценочной суммы необходимо указать определённую валюту.",
+      message: "Выберите поддерживаемый код валюты: RUB, USD, EUR или GBP.",
     };
   }
 
