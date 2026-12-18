@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { validateAssetValuationEntry } from "../website/prototype/asset-register-validation.js";
 
 const complete = {
@@ -13,6 +14,10 @@ const complete = {
 };
 
 describe("asset register valuation evidence gate", () => {
+  it("passes the selected currency from the form into the validation gate", () => {
+    const markup = readFileSync(new URL("../website/prototype/asset-register.html", import.meta.url), "utf8");
+    expect(markup).toContain('currency:String(d.get("currency")||"")');
+  });
   it("allows inventory records without a monetary estimate", () => {
     expect(validateAssetValuationEntry({ value: "", status: "Не проверено" }).valid).toBe(true);
   });
