@@ -29,6 +29,23 @@ export function validateAssetValuationEntry(input = {}) {
     }
   }
 
+  if (input.valuationDate > input.asOfDate) {
+    return {
+      valid: false,
+      field: "awb-valuation-date",
+      message: "Дата оценки не может быть позже даты актуальности оценочного значения.",
+    };
+  }
+
+  const currency = String(input.currency ?? "").trim();
+  if (!currency || currency === "Не определена") {
+    return {
+      valid: false,
+      field: "awb-currency",
+      message: "Для оценочной суммы необходимо указать определённую валюту.",
+    };
+  }
+
   if (input.status === "Не проверено") {
     return {
       valid: false,
