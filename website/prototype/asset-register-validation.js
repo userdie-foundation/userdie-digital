@@ -39,3 +39,22 @@ export function validateAssetValuationEntry(input = {}) {
 
   return { valid: true, field: null, message: "" };
 }
+
+
+/** Never present a legacy amount as verified unless it passes the current evidence gate. */
+export function getAssetValuationDisplay(input = {}) {
+  const rawValue = String(input.value ?? "").trim();
+  if (!rawValue) return { hasValue: false, verified: false, label: "Не указана" };
+
+  const result = validateAssetValuationEntry({
+    ...input,
+    asOfDate: input.asOfDate ?? input.date,
+  });
+  if (!result.valid) {
+    return { hasValue: true, verified: false, label: "Не подтверждена — требует проверки" };
+  }
+
+  const currency = String(input.currency ?? "").trim();
+  const formatted = Number(rawValue).toLocaleString("ru-RU");
+  return { hasValue: true, verified: true, label: [formatted, currency].filter(Boolean).join(" ") };
+}
