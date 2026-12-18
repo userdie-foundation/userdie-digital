@@ -24,6 +24,14 @@ describe("asset register valuation evidence gate", () => {
   it("allows an amount only when evidence, method and both dates are present", () => {
     expect(validateAssetValuationEntry(complete)).toEqual({ valid: true, field: null, message: "" });
   });
+  it("accepts only the currencies exposed by the form", () => {
+    for (const currency of ["RUB", "USD", "EUR", "GBP"]) {
+      expect(validateAssetValuationEntry({ ...complete, currency }).valid).toBe(true);
+    }
+    for (const currency of ["XYZ", "rub", "Не определена", ""]) {
+      expect(validateAssetValuationEntry({ ...complete, currency }).field).toBe("awb-currency");
+    }
+  });
   it("rejects an amount without a documentary basis", () => {
     expect(validateAssetValuationEntry({ ...complete, basis: "" }).field).toBe("awb-basis");
   });
@@ -37,10 +45,6 @@ describe("asset register valuation evidence gate", () => {
   });
   it("rejects valuation dates later than the as-of date", () => {
     expect(validateAssetValuationEntry({ ...complete, valuationDate: "2026-12-19" }).field).toBe("awb-valuation-date");
-  });
-  it("requires a defined currency for a monetary estimate", () => {
-    expect(validateAssetValuationEntry({ ...complete, currency: "Не определена" }).field).toBe("awb-currency");
-    expect(validateAssetValuationEntry({ ...complete, currency: "" }).field).toBe("awb-currency");
   });
   it("does not allow monetary estimates in an unchecked state", () => {
     expect(validateAssetValuationEntry({ ...complete, status: "Не проверено" }).field).toBe("awb-status");
@@ -65,5 +69,4 @@ describe("asset register valuation evidence gate", () => {
       label: "Не указана",
     });
   });
-
 });
