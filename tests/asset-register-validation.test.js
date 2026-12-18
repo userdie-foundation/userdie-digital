@@ -9,6 +9,7 @@ const complete = {
   valuationDate: "2026-12-10",
   asOfDate: "2026-12-18",
   status: "Документы получены",
+  currency: "RUB",
 };
 
 describe("asset register valuation evidence gate", () => {
@@ -28,6 +29,13 @@ describe("asset register valuation evidence gate", () => {
   it("rejects impossible or missing valuation dates", () => {
     expect(validateAssetValuationEntry({ ...complete, valuationDate: "2026-02-30" }).field).toBe("awb-valuation-date");
     expect(validateAssetValuationEntry({ ...complete, asOfDate: "" }).field).toBe("awb-date");
+  });
+  it("rejects valuation dates later than the as-of date", () => {
+    expect(validateAssetValuationEntry({ ...complete, valuationDate: "2026-12-19" }).field).toBe("awb-valuation-date");
+  });
+  it("requires a defined currency for a monetary estimate", () => {
+    expect(validateAssetValuationEntry({ ...complete, currency: "Не определена" }).field).toBe("awb-currency");
+    expect(validateAssetValuationEntry({ ...complete, currency: "" }).field).toBe("awb-currency");
   });
   it("does not allow monetary estimates in an unchecked state", () => {
     expect(validateAssetValuationEntry({ ...complete, status: "Не проверено" }).field).toBe("awb-status");
