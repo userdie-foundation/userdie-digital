@@ -164,6 +164,30 @@
 .card-open-link:focus-visible{outline:3px solid #b49a5a;outline-offset:4px;border-radius:3px}
 @media(prefers-reduced-motion:reduce){.card-open-link{transition:none}}
 </style>
+
+<style>
+/* Mobile-safe placement for homepage detail links inside explicit card grids. */
+#directions .direction-card .card-open-link,
+#program-portfolio .direction-card .card-open-link{
+  grid-column:1/-1;
+  grid-row:auto;
+  justify-self:start;
+  align-self:start;
+  display:inline-flex;
+  width:fit-content;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.5;
+}
+#program-portfolio .direction-card .card-open-link{margin-top:13px}
+@media(max-width:680px){
+  #directions .direction-card .card-open-link,
+  #program-portfolio .direction-card .card-open-link{font-size:13px;padding:10px 0}
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
