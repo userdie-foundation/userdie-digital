@@ -657,3 +657,49 @@ body:has(> .header .brand[href="#top"]) #workspace .robot-status {
   .arbor-mascot-trigger:hover,
   .arbor-mascot-trigger:focus-visible{transform:none}
 }
+
+
+/* ARBOR interactive depth layer — CSS 3D presentation with a graceful static fallback. */
+.arbor-mascot-avatar{
+  --arbor-tilt-x:0deg;
+  --arbor-tilt-y:0deg;
+  transform:perspective(680px) rotateX(var(--arbor-tilt-x)) rotateY(var(--arbor-tilt-y));
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 9px 9px rgba(8,31,21,.18));
+  transition:transform .22s ease,filter .22s ease;
+}
+.arbor-mascot-avatar rect:first-of-type{
+  transform:translateZ(5px);
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.arbor-mascot-avatar rect:nth-of-type(2){
+  transform:translateZ(10px);
+  transform-box:fill-box;
+}
+.arbor-mascot-avatar ellipse:nth-of-type(2),
+.arbor-mascot-avatar ellipse:nth-of-type(3){
+  transform-box:fill-box;
+  transform-origin:center;
+  filter:drop-shadow(0 0 2px rgba(231,217,156,.45));
+}
+.arbor-mascot-avatar circle:last-of-type{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:arbor-antenna-pulse 2.8s ease-in-out infinite;
+}
+.arbor-mascot-trigger:hover .arbor-mascot-avatar,
+.arbor-mascot-trigger:focus-visible .arbor-mascot-avatar{
+  filter:drop-shadow(0 13px 13px rgba(8,31,21,.24));
+}
+@keyframes arbor-antenna-pulse{
+  0%,100%{filter:brightness(1);transform:scale(1)}
+  50%{filter:brightness(1.2);transform:scale(1.12)}
+}
+@media(max-width:520px),(pointer:coarse){
+  .arbor-mascot-avatar{transition:filter .22s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .arbor-mascot-avatar{transition:none;transform:none!important}
+  .arbor-mascot-avatar circle:last-of-type{animation:none}
+}
