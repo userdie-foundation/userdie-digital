@@ -212,6 +212,29 @@
 @media(prefers-reduced-motion:reduce){.arbor-home-feature *{scroll-behavior:auto}}
 </style>
 
+
+<style>
+/* ARBOR — persistent, accessible robot guide on the foundation homepage. */
+.arbor-mascot{position:fixed;right:clamp(14px,2.5vw,30px);bottom:clamp(14px,2.5vw,28px);z-index:1000;display:flex;align-items:flex-end;gap:10px;font-family:inherit}
+.arbor-mascot-trigger{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border:1px solid rgba(224,205,145,.72);border-radius:999px;background:linear-gradient(145deg,#214b39,#123326);color:#fff;box-shadow:0 12px 34px rgba(10,35,25,.28);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.arbor-mascot-trigger:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(10,35,25,.34)}
+.arbor-mascot-avatar{width:58px;height:58px;display:block;flex:none;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28))}
+.arbor-mascot-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.arbor-mascot-label strong{font-size:14px;letter-spacing:.04em;color:#f3e5b8}
+.arbor-mascot-label small{margin-top:4px;font-size:11px;color:#e5eee5}
+.arbor-mascot-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(340px,calc(100vw - 28px));padding:19px;border:1px solid #d9d0ae;border-radius:18px;background:#fffdf6;color:#203b2e;box-shadow:0 18px 55px rgba(11,35,25,.24)}
+.arbor-mascot-panel[hidden]{display:none}
+.arbor-mascot-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.arbor-mascot-panel h2{margin:0;font-size:19px;color:#1c4634}
+.arbor-mascot-close{border:0;background:transparent;color:#45624f;font-size:25px;line-height:1;cursor:pointer}
+.arbor-mascot-panel p{margin:8px 0 14px;font-size:14px;line-height:1.55;color:#46584b}
+.arbor-mascot-links{display:grid;gap:8px}
+.arbor-mascot-links a{display:block;padding:10px 12px;border:1px solid #d9dfd2;border-radius:10px;color:#1e5039;text-decoration:none;font-weight:650;font-size:13px}
+.arbor-mascot-links a:hover{background:#edf3e9}
+.arbor-mascot-note{display:block;margin-top:12px;color:#68766a;font-size:11px;line-height:1.45}
+@media(max-width:520px){.arbor-mascot{right:10px;bottom:10px}.arbor-mascot-avatar{width:50px;height:50px}.arbor-mascot-trigger{padding:6px 11px 6px 6px}.arbor-mascot-label strong{font-size:12px}.arbor-mascot-label small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.arbor-mascot-trigger{transition:none}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -759,6 +782,66 @@
             event.target instanceof Node && !header.contains(event.target)) {
           closeMenu();
         }
+      });
+    })();
+  </script>
+
+  <aside class="arbor-mascot" aria-label="Цифровой помощник АРБОР">
+    <section class="arbor-mascot-panel" id="arbor-mascot-panel" role="region" aria-labelledby="arbor-mascot-title" hidden>
+      <div class="arbor-mascot-panel-head">
+        <h2 id="arbor-mascot-title">Здравствуйте! Я АРБОР.</h2>
+        <button class="arbor-mascot-close" type="button" aria-label="Закрыть окно помощника">×</button>
+      </div>
+      <p>Я помогу познакомиться с фондом «УСЕРДИЕ», найти направления работы и открыть мой город знаний.</p>
+      <nav class="arbor-mascot-links" aria-label="Быстрые переходы АРБОРа">
+        <a href="#about">О фонде «УСЕРДИЕ»</a>
+        <a href="#directions">Направления помощи</a>
+        <a href="#program-portfolio">Программы и проекты</a>
+        <a href="prototype/arbor-ai-city.html">Перейти в ARBOR AI CITY ↗</a>
+      </nav>
+      <small class="arbor-mascot-note">Демонстрационный помощник: навигация по сайту, без подключения языковой модели. Ответственные решения остаются за людьми.</small>
+    </section>
+    <button class="arbor-mascot-trigger" type="button" aria-expanded="false" aria-controls="arbor-mascot-panel">
+      <svg class="arbor-mascot-avatar" viewBox="0 0 100 100" role="img" aria-label="Робот-проводник АРБОР">
+        <defs>
+          <linearGradient id="arborBotShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f1d8"/><stop offset=".52" stop-color="#d9d1b5"/><stop offset="1" stop-color="#8b9b83"/></linearGradient>
+          <linearGradient id="arborBotFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244f3b"/><stop offset="1" stop-color="#102b22"/></linearGradient>
+          <linearGradient id="arborBotGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e6a8"/><stop offset="1" stop-color="#b98b3f"/></linearGradient>
+        </defs>
+        <ellipse cx="50" cy="91" rx="29" ry="6" fill="#071e16" opacity=".28"/>
+        <path d="M29 72 Q50 61 71 72 L78 88 Q50 98 22 88Z" fill="url(#arborBotShell)" stroke="#a99c75" stroke-width="2"/>
+        <path d="M36 74 L50 84 64 74" fill="none" stroke="url(#arborBotGold)" stroke-width="4" stroke-linecap="round"/>
+        <rect x="22" y="17" width="56" height="52" rx="19" fill="url(#arborBotShell)" stroke="#a99c75" stroke-width="2"/>
+        <rect x="29" y="27" width="42" height="31" rx="12" fill="url(#arborBotFace)" stroke="#c6a45e" stroke-width="2"/>
+        <ellipse cx="40" cy="41" rx="4" ry="5" fill="#e7d99c"/><ellipse cx="60" cy="41" rx="4" ry="5" fill="#e7d99c"/>
+        <path d="M42 50 Q50 55 58 50" fill="none" stroke="#d8c58b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M50 17 V9" stroke="#b98b3f" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="7" r="5" fill="url(#arborBotGold)" stroke="#8e6b32" stroke-width="1.5"/>
+        <path d="M22 37 L14 42 V54 L22 56 M78 37 L86 42 V54 L78 56" fill="url(#arborBotShell)" stroke="#a99c75" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M43 67 L50 72 57 67" fill="none" stroke="#b98b3f" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="50" cy="78" r="3" fill="#c69d4d"/>
+      </svg>
+      <span class="arbor-mascot-label"><strong>АРБОР</strong><small>Ваш цифровой проводник</small></span>
+    </button>
+  </aside>
+  <script>
+    (() => {
+      const root = document.querySelector(".arbor-mascot");
+      if (!root) return;
+      const trigger = root.querySelector(".arbor-mascot-trigger");
+      const panel = root.querySelector(".arbor-mascot-panel");
+      const close = root.querySelector(".arbor-mascot-close");
+      const setOpen = (open) => {
+        panel.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+        if (open) close.focus();
+      };
+      trigger.addEventListener("click", () => setOpen(panel.hidden));
+      close.addEventListener("click", () => { setOpen(false); trigger.focus(); });
+      panel.addEventListener("click", (event) => {
+        if (event.target.closest("a")) setOpen(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !panel.hidden) { setOpen(false); trigger.focus(); }
       });
     })();
   </script>
