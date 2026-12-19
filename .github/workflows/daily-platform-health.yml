@@ -84,12 +84,12 @@ jobs:
           echo "robots.txt OK."
           sitemap="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base/sitemap.xml")"
           url_count="$(printf '%s' "$sitemap" | grep -o '<loc>' | wc -l | tr -d ' ')"
-          if [ "$url_count" -ne 5 ]; then
-            echo "::error::Expected 5 indexable sitemap URLs, received $url_count."
+          if [ "$url_count" -ne 7 ]; then
+            echo "::error::Expected 7 indexable sitemap URLs, received $url_count."
             exit 1
           fi
           echo "Sitemap OK: $url_count URLs."
-          # Only the five approved public pages must remain indexable.
+          # Only the seven approved public pages must remain indexable.
           while IFS='|' read -r path; do
             html="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base$path")"
             if grep -Eiq '<meta[^>]+name=["\\047]robots["\\047][^>]+content=["\\047][^"\\047]*noindex|<meta[^>]+content=["\\047][^"\\047]*noindex[^"\\047]*["\\047][^>]+name=["\\047]robots["\\047]' <<< "$html"; then
@@ -103,6 +103,8 @@ jobs:
           /prototype/platform.html
           /prototype/project-portfolio.html
           /prototype/assets-and-intellectual-capital.html
+          /prototype/fund-profile.html
+          /prototype/arbor-ai-city.html
           INDEXABLE_PAGES
           # Internal workspaces, technical documentation and demo cabinets stay reachable by direct link but must not enter search results.
           while IFS='|' read -r path; do
@@ -166,9 +168,11 @@ jobs:
           /prototype/assets-and-intellectual-capital.html|/prototype/assets-and-intellectual-capital.html
           /prototype/robots.html|/prototype/robots.html
           /prototype/office.html|/prototype/office.html
+          /prototype/fund-profile.html|/prototype/fund-profile.html
+          /prototype/arbor-ai-city.html|/prototype/arbor-ai-city.html
           PUBLIC_PAGES
-          echo "status=PASS — robots.txt, sitemap (5 indexable URLs), Yandex verification, 10 published pages and canonical/OG URLs" >> "$GITHUB_OUTPUT"
-          echo "Public discovery endpoints, 5 indexable sitemap URLs, 10 published pages and canonical/OG URLs passed."
+          echo "status=PASS — robots.txt, sitemap (7 indexable URLs), Yandex verification, 12 published pages and canonical/OG URLs" >> "$GITHUB_OUTPUT"
+          echo "Public discovery endpoints, 7 indexable sitemap URLs, 12 published pages and canonical/OG URLs passed."
       - name: Publish readable health report
         id: report
         if: always()
