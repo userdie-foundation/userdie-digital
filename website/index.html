@@ -849,14 +849,15 @@
 <script>
 (() => {
   const mascot = document.querySelector(".arbor-mascot");
-  const avatar = mascot && mascot.querySelector(".arbor-mascot-avatar");
+  const trigger = mascot && mascot.querySelector(".arbor-mascot-trigger");
+  const avatar = trigger && trigger.querySelector(".arbor-mascot-avatar");
   if (!avatar || !window.matchMedia("(pointer:fine)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let frame = 0;
-  mascot.addEventListener("pointermove", (event) => {
+  trigger.addEventListener("pointermove", (event) => {
     if (frame) cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      const bounds = mascot.getBoundingClientRect();
+      const bounds = trigger.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - .5;
       const y = (event.clientY - bounds.top) / bounds.height - .5;
       avatar.style.setProperty("--arbor-tilt-y", (x * 9).toFixed(2) + "deg");
@@ -864,7 +865,7 @@
       frame = 0;
     });
   });
-  mascot.addEventListener("pointerleave", () => {
+  trigger.addEventListener("pointerleave", () => {
     avatar.style.setProperty("--arbor-tilt-x", "0deg");
     avatar.style.setProperty("--arbor-tilt-y", "0deg");
   });
