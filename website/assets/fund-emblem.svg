@@ -1,40 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="title desc">
-<title id="title">Эмблема фонда «УСЕРДИЕ»</title>
-<desc id="desc">Фирменное дерево фонда: тёмно-зелёная крона, ветви, ствол и корни.</desc>
-<g fill="#155b32">
-<!-- центральная верхушка и верхние ярусы кроны -->
-<ellipse cx="180" cy="42" rx="9" ry="22" transform="rotate(2 180 42)"/>
-<ellipse cx="151" cy="53" rx="8" ry="20" transform="rotate(-31 151 53)"/>
-<ellipse cx="209" cy="53" rx="8" ry="20" transform="rotate(31 209 53)"/>
-<ellipse cx="128" cy="73" rx="8" ry="19" transform="rotate(-43 128 73)"/>
-<ellipse cx="232" cy="73" rx="8" ry="19" transform="rotate(43 232 73)"/>
-<ellipse cx="96" cy="91" rx="8" ry="19" transform="rotate(-52 96 91)"/>
-<ellipse cx="264" cy="91" rx="8" ry="19" transform="rotate(52 264 91)"/>
-<ellipse cx="166" cy="78" rx="7" ry="17" transform="rotate(-13 166 78)"/>
-<ellipse cx="194" cy="78" rx="7" ry="17" transform="rotate(13 194 78)"/>
-<ellipse cx="75" cy="121" rx="8" ry="18" transform="rotate(-62 75 121)"/>
-<ellipse cx="285" cy="121" rx="8" ry="18" transform="rotate(62 285 121)"/>
-<ellipse cx="116" cy="116" rx="8" ry="19" transform="rotate(-42 116 116)"/>
-<ellipse cx="244" cy="116" rx="8" ry="19" transform="rotate(42 244 116)"/>
-<ellipse cx="146" cy="105" rx="7" ry="17" transform="rotate(-25 146 105)"/>
-<ellipse cx="214" cy="105" rx="7" ry="17" transform="rotate(25 214 105)"/>
-<ellipse cx="55" cy="151" rx="7" ry="17" transform="rotate(-70 55 151)"/>
-<ellipse cx="305" cy="151" rx="7" ry="17" transform="rotate(70 305 151)"/>
-<ellipse cx="91" cy="151" rx="8" ry="18" transform="rotate(-55 91 151)"/>
-<ellipse cx="269" cy="151" rx="8" ry="18" transform="rotate(55 269 151)"/>
-<ellipse cx="126" cy="148" rx="8" ry="18" transform="rotate(-35 126 148)"/>
-<ellipse cx="234" cy="148" rx="8" ry="18" transform="rotate(35 234 148)"/>
-<ellipse cx="158" cy="132" rx="7" ry="17" transform="rotate(-16 158 132)"/>
-<ellipse cx="202" cy="132" rx="7" ry="17" transform="rotate(16 202 132)"/>
-<ellipse cx="104" cy="183" rx="8" ry="18" transform="rotate(-54 104 183)"/>
-<ellipse cx="256" cy="183" rx="8" ry="18" transform="rotate(54 256 183)"/>
-<ellipse cx="139" cy="177" rx="8" ry="18" transform="rotate(-29 139 177)"/>
-<ellipse cx="221" cy="177" rx="8" ry="18" transform="rotate(29 221 177)"/>
-<ellipse cx="173" cy="160" rx="7" ry="16" transform="rotate(-8 173 160)"/>
-<ellipse cx="187" cy="160" rx="7" ry="16" transform="rotate(8 187 160)"/>
+<title id="title">Эмблема благотворительного фонда «УСЕРДИЕ»</title>
+<desc id="desc">Стилизованное дерево с живой кроной, золотыми прожилками листьев, крепким стволом и расходящимися корнями — символ заботы, устойчивости и роста.</desc>
+<defs>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#397b4b"/><stop offset=".55" stop-color="#17603a"/><stop offset="1" stop-color="#10452f"/></linearGradient>
+  <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#276b43"/><stop offset="1" stop-color="#103d2d"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4cc8b"/><stop offset="1" stop-color="#b4944f"/></linearGradient>
+</defs>
+<!-- Crown: individually shaped leaves remain clear at small sizes -->
+<g fill="url(#leaf)">
+  <path d="M177 91C151 73 153 42 177 20C197 46 197 72 177 91Z"/>
+  <path d="M158 111C124 105 104 80 111 51C140 56 160 78 158 111Z"/>
+  <path d="M201 111C235 105 255 80 248 51C219 56 199 78 201 111Z"/>
+  <path d="M123 139C91 143 65 125 61 96C91 91 117 109 123 139Z"/>
+  <path d="M237 139C269 143 295 125 299 96C269 91 243 109 237 139Z"/>
+  <path d="M145 151C112 161 82 149 70 123C98 108 130 119 145 151Z"/>
+  <path d="M215 151C248 161 278 149 290 123C262 108 230 119 215 151Z"/>
+  <path d="M176 151C145 140 132 113 145 88C173 101 186 125 176 151Z"/>
+  <path d="M184 151C215 140 228 113 215 88C187 101 174 125 184 151Z"/>
+  <path d="M111 177C81 190 52 182 36 157C61 137 94 144 111 177Z"/>
+  <path d="M249 177C279 190 308 182 324 157C299 137 266 144 249 177Z"/>
+  <path d="M145 184C117 202 86 198 66 176C87 151 122 153 145 184Z"/>
+  <path d="M215 184C243 202 274 198 294 176C273 151 238 153 215 184Z"/>
+  <path d="M177 190C149 175 139 148 154 126C180 141 190 166 177 190Z"/>
+  <path d="M183 190C211 175 221 148 206 126C180 141 170 166 183 190Z"/>
 </g>
-<!-- Изогнутый ствол и расходящиеся ветви -->
-<path d="M174 278 C184 247 179 218 176 190 C173 171 162 157 148 144 C164 148 178 160 184 174 C191 154 205 139 225 130 C207 148 196 166 191 190 C191 222 198 249 198 278 C191 272 183 272 174 278Z" fill="#164f2e"/>
-<!-- открытые корни, характерный широкий силуэт -->
-<path d="M179 270 C158 273 135 282 106 295 C131 291 153 286 177 285 C197 285 224 290 257 296 C235 283 212 274 191 270 C188 273 183 273 179 270Z" fill="#164f2e"/>
+<!-- Fine golden leaf veins -->
+<g fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+  <path d="M177 82L177 34M151 100L119 62M209 100L241 62M112 129L73 103M248 129L287 103M132 164L82 151M228 164L278 151M174 169L154 137M186 169L206 137"/>
+</g>
+<!-- A single branching trunk, drawn as a continuous organic silhouette -->
+<path d="M170 292C176 263 177 235 174 207C172 190 160 174 143 160C160 165 174 176 181 190C190 169 207 154 229 146C210 163 196 182 190 207C187 238 190 266 195 292C188 287 178 287 170 292Z" fill="url(#trunk)"/>
+<!-- Roots -->
+<path d="M179 282C157 286 135 298 104 318C132 309 156 303 179 301C203 301 229 309 258 318C229 298 207 286 187 282Z" fill="url(#trunk)"/>
+<path d="M179 293C162 304 151 316 145 333M187 293C205 305 216 317 222 333M181 297C179 311 180 324 181 340" fill="none" stroke="#174f35" stroke-width="5" stroke-linecap="round"/>
+<path d="M145 333L132 340M222 333L235 340" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
 </svg>
