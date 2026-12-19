@@ -576,3 +576,84 @@ body:has(> .header .brand[href="#top"]) #workspace .robot-status {
     line-height: 1.4;
   }
 }
+
+
+/* ARBOR mascot motion pass — lightweight depth and character animation.
+   CSS/SVG only: no video, autoplay, external runtime, or additional network requests. */
+.arbor-mascot{perspective:900px}
+.arbor-mascot-trigger{
+  position:relative;
+  isolation:isolate;
+  transform-style:preserve-3d;
+  animation:arbor-mascot-arrive .85s cubic-bezier(.2,.75,.25,1) both;
+}
+.arbor-mascot-trigger::before{
+  position:absolute;
+  z-index:-1;
+  inset:-5px;
+  border-radius:999px;
+  background:linear-gradient(120deg,rgba(224,205,145,.42),rgba(79,139,101,.18),rgba(224,205,145,.34));
+  filter:blur(12px);
+  opacity:.55;
+  content:"";
+  animation:arbor-mascot-aura 5.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.arbor-mascot-avatar{
+  transform-origin:50% 82%;
+  animation:arbor-mascot-float 4.8s ease-in-out infinite;
+}
+.arbor-mascot-avatar ellipse:nth-of-type(2),
+.arbor-mascot-avatar ellipse:nth-of-type(3){
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:arbor-mascot-blink 6.2s ease-in-out infinite;
+}
+.arbor-mascot-avatar ellipse:nth-of-type(3){animation-delay:.08s}
+.arbor-mascot-trigger:hover .arbor-mascot-avatar,
+.arbor-mascot-trigger:focus-visible .arbor-mascot-avatar{
+  animation-play-state:paused;
+  transform:translateY(-2px) rotate(-3deg);
+}
+.arbor-mascot-trigger:hover,
+.arbor-mascot-trigger:focus-visible{
+  transform:translateY(-3px) rotateY(-4deg) rotateX(2deg);
+}
+.arbor-mascot-panel{
+  transform-origin:bottom right;
+  animation:arbor-panel-enter .22s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes arbor-mascot-arrive{
+  from{opacity:0;transform:translate3d(0,18px,0) scale(.94)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes arbor-mascot-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(0,-5px,0) rotate(1.5deg)}
+}
+@keyframes arbor-mascot-blink{
+  0%,91%,95%,100%{transform:scaleY(1)}
+  93%{transform:scaleY(.12)}
+}
+@keyframes arbor-mascot-aura{
+  0%,100%{opacity:.35;transform:scale(.98)}
+  50%{opacity:.72;transform:scale(1.035)}
+}
+@keyframes arbor-panel-enter{
+  from{opacity:0;transform:translateY(8px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:520px){
+  .arbor-mascot-trigger:hover,
+  .arbor-mascot-trigger:focus-visible{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .arbor-mascot-trigger,
+  .arbor-mascot-trigger::before,
+  .arbor-mascot-avatar,
+  .arbor-mascot-avatar ellipse,
+  .arbor-mascot-panel{animation:none!important}
+  .arbor-mascot-trigger,
+  .arbor-mascot-trigger:hover,
+  .arbor-mascot-trigger:focus-visible{transform:none}
+}
