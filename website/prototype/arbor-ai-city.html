@@ -278,6 +278,40 @@
  .arbor-leaf{transform:rotate(-8deg)}
 }
 
+
+/* Guided district hand-off: visible route state and direct passport action. */
+.arbor-card.arbor-guided{
+ border-color:#b99b55;
+ box-shadow:0 0 0 3px #d5bd7b44,0 16px 34px #173f321c;
+ background:linear-gradient(145deg,#fffdf5,#f2efdf);
+}
+.arbor-card.arbor-guided::before{
+ content:"ВЫБРАННЫЙ РАЙОН";
+ display:inline-block;
+ margin:0 0 8px;
+ padding:4px 7px;
+ border-radius:4px;
+ background:#e9dfbf;
+ color:#735f31;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+.arbor-response-action{margin-top:10px}
+.arbor-open-profile{
+ min-height:36px;
+ padding:8px 12px;
+ border:1px solid #b99c5c;
+ border-radius:8px;
+ background:#fffdf5;
+ color:#31543e;
+ font:700 11px/1.3 inherit;
+ cursor:pointer;
+}
+.arbor-open-profile:hover{background:#f1ead3}
+.arbor-open-profile:focus-visible{outline:3px solid #d4b96e;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.arbor-card.arbor-guided{transition:none}}
+
 </style></head><body class="arbor">
 <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
 <main><section class="arbor-hero"><div class="aw"><p class="arbor-kicker">USERDIE DIGITAL · ИНТЕЛЛЕКТУАЛЬНАЯ ЭКОСИСТЕМА</p><h1>ARBOR <span>AI CITY</span></h1><p class="arbor-lead">Цифровой город искусственного интеллекта, растущий вокруг дерева знаний. Пространство, где специализированные ИИ-помощники помогают людям, исследуют, обучают и поддерживают гуманитарные инициативы.</p><div class="arbor-actions"><a class="arbor-btn" href="#districts">Исследовать город ↓</a><a class="arbor-btn alt" href="../index.html">На главную</a></div><figure class="arbor-visual"><img src="../assets/arbor-ai-city.svg" alt="Дерево знаний ARBOR AI CITY с шестью районами и роботом-проводником АРБОР"><figcaption>Дерево знаний объединяет шесть специализированных районов. Робот АРБОР — будущий цифровой проводник по экосистеме.</figcaption></figure><section class="arbor-3d" aria-labelledby="arbor-world-title"><header class="arbor-3d-head"><span class="eyebrow">EXPLORE THE LIVING KNOWLEDGE TREE</span><h2 id="arbor-world-title">Интерактивное дерево ARBOR</h2><p>Выберите район — дерево откроет его назначение и покажет роль интеллектуального помощника.</p></header><div class="arbor-world"><div class="arbor-tree" aria-hidden="true"><div class="arbor-crown"><span class="arbor-leaf arbor-leaf-a"></span><span class="arbor-leaf arbor-leaf-b"></span><span class="arbor-leaf arbor-leaf-c"></span><span class="arbor-leaf arbor-leaf-d"></span></div><div class="arbor-trunk"></div><div class="arbor-root"></div></div><div class="arbor-orbit" role="group" aria-label="Шесть районов ARBOR AI CITY"><button class="arbor-district" type="button" data-arbor-district="humanity" aria-pressed="false"><span>01 · HUMANITY</span>Город помощи</button><button class="arbor-district" type="button" data-arbor-district="research" aria-pressed="false"><span>02 · RESEARCH</span>Город исследований</button><button class="arbor-district" type="button" data-arbor-district="assets" aria-pressed="false"><span>03 · ASSETS</span>Город активов</button><button class="arbor-district" type="button" data-arbor-district="partners" aria-pressed="false"><span>04 · PARTNERS</span>Город партнёров</button><button class="arbor-district" type="button" data-arbor-district="education" aria-pressed="false"><span>05 · EDUCATION</span>Город образования</button><button class="arbor-district" type="button" data-arbor-district="creative" aria-pressed="false"><span>06 · CREATIVE</span>Город творчества</button></div></div><div class="arbor-3d-status" id="arbor-3d-status" role="status" aria-live="polite"><strong>Добро пожаловать в ARBOR AI CITY</strong>Нажмите на один из шести районов, чтобы исследовать его назначение.</div><p class="arbor-3d-hint">Лёгкая CSS 3D-сцена · работает без внешних библиотек · адаптирована для мобильных устройств</p></section><section class="arbor-film" aria-labelledby="arbor-film-title"><div class="arbor-film-head"><div><h2 id="arbor-film-title">Город оживает</h2><p>Первое кинематографическое путешествие по ARBOR AI CITY.</p></div></div><video controls muted loop playsinline preload="none" poster="../assets/arbor-ai-city.svg" aria-label="Кинематографический видеоролик ARBOR AI CITY"><source src="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4" type="video/mp4">Ваш браузер не поддерживает встроенное видео. <a href="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4">Открыть видеоролик</a>.</video><p class="arbor-film-note">Видео запускается только по запросу посетителя. Это снижает расход мобильного трафика и не создаёт неожиданного воспроизведения.</p></section><aside class="arbor-guide" id="guide"><div><h2>Познакомьтесь с АРБОРом</h2><p>АРБОР — имя будущего робота-проводника. Его задача — помочь человеку сориентироваться в цифровом городе и найти нужное направление.</p><details><summary>Что АРБОР сможет делать после запуска?</summary><p>Объяснять назначение районов, направлять к профильным помощникам, находить ответы в утверждённой базе знаний и показывать источники. Он не будет самостоятельно принимать юридически значимые решения, распоряжаться средствами или подтверждать оценку активов.</p></details></div><div class="arbor-guide-mark" aria-hidden="true">A</div></aside></div></section>
@@ -425,9 +459,23 @@
       response.hidden = false;
       const target = document.getElementById("district-" + button.dataset.arborAction);
       if (target) {
+        document.querySelectorAll(".arbor-card.arbor-guided").forEach((card) => card.classList.remove("arbor-guided"));
+        target.classList.add("arbor-guided");
         target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"center"});
         target.setAttribute("tabindex","-1");
         target.focus({preventScroll:true});
+        const profileButton = target.querySelector("[data-agent]");
+        if (profileButton) {
+          const actionWrap = document.createElement("div");
+          actionWrap.className = "arbor-response-action";
+          const action = document.createElement("button");
+          action.type = "button";
+          action.className = "arbor-open-profile";
+          action.textContent = "Открыть паспорт помощника ↗";
+          action.addEventListener("click", () => profileButton.click());
+          actionWrap.append(action);
+          response.append(actionWrap);
+        }
       }
     });
   });
