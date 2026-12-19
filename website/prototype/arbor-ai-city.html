@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f32"><meta name="description" content="ARBOR AI CITY — концепция цифрового города искусственного интеллекта фонда УСЕРДИЕ."><title>ARBOR AI CITY — цифровой город ИИ | УСЕРДИЕ</title><link rel="stylesheet" href="../styles.css">
+<style>
+.arbor{background:#f6f5ef;color:#243d30}.arbor-hero{padding:58px 0 44px;background:radial-gradient(circle at 50% 15%,#38694c,#173f32 58%,#102c24);color:#f7f5e9}.aw{width:min(1100px,calc(100% - 36px));margin:auto}.arbor-kicker{color:#e2ce91;font-size:11px;letter-spacing:2px;font-weight:800}.arbor h1{font-size:clamp(40px,7vw,76px);line-height:1.03;letter-spacing:-2px;margin:14px 0}.arbor h1 span{color:#e1cc8e}.arbor-lead{max-width:760px;color:#e2e9df;font-size:16px;line-height:1.8}.arbor-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.arbor-btn{display:inline-block;padding:12px 18px;border-radius:5px;background:#dfc987;color:#183c2d;text-decoration:none;font-weight:700}.arbor-btn.alt{background:transparent;border:1px solid #cbb779;color:#f6f0dd}.arbor-visual{margin:28px 0 0;border:1px solid #bba56866;border-radius:18px;overflow:hidden;background:#234b38}.arbor-visual img{width:100%;height:auto;max-height:560px;object-fit:contain;display:block}.arbor-guide{margin:24px 0 0;padding:20px 22px;border:1px solid #bda96d;border-radius:12px;background:#214b38;color:#f3efdf;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.arbor-guide h2{color:#f0dda7;font-size:20px;margin:0 0 6px}.arbor-guide p{color:#d9e3d5;font-size:13px;line-height:1.7;margin:0}.arbor-guide details{margin-top:12px}.arbor-guide summary{cursor:pointer;color:#f0dda7;font-size:13px;font-weight:700}.arbor-guide details p{margin-top:8px;max-width:760px}.arbor-guide-mark{width:72px;height:72px;border:2px solid #d7c184;border-radius:24px;display:grid;place-items:center;color:#f2dda1;font-size:30px;font-weight:800;background:#173a2e;box-shadow:0 0 0 7px #ffffff0a}@media(max-width:520px){.arbor-guide{grid-template-columns:1fr}.arbor-guide-mark{display:none}}.arbor-visual figcaption{padding:12px 16px;color:#e8dfc2;font-size:12px}.arbor-section{padding:44px 0}.arbor-section h2{font-size:clamp(26px,4vw,39px);color:#214b36;margin:0 0 12px}.arbor-intro{max-width:780px;color:#637367;line-height:1.8}.arbor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.arbor-card{background:#fff;border:1px solid #e2e4d9;border-radius:11px;padding:19px;min-width:0}.arbor-card small{color:#a68a4d;font-weight:800;letter-spacing:1px}.arbor-card h3{color:#244b37;margin:9px 0 7px;font-size:18px}.arbor-card p{color:#657268;font-size:13px;line-height:1.7;margin:0 0 12px}.arbor-tag{display:inline-block;border-radius:30px;padding:5px 9px;background:#f1efe5;color:#75643d;font-size:10px;font-weight:700}.arbor-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.arbor-principles article{padding:16px;border-left:3px solid #b49a5a;background:#eeefe7}.arbor-principles b{display:block;color:#284c38;margin-bottom:5px}.arbor-principles p{margin:0;color:#637267;font-size:13px;line-height:1.65}.arbor-note{margin-top:22px;padding:17px 19px;border:1px solid #dfd4b5;border-radius:8px;background:#f1eee3;color:#5f604f;font-size:13px;line-height:1.8}.arbor-foot{padding:24px 0;border-top:1px solid #dfe2d8;color:#6b776d;font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.arbor-foot a{color:#315c40}@media(max-width:760px){.arbor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arbor-hero{padding:40px 0 32px}}@media(max-width:520px){.arbor-grid,.arbor-principles{grid-template-columns:1fr}.arbor h1{letter-spacing:-1px}}
+
+.arbor-city-nav{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0 0}.arbor-city-nav a{padding:9px 13px;border:1px solid #c9d0c1;border-radius:999px;background:#fff;color:#31523d;font-size:12px;font-weight:700}.arbor-city-nav a:focus-visible,.arbor-open:focus-visible{outline:3px solid #9a7b39;outline-offset:3px}.arbor-open{margin-top:4px;padding:8px 11px;border:1px solid #c8b77e;border-radius:6px;background:#f8f5e9;color:#31523d;font:700 12px/1.4 'DM Sans',Arial,sans-serif;cursor:pointer}.arbor-passport{margin-top:26px;padding:22px;border:1px solid #c9bd98;border-radius:13px;background:#fff}.arbor-passport[hidden]{display:none}.arbor-passport-head{display:flex;justify-content:space-between;gap:14px;align-items:start;flex-wrap:wrap}.arbor-passport h3{margin:5px 0 8px;color:#244b37;font-size:24px}.arbor-passport p{color:#657268;font-size:13px;line-height:1.7}.arbor-passport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.arbor-passport-item{padding:14px;background:#f3f2eb;border-radius:8px}.arbor-passport-item b{display:block;margin-bottom:6px;color:#31523d;font-size:12px}.arbor-passport-item p{margin:0}.arbor-passport-status{display:inline-block;padding:5px 9px;border-radius:30px;background:#f1eee3;color:#75643d;font-size:10px;font-weight:800}.arbor-close{border:0;background:transparent;color:#536b58;font-size:13px;font-weight:700;cursor:pointer;padding:8px}.arbor-guide-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.arbor-guide-tools a{color:#f0dda7;text-decoration:underline;text-underline-offset:3px;font-size:12px}@media(max-width:520px){.arbor-passport-grid{grid-template-columns:1fr}.arbor-passport{padding:16px}}
+
+
+/* ARBOR guide widget */
+.arbor-companion{position:fixed;right:22px;bottom:22px;z-index:1000;font-family:inherit}
+.arbor-launcher{display:flex;align-items:center;gap:11px;padding:9px 16px 9px 9px;border:1px solid #d7c58d;border-radius:999px;background:linear-gradient(135deg,#214d39,#123428);color:#fff8e6;box-shadow:0 12px 34px #102c2455;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.arbor-launcher:hover{transform:translateY(-2px);box-shadow:0 16px 38px #102c2466}
+.arbor-bot-avatar{width:46px;height:46px;flex:0 0 46px;border:2px solid #d9c486;border-radius:16px;background:linear-gradient(145deg,#f5f0d9,#b9cbb4);display:grid;place-items:center;box-shadow:inset 0 0 0 3px #fff8}
+.arbor-bot-avatar svg{width:35px;height:35px}
+.arbor-launcher-copy{text-align:left;line-height:1.25}
+.arbor-launcher-copy strong{display:block;font-size:13px;letter-spacing:.3px}
+.arbor-launcher-copy small{display:block;margin-top:3px;color:#e1d5ad;font-size:10px}
+.arbor-online-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#b9d99b;margin-right:5px;box-shadow:0 0 0 3px #b9d99b22}
+.arbor-chat{position:absolute;right:0;bottom:68px;width:min(365px,calc(100vw - 32px));overflow:hidden;border:1px solid #cbb981;border-radius:20px;background:#fbfaf5;color:#294535;box-shadow:0 22px 65px #102c2440;transform-origin:bottom right;animation:arbor-rise .22s ease-out}
+.arbor-chat[hidden]{display:none}
+@keyframes arbor-rise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.arbor-chat-head{display:flex;align-items:center;gap:11px;padding:16px 17px;background:radial-gradient(circle at 80% 0,#477451,#173e30 70%);color:#fff8e6}
+.arbor-chat-head .arbor-bot-avatar{width:42px;height:42px;flex-basis:42px}
+.arbor-chat-head strong{display:block;font-size:14px}
+.arbor-chat-head small{display:block;margin-top:3px;color:#e2d6b2;font-size:10px}
+.arbor-chat-close{margin-left:auto;border:1px solid #ffffff55;border-radius:50%;width:32px;height:32px;background:#ffffff12;color:#fff;font-size:19px;cursor:pointer}
+.arbor-chat-body{padding:17px;max-height:min(440px,62vh);overflow:auto}
+.arbor-message{padding:13px 14px;border:1px solid #e6e1d1;border-radius:4px 15px 15px 15px;background:#fff;font-size:12px;line-height:1.65;color:#506354}
+.arbor-message strong{color:#274c37}
+.arbor-message-note{display:block;margin-top:8px;color:#8a7951;font-size:10px}
+.arbor-chat-label{margin:17px 0 9px;color:#8b7950;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.arbor-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.arbor-quick-actions button{min-height:48px;padding:9px 10px;border:1px solid #dcd6c2;border-radius:10px;background:#fff;color:#31543e;text-align:left;font:700 11px/1.4 inherit;cursor:pointer;transition:background .15s,border-color .15s}
+.arbor-quick-actions button:hover{background:#f0f0e6;border-color:#b9a56c}
+.arbor-quick-actions button span{display:block;margin-bottom:3px;color:#a0874d;font-size:9px;letter-spacing:.8px}
+.arbor-chat-foot{padding:10px 17px;border-top:1px solid #e9e4d5;color:#8a8879;font-size:10px;line-height:1.5}
+.arbor-chat-response{margin-top:12px;padding:12px;border-left:3px solid #b79c5b;border-radius:0 9px 9px 0;background:#f0f0e7;color:#526252;font-size:11px;line-height:1.6}
+.arbor-chat-response[hidden]{display:none}
+.arbor-launcher:focus-visible,.arbor-chat button:focus-visible{outline:3px solid #d4b96e;outline-offset:3px}
+@media(max-width:520px){.arbor-companion{right:13px;bottom:13px}.arbor-launcher{padding:7px 12px 7px 7px}.arbor-bot-avatar{width:42px;height:42px;flex-basis:42px}.arbor-chat{bottom:62px;right:-2px}.arbor-chat-body{padding:14px}}
+@media(prefers-reduced-motion:reduce){.arbor-launcher,.arbor-chat{animation:none;transition:none}}
+</style></head><body class="arbor">
+<header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
+<main><section class="arbor-hero"><div class="aw"><p class="arbor-kicker">USERDIE DIGITAL · ИНТЕЛЛЕКТУАЛЬНАЯ ЭКОСИСТЕМА</p><h1>ARBOR <span>AI CITY</span></h1><p class="arbor-lead">Цифровой город искусственного интеллекта, растущий вокруг дерева знаний. Пространство, где специализированные ИИ-помощники помогают людям, исследуют, обучают и поддерживают гуманитарные инициативы.</p><div class="arbor-actions"><a class="arbor-btn" href="#districts">Исследовать город ↓</a><a class="arbor-btn alt" href="../index.html">На главную</a></div><figure class="arbor-visual"><img src="../assets/arbor-ai-city.svg" alt="Дерево знаний ARBOR AI CITY с шестью районами и роботом-проводником АРБОР"><figcaption>Дерево знаний объединяет шесть специализированных районов. Робот АРБОР — будущий цифровой проводник по экосистеме.</figcaption></figure><aside class="arbor-guide" id="guide"><div><h2>Познакомьтесь с АРБОРом</h2><p>АРБОР — имя будущего робота-проводника. Его задача — помочь человеку сориентироваться в цифровом городе и найти нужное направление.</p><details><summary>Что АРБОР сможет делать после запуска?</summary><p>Объяснять назначение районов, направлять к профильным помощникам, находить ответы в утверждённой базе знаний и показывать источники. Он не будет самостоятельно принимать юридически значимые решения, распоряжаться средствами или подтверждать оценку активов.</p></details></div><div class="arbor-guide-mark" aria-hidden="true">A</div></aside></div></section>
+<section class="arbor-section"><div class="aw"><h2>Одно дерево. Множество интеллектов.</h2><p class="arbor-intro">Корни — знания и проверенные источники. Ствол — общие правила и координация. Ветви — самостоятельные направления ИИ. Листья — новые задачи, а плоды — полезные результаты, проверенные там, где это необходимо, человеком.</p><div class="arbor-principles"><article><b>Корни · Знания</b><p>Документы, методики и источники в пределах разрешённых прав доступа.</p></article><article><b>Ствол · АРБОР</b><p>Будущий центральный проводник: помогает определить задачу и выбрать нужный сервис.</p></article><article><b>Ветви · Специализация</b><p>Отдельные помощники с собственными задачами, инструкциями и ограничениями.</p></article><article><b>Плоды · Результаты</b><p>Полезные ответы, подготовленные материалы и выполненные задачи.</p></article></div></div></section>
+<section class="arbor-section" id="districts"><div class="aw"><h2>Районы цифрового города</h2><p class="arbor-intro">Районы уже описаны как концепция. Реальные ИИ-сервисы будут подключаться после выбора моделей, настройки защищённого серверного слоя и проверки полномочий.</p><nav class="arbor-city-nav" aria-label="Навигация по районам ARBOR"><a href="#district-humanity">01 · Помощь</a><a href="#district-assets">02 · Активы</a><a href="#district-research">03 · Исследования</a><a href="#district-partners">04 · Партнёры</a><a href="#district-education">05 · Образование</a><a href="#district-creative">06 · Творчество</a></nav>
+<div class="arbor-grid">
+<article class="arbor-card" id="district-humanity"><small>01 · HUMANITY</small><h3>Город помощи</h3><p>Навигация по социальным программам, подготовка информации для обращений и поиск направлений поддержки.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="humanity" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
+<article class="arbor-card" id="district-assets"><small>02 · ASSETS</small><h3>Город активов</h3><p>Методики оценки, структурирование материалов и объяснение процедур Центра оценки активов.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="assets" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
+<article class="arbor-card" id="district-research"><small>03 · RESEARCH</small><h3>Город исследований</h3><p>Аналитические материалы, исследовательские вопросы, качество данных и поиск знаний.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="research" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
+<article class="arbor-card" id="district-partners"><small>04 · PARTNERS</small><h3>Город партнёров</h3><p>Сотрудничество, проверка открытых сведений и подготовка партнёрских материалов.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="partners" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
+<article class="arbor-card" id="district-education"><small>05 · EDUCATION</small><h3>Город образования</h3><p>Образовательные маршруты, технологическая грамотность и безопасные учебные инициативы.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="education" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
+<article class="arbor-card" id="district-creative"><small>06 · CREATIVE</small><h3>Город творчества</h3><p>Поддержка подготовки публикаций, медиаматериалов, презентаций и культурных проектов.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="creative" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
+</div>
+<section class="arbor-passport" id="arbor-passport" aria-live="polite" hidden>
+  <div class="arbor-passport-head"><div><span class="arbor-kicker">ПАСПОРТ ИИ-ПОМОЩНИКА · ARBOR REGISTRY</span><h3 id="passport-name" tabindex="-1">Профиль помощника</h3><p id="passport-summary"></p></div><div><span class="arbor-passport-status" id="passport-status">Концепция · не подключён</span><button class="arbor-close" id="passport-close" type="button">Закрыть</button></div></div>
+  <div class="arbor-passport-grid">
+    <div class="arbor-passport-item"><b>Идентификатор и роль</b><p id="passport-role"></p></div>
+    <div class="arbor-passport-item"><b>Допустимые задачи</b><p id="passport-tasks"></p></div>
+    <div class="arbor-passport-item"><b>Источники знаний</b><p id="passport-sources"></p></div>
+    <div class="arbor-passport-item"><b>Границы полномочий</b><p id="passport-limits"></p></div>
+  </div>
+  <p style="margin:14px 0 0">Паспорт описывает проектируемую роль. Фактическое подключение модели, источников и прав доступа будет отражаться отдельно после реализации и проверки.</p>
+</section>
+<div class="arbor-note"><strong>Статус первого этапа.</strong> Эта страница — работающая концепция и навигационная основа. АРБОР пока не подключён к языковой модели и не принимает обращения. Для реального запуска потребуются серверная интеграция, защищённые ключи, база знаний, разграничение доступа, журналирование и проверка качества ответов.</div></div></section></main>
+
+<div class="arbor-companion" id="arbor-companion">
+  <section class="arbor-chat" id="arbor-chat" aria-label="Проводник АРБОР" aria-hidden="true" hidden>
+    <div class="arbor-chat-head">
+      <div class="arbor-bot-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 7V4" stroke="#9B8046" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="4" r="3" fill="#D2B66F"/><rect x="7" y="10" width="34" height="27" rx="10" fill="#E9EBDD" stroke="#B99D5D" stroke-width="2"/><rect x="12" y="15" width="24" height="15" rx="6" fill="#244B3A"/><circle cx="19" cy="22" r="2.4" fill="#D8E8B9"/><circle cx="29" cy="22" r="2.4" fill="#D8E8B9"/><path d="M19 26q5 4 10 0" stroke="#D8E8B9" stroke-width="1.7" stroke-linecap="round"/><path d="M13 37v5m22-5v5" stroke="#B99D5D" stroke-width="3" stroke-linecap="round"/><path d="M7 20H4m40 0h-3" stroke="#B99D5D" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+      <div><strong>АРБОР · ваш проводник</strong><small><span class="arbor-online-dot"></span>Навигационный режим · демо</small></div>
+      <button class="arbor-chat-close" id="arbor-chat-close" type="button" aria-label="Закрыть окно">×</button>
+    </div>
+    <div class="arbor-chat-body">
+      <div class="arbor-message"><strong>Здравствуйте! Я АРБОР.</strong><br>Добро пожаловать в наш цифровой город. Помогу познакомиться с районами и понять, какой помощник отвечает за нужное направление.<span class="arbor-message-note">Пока я работаю как интерактивный проводник. Подключение языковой модели будет отдельным этапом.</span></div>
+      <p class="arbor-chat-label">С ЧЕГО НАЧНЁМ?</p>
+      <div class="arbor-quick-actions">
+        <button type="button" data-arbor-action="humanity"><span>01 · HUMANITY</span>Город помощи</button>
+        <button type="button" data-arbor-action="research"><span>02 · RESEARCH</span>Город исследований</button>
+        <button type="button" data-arbor-action="assets"><span>03 · ASSETS</span>Город активов</button>
+        <button type="button" data-arbor-action="partners"><span>04 · PARTNERS</span>Город партнёров</button>
+        <button type="button" data-arbor-action="education"><span>05 · EDUCATION</span>Город образования</button>
+        <button type="button" data-arbor-action="creative"><span>06 · CREATIVE</span>Город творчества</button>
+      </div>
+      <div class="arbor-chat-response" id="arbor-chat-response" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div class="arbor-chat-foot">АРБОР помогает ориентироваться. Ответственные решения остаются за человеком.</div>
+  </section>
+  <button class="arbor-launcher" id="arbor-launcher" type="button" aria-expanded="false" aria-controls="arbor-chat">
+    <span class="arbor-bot-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 7V4" stroke="#9B8046" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="4" r="3" fill="#D2B66F"/><rect x="7" y="10" width="34" height="27" rx="10" fill="#E9EBDD" stroke="#B99D5D" stroke-width="2"/><rect x="12" y="15" width="24" height="15" rx="6" fill="#244B3A"/><circle cx="19" cy="22" r="2.4" fill="#D8E8B9"/><circle cx="29" cy="22" r="2.4" fill="#D8E8B9"/><path d="M19 26q5 4 10 0" stroke="#D8E8B9" stroke-width="1.7" stroke-linecap="round"/><path d="M13 37v5m22-5v5" stroke="#B99D5D" stroke-width="3" stroke-linecap="round"/><path d="M7 20H4m40 0h-3" stroke="#B99D5D" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+    <span class="arbor-launcher-copy"><strong>Позвать АРБОРа</strong><small>Проводник по цифровому городу</small></span>
+  </button>
+</div>
+
+<footer class="aw arbor-foot"><span>ARBOR AI CITY · Концепция цифровой экосистемы USERDIE DIGITAL</span><a href="../index.html">На главную ↗</a></footer>
+<script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('primary-navigation');if(!b||!n)return;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.classList.toggle('is-open',!o);});})();</script>
+<script>
+(() => {
+  const profiles = {
+    humanity: {name:"HUMANITY · Помощник по социальным программам",summary:"Навигация по открытой информации фонда и подготовка черновиков материалов для сотрудников.",role:"ARBOR-HUM-001 · Информационный навигатор",tasks:"Объяснять опубликованные программы; подсказывать перечень документов по утверждённым правилам; готовить черновики ответов без отправки.",sources:"Утверждённые публичные страницы фонда, опубликованные положения программ и проверенные справочные материалы.",limits:"Не принимает и не отклоняет обращения; не устанавливает право на помощь; не раскрывает персональные данные; решения остаются за уполномоченным сотрудником."},
+    assets: {name:"ASSETS · Аналитик материалов об активах",summary:"Помощник по структурированию документов, методик и справочной информации об активах.",role:"ARBOR-AST-001 · Исследовательский ассистент",tasks:"Составлять описи документов; сопоставлять данные; объяснять методики; выявлять пробелы и формировать вопросы для эксперта.",sources:"Утверждённые методики, предоставленные для работы документы и разрешённые справочные источники с указанием версии.",limits:"Не проводит официальную оценку; не подтверждает стоимость; не подписывает заключения; не распоряжается активами и не заменяет эксперта."},
+    research: {name:"RESEARCH · Исследовательский помощник",summary:"Поддержка поиска, систематизации и проверки исследовательских материалов.",role:"ARBOR-RES-001 · Ассистент исследований",tasks:"Формулировать поисковые запросы; составлять обзоры; сравнивать гипотезы; отмечать качество и дату источников.",sources:"Научные публикации, открытые реестры, документы проекта и библиографические записи с происхождением.",limits:"Не выдаёт предположения за факты; не подменяет научную экспертизу; не публикует результаты и не утверждает исследования самостоятельно."},
+    partners: {name:"PARTNERS · Помощник по партнёрствам",summary:"Подготовка справок и рабочих материалов по потенциальным партнёрам.",role:"ARBOR-PAR-001 · Координатор справочной информации",tasks:"Собирать открытые сведения; готовить карточки организаций; формировать проекты писем и списки вопросов для проверки.",sources:"Официальные сайты организаций, открытые реестры, опубликованные отчёты и подтверждённые записи партнёрского реестра.",limits:"Не подтверждает юридический статус без документов; не заключает договоры; не принимает обязательств от имени фонда и не раскрывает закрытые сведения."},
+    education: {name:"EDUCATION · Образовательный помощник",summary:"Навигация по учебным материалам и подготовка доступных объяснений.",role:"ARBOR-EDU-001 · Учебный навигатор",tasks:"Объяснять темы; составлять учебные маршруты; подбирать утверждённые материалы; адаптировать сложный текст для разных уровней подготовки.",sources:"Проверенные учебные материалы, открытые образовательные ресурсы и утверждённые программы.",limits:"Не выдаёт официальные документы об образовании; не проводит аттестацию; не принимает решений о допуске или зачислении."},
+    creative: {name:"CREATIVE · Помощник по коммуникациям",summary:"Поддержка подготовки информационных и творческих материалов.",role:"ARBOR-CRE-001 · Редакционный ассистент",tasks:"Готовить черновики публикаций, презентаций и сценариев; адаптировать формат; проверять структуру и ясность текста.",sources:"Утверждённые бренд-материалы, предоставленные тезисы, разрешённые изображения и проверенные факты проекта.",limits:"Не публикует материалы без одобрения; не использует неподтверждённые заявления; соблюдает права на контент и конфиденциальность."}
+  };
+  const panel = document.getElementById("arbor-passport");
+  const fields = {name:"passport-name",summary:"passport-summary",role:"passport-role",tasks:"passport-tasks",sources:"passport-sources",limits:"passport-limits"};
+  const openButtons = [...document.querySelectorAll("[data-agent]")];
+  let activeButton = null;
+
+  function closePassport() {
+    if (!panel || panel.hidden) return;
+    panel.hidden = true;
+    openButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
+    const returnFocus = activeButton;
+    activeButton = null;
+    if (returnFocus) returnFocus.focus();
+  }
+
+  openButtons.forEach((button) => button.addEventListener("click", () => {
+    const profile = profiles[button.dataset.agent];
+    if (!profile || !panel) return;
+    activeButton = button;
+    Object.entries(fields).forEach(([key,id]) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = profile[key];
+    });
+    openButtons.forEach((item) => item.setAttribute("aria-expanded", String(item === button)));
+    panel.hidden = false;
+    panel.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    });
+    const heading = document.getElementById("passport-name");
+    if (heading) heading.focus({preventScroll:true});
+  }));
+
+  const close = document.getElementById("passport-close");
+  if (close) close.addEventListener("click", closePassport);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closePassport();
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const launcher = document.getElementById("arbor-launcher");
+  const chat = document.getElementById("arbor-chat");
+  const close = document.getElementById("arbor-chat-close");
+  const response = document.getElementById("arbor-chat-response");
+  if (!launcher || !chat || !close || !response) return;
+
+  const districts = {
+    humanity: ["HUMANITY · Город помощи","Здесь собраны навигация по социальным программам, справочная информация и подготовка материалов для сотрудников фонда. Откройте паспорт помощника в карточке района, чтобы увидеть его задачи и ограничения."],
+    research: ["RESEARCH · Город исследований","Здесь работают с исследовательскими вопросами, научными материалами, качеством данных и проверкой источников."],
+    assets: ["ASSETS · Город активов","Этот район помогает структурировать документы и разбираться в методиках. Официальную оценку и решения выполняют только уполномоченные специалисты."],
+    partners: ["PARTNERS · Город партнёров","Здесь готовят справки об организациях, проверяют открытые сведения и формируют материалы для международного сотрудничества."],
+    education: ["EDUCATION · Город образования","Здесь находятся образовательные маршруты, материалы и инициативы по развитию технологической грамотности."],
+    creative: ["CREATIVE · Город творчества","Здесь готовят черновики публикаций, презентаций, сценариев и других коммуникационных материалов."]
+  };
+
+  function setOpen(open) {
+    chat.hidden = !open;
+    chat.setAttribute("aria-hidden", String(!open));
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) close.focus();
+    else launcher.focus();
+  }
+
+  launcher.addEventListener("click", () => setOpen(chat.hidden));
+  close.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !chat.hidden) setOpen(false);
+  });
+
+  chat.querySelectorAll("[data-arbor-action]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const item = districts[button.dataset.arborAction];
+      if (!item) return;
+      response.innerHTML = "";
+      const heading = document.createElement("strong");
+      heading.textContent = item[0] + " — ";
+      response.append(heading, document.createTextNode(item[1]));
+      response.hidden = false;
+      const target = document.getElementById("district-" + button.dataset.arborAction);
+      if (target) {
+        target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"center"});
+        target.setAttribute("tabindex","-1");
+        target.focus({preventScroll:true});
+      }
+    });
+  });
+})();
+</script>
+
+</body></html>
