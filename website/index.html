@@ -235,6 +235,13 @@
 @media(max-width:520px){.arbor-mascot{right:10px;bottom:10px}.arbor-mascot-avatar{width:50px;height:50px}.arbor-mascot-trigger{padding:6px 11px 6px 6px}.arbor-mascot-label strong{font-size:12px}.arbor-mascot-label small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.arbor-mascot-trigger{transition:none}}
 </style>
+<style>
+/* ARBOR replaces the seedling in the homepage hero; keep video responsive on mobile. */
+.arbor-home-film{overflow:hidden;}
+.arbor-home-video{display:block;width:100%;height:100%;min-height:0;aspect-ratio:380/253;object-fit:cover;border:0;border-radius:inherit;background:#173f32;}
+@media(max-width:680px){.hero-visual.hero-film-visual.arbor-home-film{height:auto;min-height:0;max-height:none;aspect-ratio:380/253}.arbor-home-video{height:100%;}}
+@media(prefers-reduced-motion:reduce){.arbor-home-video{animation:none;}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -274,9 +281,12 @@
           </div>
           <p class="notice"><span aria-hidden="true"><svg class="decorative-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8 14.5 9.5 21.2 12 14.5 14.5 12 21.2 9.5 14.5 2.8 12 9.5 9.5 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span> Ответственная помощь начинается с доверия и проверенной информации.</p>
         </div>
-        <figure class="hero-visual hero-emblem-visual hero-film-visual">
-          <img src="assets/seedling-hero.svg" alt="Молодой зелёный росток на плодородной земле в солнечном свете — символ заботы, надежды и развития фонда «УСЕРДИЕ»" width="380" height="253" fetchpriority="high" decoding="async">
-          <figcaption>Забота, которая помогает расти</figcaption>
+        <figure class="hero-visual hero-emblem-visual hero-film-visual arbor-home-film">
+          <video class="arbor-home-video" autoplay muted loop playsinline controls preload="metadata" poster="assets/arbor-ai-city.svg" aria-label="Видеоролик АРБОР — проводник по ARBOR AI CITY">
+            <source src="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4" type="video/mp4">
+            Ваш браузер не поддерживает встроенное видео. <a href="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4">Открыть видео АРБОР</a>.
+          </video>
+          <figcaption>АРБОР — проводник по ARBOR AI CITY</figcaption>
         </figure>
       </div>
       <div class="container hero-footer">
