@@ -179,6 +179,80 @@
 @keyframes arbor-canopy{0%,100%{transform:translateX(-50%) rotateX(12deg) rotateZ(-1deg)}50%{transform:translateX(-50%) rotateX(12deg) rotateZ(1deg)}}
 @media(max-width:560px){.arbor-world{min-height:390px}.arbor-tree{top:60px;transform:translateX(-50%) scale(.82);transform-origin:top center}.arbor-district{min-width:88px;padding:8px 7px;font-size:9px}.arbor-district:nth-child(1){left:0;top:15%}.arbor-district:nth-child(2){right:0;top:15%}.arbor-district:nth-child(3){left:0;top:49%}.arbor-district:nth-child(4){right:0;top:49%}.arbor-district:nth-child(5){left:3%;bottom:1%}.arbor-district:nth-child(6){right:3%;bottom:1%}}
 @media(prefers-reduced-motion:reduce){.arbor-crown{animation:none}.arbor-district{transition:none}}
+
+/* ARBOR 3D depth pass — layered canopy, dimensional trunk and restrained parallax. */
+.arbor-world{
+  --arbor-tilt-x:0deg;
+  --arbor-tilt-y:0deg;
+  transform-style:preserve-3d;
+}
+.arbor-tree{
+  transform:translateX(-50%) rotateX(var(--arbor-tilt-x)) rotateY(var(--arbor-tilt-y));
+  transition:transform .32s cubic-bezier(.2,.7,.2,1);
+  transform-style:preserve-3d;
+}
+.arbor-tree::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:50%;top:34px;
+  width:218px;height:230px;
+  transform:translateX(-50%) translateZ(-24px) scale(.94);
+  border-radius:48% 52% 45% 55%;
+  background:radial-gradient(ellipse at 50% 42%,rgba(196,225,153,.18),rgba(67,125,77,.08) 58%,transparent 74%);
+  filter:blur(9px);
+  pointer-events:none;
+}
+.arbor-crown{
+  transform-style:preserve-3d;
+  box-shadow:
+    inset -22px -24px 34px #0d3527bb,
+    inset 12px 14px 26px #e5edb277,
+    0 0 42px #b8d69b44,
+    0 16px 22px #071f1644;
+}
+.arbor-crown::before{
+  transform:translateZ(26px) rotateY(-13deg);
+  box-shadow:inset -10px -12px 19px #153e2c99,0 10px 20px #0b2d2255;
+}
+.arbor-crown::after{
+  transform:translateZ(-16px) rotateY(12deg);
+  box-shadow:inset -10px -12px 19px #153e2c99,0 10px 20px #0b2d2255;
+}
+.arbor-trunk{
+  transform:translateX(-50%) translateZ(8px);
+  background:linear-gradient(90deg,#513b29 0%,#8b6941 22%,#d8bf83 46%,#9b7548 68%,#4e3929 100%);
+  box-shadow:inset 8px 0 10px #f3d99a66,inset -7px 0 10px #291d1455,10px 0 18px #081e16bb;
+}
+.arbor-trunk::before{transform:translateZ(13px) rotate(-34deg)}
+.arbor-trunk::after{transform:translateZ(-10px) rotate(34deg);transform-origin:left center}
+.arbor-root{
+  transform:translateX(-50%) rotateX(68deg) translateZ(-12px);
+  border-bottom:0;
+  box-shadow:0 0 24px #d2b67522;
+}
+.arbor-orbit{transform-style:preserve-3d}
+.arbor-district{
+  transform:translateZ(16px);
+  box-shadow:0 12px 26px #061b1477, inset 0 1px 0 #fff9;
+}
+.arbor-district:hover,.arbor-district[aria-pressed="true"]{
+  transform:translateZ(30px) scale(1.045);
+  box-shadow:0 17px 30px #061b1488,0 0 0 3px #f0dfa855;
+}
+.arbor-3d-hint::before{
+  content:"✦";
+  margin-right:7px;
+  color:#d9c58a;
+}
+@media(max-width:760px){
+  .arbor-tree{transition:none}
+  .arbor-world{perspective:760px}
+}
+@media(prefers-reduced-motion:reduce){
+  .arbor-tree,.arbor-district{transition:none!important}
+  .arbor-tree{transform:translateX(-50%)!important}
+}
 </style></head><body class="arbor">
 <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
 <main><section class="arbor-hero"><div class="aw"><p class="arbor-kicker">USERDIE DIGITAL · ИНТЕЛЛЕКТУАЛЬНАЯ ЭКОСИСТЕМА</p><h1>ARBOR <span>AI CITY</span></h1><p class="arbor-lead">Цифровой город искусственного интеллекта, растущий вокруг дерева знаний. Пространство, где специализированные ИИ-помощники помогают людям, исследуют, обучают и поддерживают гуманитарные инициативы.</p><div class="arbor-actions"><a class="arbor-btn" href="#districts">Исследовать город ↓</a><a class="arbor-btn alt" href="../index.html">На главную</a></div><figure class="arbor-visual"><img src="../assets/arbor-ai-city.svg" alt="Дерево знаний ARBOR AI CITY с шестью районами и роботом-проводником АРБОР"><figcaption>Дерево знаний объединяет шесть специализированных районов. Робот АРБОР — будущий цифровой проводник по экосистеме.</figcaption></figure><section class="arbor-3d" aria-labelledby="arbor-world-title"><header class="arbor-3d-head"><span class="eyebrow">EXPLORE THE LIVING KNOWLEDGE TREE</span><h2 id="arbor-world-title">Интерактивное дерево ARBOR</h2><p>Выберите район — дерево откроет его назначение и покажет роль интеллектуального помощника.</p></header><div class="arbor-world"><div class="arbor-tree" aria-hidden="true"><div class="arbor-crown"></div><div class="arbor-trunk"></div><div class="arbor-root"></div></div><div class="arbor-orbit" role="group" aria-label="Шесть районов ARBOR AI CITY"><button class="arbor-district" type="button" data-arbor-district="humanity" aria-pressed="false"><span>01 · HUMANITY</span>Город помощи</button><button class="arbor-district" type="button" data-arbor-district="research" aria-pressed="false"><span>02 · RESEARCH</span>Город исследований</button><button class="arbor-district" type="button" data-arbor-district="assets" aria-pressed="false"><span>03 · ASSETS</span>Город активов</button><button class="arbor-district" type="button" data-arbor-district="partners" aria-pressed="false"><span>04 · PARTNERS</span>Город партнёров</button><button class="arbor-district" type="button" data-arbor-district="education" aria-pressed="false"><span>05 · EDUCATION</span>Город образования</button><button class="arbor-district" type="button" data-arbor-district="creative" aria-pressed="false"><span>06 · CREATIVE</span>Город творчества</button></div></div><div class="arbor-3d-status" id="arbor-3d-status" role="status" aria-live="polite"><strong>Добро пожаловать в ARBOR AI CITY</strong>Нажмите на один из шести районов, чтобы исследовать его назначение.</div><p class="arbor-3d-hint">Лёгкая CSS 3D-сцена · работает без внешних библиотек · адаптирована для мобильных устройств</p></section><section class="arbor-film" aria-labelledby="arbor-film-title"><div class="arbor-film-head"><div><h2 id="arbor-film-title">Город оживает</h2><p>Первое кинематографическое путешествие по ARBOR AI CITY.</p></div></div><video controls muted loop playsinline preload="none" poster="../assets/arbor-ai-city.svg" aria-label="Кинематографический видеоролик ARBOR AI CITY"><source src="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4" type="video/mp4">Ваш браузер не поддерживает встроенное видео. <a href="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4">Открыть видеоролик</a>.</video><p class="arbor-film-note">Видео запускается только по запросу посетителя. Это снижает расход мобильного трафика и не создаёт неожиданного воспроизведения.</p></section><aside class="arbor-guide" id="guide"><div><h2>Познакомьтесь с АРБОРом</h2><p>АРБОР — имя будущего робота-проводника. Его задача — помочь человеку сориентироваться в цифровом городе и найти нужное направление.</p><details><summary>Что АРБОР сможет делать после запуска?</summary><p>Объяснять назначение районов, направлять к профильным помощникам, находить ответы в утверждённой базе знаний и показывать источники. Он не будет самостоятельно принимать юридически значимые решения, распоряжаться средствами или подтверждать оценку активов.</p></details></div><div class="arbor-guide-mark" aria-hidden="true">A</div></aside></div></section>
@@ -356,6 +430,43 @@
   const description=document.createElement("span");description.textContent=item[1];
   status.append(title,description);
  }));
+})();
+</script>
+
+<script>
+/* Pointer parallax is progressive enhancement: touch and reduced-motion stay static. */
+(() => {
+  const world = document.querySelector('.arbor-world');
+  const tree = document.querySelector('.arbor-tree');
+  if (!world || !tree || !window.matchMedia) return;
+  const finePointer = window.matchMedia('(pointer: fine)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!finePointer.matches || reducedMotion.matches) return;
+  let frame = 0;
+  let point = null;
+  const reset = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    world.style.setProperty('--arbor-tilt-x', '0deg');
+    world.style.setProperty('--arbor-tilt-y', '0deg');
+  };
+  world.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    point = {x:event.clientX,y:event.clientY};
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!point) return;
+      const rect = world.getBoundingClientRect();
+      const x = (point.x - rect.left) / rect.width - .5;
+      const y = (point.y - rect.top) / rect.height - .5;
+      world.style.setProperty('--arbor-tilt-y', (x * 9).toFixed(2) + 'deg');
+      world.style.setProperty('--arbor-tilt-x', (y * -5).toFixed(2) + 'deg');
+    });
+  }, {passive:true});
+  world.addEventListener('pointerleave', () => { point = null; reset(); });
+  window.addEventListener('blur', () => { point = null; reset(); });
+  reducedMotion.addEventListener?.('change', event => { if (event.matches) reset(); });
 })();
 </script>
 </body></html>
