@@ -1591,8 +1591,11 @@ test("ARBOR knowledge governance endpoint is public read-only metadata", async (
     assert.equal(payload.connectedSourceCount, 0);
     assert.equal(payload.domains.length, 6);
     assert.equal(response.headers.get("cache-control"), "no-store");
-    const denied = await fetch(base + "/api/v1/arbor/knowledge-governance", { method: "POST" });
+    const denied = await fetch(base + "/api/v1/arbor/knowledge-governance", {
+      method: "POST",
+      headers: { Origin: "https://platform.example" },
+    });
     assert.equal(denied.status, 405);
     assert.equal(denied.headers.get("allow"), "GET, HEAD");
-  });
+  }, { allowedOrigin: "https://platform.example" });
 });
