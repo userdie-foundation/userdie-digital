@@ -20,10 +20,11 @@ const SECURITY_HEADERS = {
   "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
 };
 
-function sendJson(res, status, body, method = "GET") {
+function sendJson(res, status, body, method = "GET", extraHeaders = {}) {
   res.writeHead(status, {
     ...SECURITY_HEADERS,
     "Content-Type": "application/json; charset=utf-8",
+    ...extraHeaders,
   });
   res.end(method === "HEAD" ? undefined : JSON.stringify(body));
 }
@@ -888,8 +889,7 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
     // Public read-only governance metadata; no source documents or personal data are exposed.
     if (url.pathname === "/api/v1/arbor/knowledge-governance") {
       if (!["GET", "HEAD"].includes(req.method)) {
-        res.setHeader("Allow", "GET, HEAD");
-        return sendJson(res, 405, { error: "method_not_allowed" }, req.method);
+        return sendJson(res, 405, { error: "method_not_allowed" }, req.method, { Allow: "GET, HEAD" });
       }
       return sendJson(res, 200, {
         status: "policy_catalogue_only",
