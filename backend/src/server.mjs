@@ -929,11 +929,11 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
       const values = [];
       if (domain !== null) {
         values.push(domain);
-        filters.push(`domain_key = $\u007bvalues.length\u007d`);
+        filters.push(`domain_key = $${values.length}`);
       }
       if (status !== null) {
         values.push(status);
-        filters.push(`status = $\u007bvalues.length\u007d`);
+        filters.push(`status = $${values.length}`);
       }
       values.push(limit);
       const where = filters.length ? `WHERE ${filters.join(" AND ")}` : "";
@@ -945,7 +945,7 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
              FROM arbor_knowledge_sources
              ${where}
              ORDER BY created_at DESC, id DESC
-             LIMIT $\u007bvalues.length\u007d`,
+             LIMIT $${values.length}`,
           values
         );
         return sendJson(res, 200, {
