@@ -1581,3 +1581,21 @@ test("recovery request keeps the same generic response when delivery fails for a
     },
   });
 });
+
+test("ARBOR knowledge governance endpoint is public read-only metadata", async () => {
+  await withServer(noDb, async (base) => {
+    const response = await fetch(base + "/api/v1/arbor/knowledge-governance");
+    assert.equal(response.status, 200);
+    const payload = await response.json();
+    assert.equal(payload.status, "policy_catalogue_only");
+    assert.equal(payload.connectedSourceCount, 0);
+    assert.equal(payload.domains.length, 6);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    const denied = await fetch(base + "/api/v1/arbor/knowledge-governance", {
+      method: "POST",
+      headers: { Origin: "https://platform.example" },
+    });
+    assert.equal(denied.status, 405);
+    assert.equal(denied.headers.get("allow"), "GET, HEAD");
+  }, { allowedOrigin: "https://platform.example" });
+});

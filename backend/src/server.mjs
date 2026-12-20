@@ -10,6 +10,7 @@ import { validateValuationInput } from "./valuation/valuation-provider.mjs";
 import { handleAnalyticalDocumentRequest, isAnalyticalDocumentMethodAllowed, isAnalyticalDocumentRoute } from "./analytical-documents.mjs";
 import { handlePrivacyConsentRequest, isPrivacyConsentMethodAllowed, isPrivacyConsentRoute } from "./privacy-consents.mjs";
 import { listArborAssistants } from "./arbor-assistants.mjs";
+import { listArborKnowledgeDomains } from "./arbor-knowledge-governance.mjs";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -19,10 +20,11 @@ const SECURITY_HEADERS = {
   "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
 };
 
-function sendJson(res, status, body, method = "GET") {
+function sendJson(res, status, body, method = "GET", extraHeaders = {}) {
   res.writeHead(status, {
     ...SECURITY_HEADERS,
     "Content-Type": "application/json; charset=utf-8",
+    ...extraHeaders,
   });
   res.end(method === "HEAD" ? undefined : JSON.stringify(body));
 }
@@ -849,8 +851,10 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
       isAnalyticalDocumentMethodAllowed(req.method, url.pathname);
     const isPrivacyConsentOperation = isPrivacyConsentRoute(url.pathname) &&
       isPrivacyConsentMethodAllowed(req.method, url.pathname);
+    const isArborKnowledgeGovernanceRoute = url.pathname === "/api/v1/arbor/knowledge-governance";
     if (req.method !== "GET" && req.method !== "HEAD" && !isWorkspaceTaskStatusPatch &&
-        !isValuationAnalyzePost && !isAnalyticalDocumentOperation && !isPrivacyConsentOperation) {
+        !isValuationAnalyzePost && !isAnalyticalDocumentOperation && !isPrivacyConsentOperation &&
+        !isArborKnowledgeGovernanceRoute) {
       return sendJson(res, 405, { error: "method_not_allowed" }, req.method);
     }
 
@@ -884,6 +888,18 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
 
     // Public read-only catalogue: profiles describe planned roles only.
     // No model provider, prompt execution, applicant data, or write action is exposed.
+    // Public read-only governance metadata; no source documents or personal data are exposed.
+    if (url.pathname === "/api/v1/arbor/knowledge-governance") {
+      if (!["GET", "HEAD"].includes(req.method)) {
+        return sendJson(res, 405, { error: "method_not_allowed" }, req.method, { Allow: "GET, HEAD" });
+      }
+      return sendJson(res, 200, {
+        status: "policy_catalogue_only",
+        connectedSourceCount: 0,
+        domains: listArborKnowledgeDomains()
+      }, req.method);
+    }
+
     if (url.pathname === "/api/v1/arbor/assistants") {
       if (!["GET", "HEAD"].includes(req.method)) {
         res.setHeader("Allow", "GET, HEAD");
