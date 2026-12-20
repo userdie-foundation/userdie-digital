@@ -582,6 +582,15 @@
   const title=document.createElement("strong");title.textContent=item[0];
   const description=document.createElement("span");description.textContent=item[1];
   status.append(title,description);
+  const districtId=button.dataset.arborDistrict;
+  const districtCard=document.getElementById("district-"+districtId);
+  if(districtCard){
+   document.querySelectorAll(".arbor-card.arbor-guided").forEach(card=>card.classList.remove("arbor-guided"));
+   districtCard.classList.add("arbor-guided");
+   const passportButton=districtCard.querySelector("[data-agent]");
+   if(passportButton) passportButton.click();
+   else districtCard.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+  }
  }));
 })();
 </script>
