@@ -30,9 +30,11 @@ CREATE TABLE arbor_knowledge_sources (
   updated_at timestamptz NOT NULL DEFAULT now(),
   CHECK (reviewed_by IS NULL OR reviewed_by <> submitted_by),
   CHECK (
+    (status = 'pending_review' AND reviewed_by IS NULL AND reviewed_at IS NULL)
+    OR
     (status IN ('approved', 'rejected') AND reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL)
     OR
-    (status NOT IN ('approved', 'rejected') AND reviewed_by IS NULL AND reviewed_at IS NULL)
+    status IN ('stale', 'revoked')
   ),
   CHECK (review_due_at IS NULL OR reviewed_at IS NOT NULL)
 );
