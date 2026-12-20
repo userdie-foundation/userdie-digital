@@ -395,6 +395,19 @@
 
 
 /* ARBOR TREE CORE — authored organic vector tree replaces the temporary CSS canopy. */
+@keyframes arbor-tree-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.006)}}
+.arbor-tree-art{animation:arbor-tree-breathe 9s ease-in-out infinite;transform-origin:50% 55%;transform-box:fill-box}
+.arbor-tree{isolation:isolate}
+.arbor-branch{border-radius:100% 0 100% 0;transform:rotate(-16deg);transform-origin:center}
+.arbor-branch-right{transform:rotate(16deg) scaleX(-1)}
+.arbor-branch-left-a,.arbor-branch-right-a{top:218px;width:158px}
+.arbor-branch-left-b,.arbor-branch-right-b{top:258px;width:140px}
+.arbor-branch-left-c,.arbor-branch-right-c{top:296px;width:118px}
+.arbor-branch-left{left:calc(50% - 166px)}
+.arbor-branch-right{left:calc(50% + 8px)}
+.arbor-branch.is-active{height:10px}
+@media(prefers-reduced-motion:reduce){.arbor-tree-art{animation:none!important}}
+
 .arbor-visual img{max-height:540px;object-fit:contain}
 .arbor-tree{top:18px;width:430px;height:500px;filter:drop-shadow(0 25px 30px #071b1477)}
 .arbor-tree-art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
