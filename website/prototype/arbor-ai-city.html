@@ -604,12 +604,12 @@
   const count=document.getElementById("arbor-route-count");
   if(!form||!input||!results||!count) return;
   const districts=[
-    {id:"humanity",code:"01 · HUMANITY",title:"Город помощи",summary:"Социальные программы и гуманитарные инициативы.",terms:"помощь людям социальные программы обращения инвалид пенсионер ветеран гуманитарный"},
-    {id:"assets",code:"02 · ASSETS",title:"Город активов",summary:"Документы, методики и экспертная проверка.",terms:"активы оценка стоимость имущество документы методика эксперт"},
-    {id:"research",code:"03 · RESEARCH",title:"Город исследований",summary:"Источники, данные и исследовательские материалы.",terms:"исследования аналитика наука источники данные проверка гипотезы"},
-    {id:"partners",code:"04 · PARTNERS",title:"Город партнёров",summary:"Организации, сотрудничество и рабочие материалы.",terms:"партнёры партнерство организация сотрудничество международный"},
-    {id:"education",code:"05 · EDUCATION",title:"Город образования",summary:"Учебные маршруты и технологическая грамотность.",terms:"образование обучение учеба учебный технологии грамотность"},
-    {id:"creative",code:"06 · CREATIVE",title:"Город творчества",summary:"Публикации, презентации и медиапроекты.",terms:"творчество публикации медиа презентации сценарии коммуникации"}
+    {id:"humanity",anchor:"#district-humanity",code:"01 · HUMANITY",title:"Город помощи",summary:"Социальные программы и гуманитарные инициативы.",terms:"помощь людям социальные программы обращения инвалид пенсионер ветеран гуманитарный"},
+    {id:"assets",anchor:"#district-assets",code:"02 · ASSETS",title:"Город активов",summary:"Документы, методики и экспертная проверка.",terms:"активы оценка стоимость имущество документы методика эксперт"},
+    {id:"research",anchor:"#district-research",code:"03 · RESEARCH",title:"Город исследований",summary:"Источники, данные и исследовательские материалы.",terms:"исследования аналитика наука источники данные проверка гипотезы"},
+    {id:"partners",anchor:"#district-partners",code:"04 · PARTNERS",title:"Город партнёров",summary:"Организации, сотрудничество и рабочие материалы.",terms:"партнёры партнерство организация сотрудничество международный"},
+    {id:"education",anchor:"#district-education",code:"05 · EDUCATION",title:"Город образования",summary:"Учебные маршруты и технологическая грамотность.",terms:"образование обучение учеба учебный технологии грамотность"},
+    {id:"creative",anchor:"#district-creative",code:"06 · CREATIVE",title:"Город творчества",summary:"Публикации, презентации и медиапроекты.",terms:"творчество публикации медиа презентации сценарии коммуникации"}
   ];
   const normalize=value=>String(value||"").toLocaleLowerCase("ru").replace(/ё/g,"е").trim();
   function render(query){
@@ -622,7 +622,7 @@
       results.append(empty);
     }else{
       matches.forEach(item=>{
-        const link=document.createElement("a");link.className="arbor-route-result";link.href="#district-"+item.id;
+        const link=document.createElement("a");link.className="arbor-route-result";link.href=item.anchor;
         const code=document.createElement("small");code.textContent=item.code;
         const title=document.createElement("strong");title.textContent=item.title;
         const summary=document.createElement("span");summary.textContent=item.summary;
