@@ -123,7 +123,7 @@
       const start = [0.02, 2.85 + (index % 3) * 0.43, 0];
       growBranch(group, start, direction, 2.25, 0.18, 3, seeded(20261221 + index * 31));
       const nodePosition = [Math.cos(angle) * 0.68, 3.25 + (index % 3) * 0.43, Math.sin(angle) * 0.58];
-      sphere(group, nodePosition, [0.105,0.105,0.105], gold, 2);
+      const districtGold = gold.clone();\n      districtGold.userData.arborDistrictNode = true;\n      sphere(group, nodePosition, [0.105,0.105,0.105], districtGold, 2);
       districtGroups.push(group);
     });
 
@@ -205,7 +205,7 @@
         districtGroups.forEach((group,i) => {
           const selected = i === index;
           group.children.forEach(mesh => {
-            if (mesh.material === gold) mesh.material.emissiveIntensity = selected ? 1.35 : 0.35;
+            if (mesh.material?.userData?.arborDistrictNode) mesh.material.emissiveIntensity = selected ? 1.35 : 0.35;
           });
           group.scale.setScalar(selected ? 1.035 : 1);
         });
@@ -227,6 +227,6 @@
     });
   } catch (error) {
     // Keep the existing SVG scene visible when WebGL or the external module is unavailable.
-    console.warn("ARBOR 3D enhancement unavailable; SVG fallback remains active.", error);
+    host?.querySelector("canvas")?.remove();\n    if (fallback) fallback.style.visibility = "visible";\n    console.warn("ARBOR 3D enhancement unavailable; SVG fallback remains active.", error);
   }
 })();
