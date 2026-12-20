@@ -312,11 +312,64 @@
 .arbor-open-profile:focus-visible{outline:3px solid #d4b96e;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.arbor-card.arbor-guided{transition:none}}
 
+
+/* ARBOR route console: deterministic local navigation, not an AI chat service. */
+.arbor-route-console{margin:22px 0 24px;padding:22px;border:1px solid #d8d7c9;border-radius:14px;background:linear-gradient(145deg,#fff 0%,#f1f1e9 100%);box-shadow:0 12px 32px #1c3c2c0b}
+.arbor-route-console-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.arbor-route-console-kicker{color:#9b8046;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.arbor-route-console h3{margin:5px 0 6px;color:#234b37;font-size:21px}
+.arbor-route-console p{margin:0;color:#667568;font-size:12px;line-height:1.7}
+.arbor-route-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:16px}
+.arbor-route-search-row input{width:100%;min-height:46px;padding:0 14px;border:1px solid #cbd1c4;border-radius:7px;background:#fff;color:#263f31;font:inherit;font-size:13px}
+.arbor-route-search-row input:focus-visible,.arbor-route-chips button:focus-visible,.arbor-route-results a:focus-visible{outline:3px solid #b59b5e;outline-offset:3px}
+.arbor-route-search-row button{min-height:46px;padding:0 17px;border:1px solid #214b36;border-radius:7px;background:#214b36;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.arbor-route-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.arbor-route-chips button{padding:7px 11px;border:1px solid #d3d3c5;border-radius:999px;background:#fff;color:#53634f;font-size:11px;font-weight:700;cursor:pointer}
+.arbor-route-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}
+.arbor-route-result{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px;border:1px solid #e0e2d8;border-radius:8px;background:#fff;text-decoration:none;transition:border-color .18s,transform .18s}
+.arbor-route-result:hover{border-color:#b49a5a;transform:translateY(-2px)}
+.arbor-route-result small{color:#a18548;font-size:9px;font-weight:800;letter-spacing:1px}
+.arbor-route-result strong{color:#284c38;font-size:13px}
+.arbor-route-result span{color:#68766b;font-size:10px;line-height:1.55}
+.arbor-route-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;color:#748075;font-size:10px}
+.arbor-route-empty{grid-column:1/-1;padding:16px;border:1px dashed #c9cfc3;border-radius:8px;color:#6c786d;font-size:12px;line-height:1.6}
+.arbor-bot-avatar svg circle:nth-of-type(2),.arbor-bot-avatar svg circle:nth-of-type(3){transform-box:fill-box;transform-origin:center;animation:arbor-bot-blink 5.4s ease-in-out infinite}
+.arbor-bot-avatar svg circle:nth-of-type(3){animation-delay:.04s}
+@keyframes arbor-bot-blink{0%,93%,96%,100%{transform:scaleY(1)}94.2%,95.2%{transform:scaleY(.12)}}
+@media(max-width:700px){.arbor-route-results{grid-template-columns:repeat(2,minmax(0,1fr))}.arbor-route-console{padding:16px}}
+@media(max-width:480px){.arbor-route-results{grid-template-columns:1fr}.arbor-route-search-row{grid-template-columns:1fr}.arbor-route-search-row button{width:100%}}
+@media(prefers-reduced-motion:reduce){.arbor-bot-avatar svg circle:nth-of-type(2),.arbor-bot-avatar svg circle:nth-of-type(3){animation:none}.arbor-route-result{transition:none}.arbor-route-result:hover{transform:none}}
+
 </style></head><body class="arbor">
 <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
 <main><section class="arbor-hero"><div class="aw"><p class="arbor-kicker">USERDIE DIGITAL · ИНТЕЛЛЕКТУАЛЬНАЯ ЭКОСИСТЕМА</p><h1>ARBOR <span>AI CITY</span></h1><p class="arbor-lead">Цифровой город искусственного интеллекта, растущий вокруг дерева знаний. Пространство, где специализированные ИИ-помощники помогают людям, исследуют, обучают и поддерживают гуманитарные инициативы.</p><div class="arbor-actions"><a class="arbor-btn" href="#districts">Исследовать город ↓</a><a class="arbor-btn alt" href="../index.html">На главную</a></div><figure class="arbor-visual"><img src="../assets/arbor-ai-city.svg" alt="Дерево знаний ARBOR AI CITY с шестью районами и роботом-проводником АРБОР"><figcaption>Дерево знаний объединяет шесть специализированных районов. Робот АРБОР — будущий цифровой проводник по экосистеме.</figcaption></figure><section class="arbor-3d" aria-labelledby="arbor-world-title"><header class="arbor-3d-head"><span class="eyebrow">EXPLORE THE LIVING KNOWLEDGE TREE</span><h2 id="arbor-world-title">Интерактивное дерево ARBOR</h2><p>Выберите район — дерево откроет его назначение и покажет роль интеллектуального помощника.</p></header><div class="arbor-world"><div class="arbor-tree" aria-hidden="true"><div class="arbor-crown"><span class="arbor-leaf arbor-leaf-a"></span><span class="arbor-leaf arbor-leaf-b"></span><span class="arbor-leaf arbor-leaf-c"></span><span class="arbor-leaf arbor-leaf-d"></span></div><div class="arbor-trunk"></div><div class="arbor-root"></div></div><div class="arbor-orbit" role="group" aria-label="Шесть районов ARBOR AI CITY"><button class="arbor-district" type="button" data-arbor-district="humanity" aria-pressed="false"><span>01 · HUMANITY</span>Город помощи</button><button class="arbor-district" type="button" data-arbor-district="research" aria-pressed="false"><span>02 · RESEARCH</span>Город исследований</button><button class="arbor-district" type="button" data-arbor-district="assets" aria-pressed="false"><span>03 · ASSETS</span>Город активов</button><button class="arbor-district" type="button" data-arbor-district="partners" aria-pressed="false"><span>04 · PARTNERS</span>Город партнёров</button><button class="arbor-district" type="button" data-arbor-district="education" aria-pressed="false"><span>05 · EDUCATION</span>Город образования</button><button class="arbor-district" type="button" data-arbor-district="creative" aria-pressed="false"><span>06 · CREATIVE</span>Город творчества</button></div></div><div class="arbor-3d-status" id="arbor-3d-status" role="status" aria-live="polite"><strong>Добро пожаловать в ARBOR AI CITY</strong>Нажмите на один из шести районов, чтобы исследовать его назначение.</div><p class="arbor-3d-hint">Лёгкая CSS 3D-сцена · работает без внешних библиотек · адаптирована для мобильных устройств</p></section><section class="arbor-film" aria-labelledby="arbor-film-title"><div class="arbor-film-head"><div><h2 id="arbor-film-title">Город оживает</h2><p>Первое кинематографическое путешествие по ARBOR AI CITY.</p></div></div><video controls muted loop playsinline preload="none" poster="../assets/arbor-ai-city.svg" aria-label="Кинематографический видеоролик ARBOR AI CITY"><source src="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4" type="video/mp4">Ваш браузер не поддерживает встроенное видео. <a href="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4">Открыть видеоролик</a>.</video><p class="arbor-film-note">Видео запускается только по запросу посетителя. Это снижает расход мобильного трафика и не создаёт неожиданного воспроизведения.</p></section><aside class="arbor-guide" id="guide"><div><h2>Познакомьтесь с АРБОРом</h2><p>АРБОР — имя будущего робота-проводника. Его задача — помочь человеку сориентироваться в цифровом городе и найти нужное направление.</p><details><summary>Что АРБОР сможет делать после запуска?</summary><p>Объяснять назначение районов, направлять к профильным помощникам, находить ответы в утверждённой базе знаний и показывать источники. Он не будет самостоятельно принимать юридически значимые решения, распоряжаться средствами или подтверждать оценку активов.</p></details></div><div class="arbor-guide-mark" aria-hidden="true">A</div></aside></div></section>
 <section class="arbor-section"><div class="aw"><h2>Одно дерево. Множество интеллектов.</h2><p class="arbor-intro">Корни — знания и проверенные источники. Ствол — общие правила и координация. Ветви — самостоятельные направления ИИ. Листья — новые задачи, а плоды — полезные результаты, проверенные там, где это необходимо, человеком.</p><div class="arbor-principles"><article><b>Корни · Знания</b><p>Документы, методики и источники в пределах разрешённых прав доступа.</p></article><article><b>Ствол · АРБОР</b><p>Будущий центральный проводник: помогает определить задачу и выбрать нужный сервис.</p></article><article><b>Ветви · Специализация</b><p>Отдельные помощники с собственными задачами, инструкциями и ограничениями.</p></article><article><b>Плоды · Результаты</b><p>Полезные ответы, подготовленные материалы и выполненные задачи.</p></article></div></div></section>
-<section class="arbor-section" id="districts"><div class="aw"><h2>Районы цифрового города</h2><p class="arbor-intro">Районы уже описаны как концепция. Реальные ИИ-сервисы будут подключаться после выбора моделей, настройки защищённого серверного слоя и проверки полномочий.</p><nav class="arbor-city-nav" aria-label="Навигация по районам ARBOR"><a href="#district-humanity">01 · Помощь</a><a href="#district-assets">02 · Активы</a><a href="#district-research">03 · Исследования</a><a href="#district-partners">04 · Партнёры</a><a href="#district-education">05 · Образование</a><a href="#district-creative">06 · Творчество</a></nav>
+<section class="arbor-section" id="districts"><div class="aw"><h2>Районы цифрового города</h2><p class="arbor-intro">Районы уже описаны как концепция. Реальные ИИ-сервисы будут подключаться после выбора моделей, настройки защищённого серверного слоя и проверки полномочий.</p>
+<div class="arbor-route-console" id="arbor-route-console" aria-labelledby="arbor-route-title">
+  <div class="arbor-route-console-head"><div><span class="arbor-route-console-kicker">ARBOR · CITY NAVIGATION</span><h3 id="arbor-route-title">Куда направимся?</h3><p>АРБОР поможет найти нужный район по теме задачи. Это локальная навигация по разделам города, а не генеративный ИИ-ответ.</p></div><span class="arbor-passport-status">6 районов города</span></div>
+  <form class="arbor-route-search-row" id="arbor-route-form" role="search">
+    <label class="arbor-sr-only" for="arbor-route-search">Поиск направления в ARBOR AI CITY</label>
+    <input id="arbor-route-search" name="q" type="search" placeholder="Например: помощь, активы, партнёры, обучение…" autocomplete="off">
+    <button type="submit">Найти направление</button>
+  </form>
+  <div class="arbor-route-chips" aria-label="Популярные направления">
+    <button type="button" data-arbor-query="помощь">Помощь людям</button>
+    <button type="button" data-arbor-query="активы">Оценка активов</button>
+    <button type="button" data-arbor-query="исследования">Исследования</button>
+    <button type="button" data-arbor-query="партнёры">Партнёрства</button>
+  </div>
+  <div class="arbor-route-meta"><span id="arbor-route-count" aria-live="polite">Показаны все направления</span><span>Навигация без передачи данных</span></div>
+  <div class="arbor-route-results" id="arbor-route-results" aria-live="polite">
+    <a class="arbor-route-result" href="#district-humanity"><small>01 · HUMANITY</small><strong>Город помощи</strong><span>Социальные программы и гуманитарные инициативы.</span></a>
+    <a class="arbor-route-result" href="#district-assets"><small>02 · ASSETS</small><strong>Город активов</strong><span>Документы, методики и экспертная проверка.</span></a>
+    <a class="arbor-route-result" href="#district-research"><small>03 · RESEARCH</small><strong>Город исследований</strong><span>Источники, данные и исследовательские материалы.</span></a>
+    <a class="arbor-route-result" href="#district-partners"><small>04 · PARTNERS</small><strong>Город партнёров</strong><span>Организации, сотрудничество и рабочие материалы.</span></a>
+    <a class="arbor-route-result" href="#district-education"><small>05 · EDUCATION</small><strong>Город образования</strong><span>Учебные маршруты и технологическая грамотность.</span></a>
+    <a class="arbor-route-result" href="#district-creative"><small>06 · CREATIVE</small><strong>Город творчества</strong><span>Публикации, презентации и медиапроекты.</span></a>
+  </div>
+</div>
+
+<nav class="arbor-city-nav" aria-label="Навигация по районам ARBOR"><a href="#district-humanity">01 · Помощь</a><a href="#district-assets">02 · Активы</a><a href="#district-research">03 · Исследования</a><a href="#district-partners">04 · Партнёры</a><a href="#district-education">05 · Образование</a><a href="#district-creative">06 · Творчество</a></nav>
 <div class="arbor-grid">
 <article class="arbor-card" id="district-humanity"><small>01 · HUMANITY</small><h3>Город помощи</h3><p>Навигация по социальным программам, подготовка информации для обращений и поиск направлений поддержки.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="humanity" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
 <article class="arbor-card" id="district-assets"><small>02 · ASSETS</small><h3>Город активов</h3><p>Методики оценки, структурирование материалов и объяснение процедур Центра оценки активов.</p><div class="arbor-tag">Проектируемый помощник<button class="arbor-open" type="button" data-agent="assets" aria-controls="arbor-passport" aria-expanded="false">Открыть паспорт помощника ↗</button></div></article>
@@ -542,4 +595,49 @@
   reducedMotion.addEventListener?.('change', event => { if (event.matches) reset(); });
 })();
 </script>
+
+<script>
+(() => {
+  const form=document.getElementById("arbor-route-form");
+  const input=document.getElementById("arbor-route-search");
+  const results=document.getElementById("arbor-route-results");
+  const count=document.getElementById("arbor-route-count");
+  if(!form||!input||!results||!count) return;
+  const districts=[
+    {id:"humanity",code:"01 · HUMANITY",title:"Город помощи",summary:"Социальные программы и гуманитарные инициативы.",terms:"помощь людям социальные программы обращения инвалид пенсионер ветеран гуманитарный"},
+    {id:"assets",code:"02 · ASSETS",title:"Город активов",summary:"Документы, методики и экспертная проверка.",terms:"активы оценка стоимость имущество документы методика эксперт"},
+    {id:"research",code:"03 · RESEARCH",title:"Город исследований",summary:"Источники, данные и исследовательские материалы.",terms:"исследования аналитика наука источники данные проверка гипотезы"},
+    {id:"partners",code:"04 · PARTNERS",title:"Город партнёров",summary:"Организации, сотрудничество и рабочие материалы.",terms:"партнёры партнерство организация сотрудничество международный"},
+    {id:"education",code:"05 · EDUCATION",title:"Город образования",summary:"Учебные маршруты и технологическая грамотность.",terms:"образование обучение учеба учебный технологии грамотность"},
+    {id:"creative",code:"06 · CREATIVE",title:"Город творчества",summary:"Публикации, презентации и медиапроекты.",terms:"творчество публикации медиа презентации сценарии коммуникации"}
+  ];
+  const normalize=value=>String(value||"").toLocaleLowerCase("ru").replace(/ё/g,"е").trim();
+  function render(query){
+    const q=normalize(query);
+    const matches=districts.filter(item=>!q||normalize([item.code,item.title,item.summary,item.terms].join(" ")).includes(q));
+    results.replaceChildren();
+    if(!matches.length){
+      const empty=document.createElement("div");empty.className="arbor-route-empty";
+      empty.textContent="Не удалось найти точное совпадение. Попробуйте слова «помощь», «активы», «исследования», «партнёры», «образование» или «творчество».";
+      results.append(empty);
+    }else{
+      matches.forEach(item=>{
+        const link=document.createElement("a");link.className="arbor-route-result";link.href="#district-"+item.id;
+        const code=document.createElement("small");code.textContent=item.code;
+        const title=document.createElement("strong");title.textContent=item.title;
+        const summary=document.createElement("span");summary.textContent=item.summary;
+        link.append(code,title,summary);results.append(link);
+      });
+    }
+    count.textContent=q?("Найдено направлений: "+matches.length):"Показаны все направления";
+  }
+  form.addEventListener("submit",event=>{event.preventDefault();render(input.value);});
+  input.addEventListener("input",()=>render(input.value));
+  document.querySelectorAll("[data-arbor-query]").forEach(button=>button.addEventListener("click",()=>{
+    input.value=button.dataset.arborQuery||"";render(input.value);input.focus();
+  }));
+  render("");
+})();
+</script>
+
 </body></html>
