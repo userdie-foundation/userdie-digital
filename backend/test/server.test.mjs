@@ -1582,6 +1582,84 @@ test("recovery request keeps the same generic response when delivery fails for a
   });
 });
 
+test("ARBOR source catalogue is authenticated, role-restricted, metadata-only, and bounded", async () => {
+  const sourceRow = {
+    id: "source-001",
+    domain_key: "research",
+    title: "Public research report",
+    publisher: "Research Institute",
+    canonical_url: "https://example.org/report",
+    source_type: "scientific_publication",
+    published_at: "2026-01-10",
+    checked_at: "2026-12-20T10:00:00.000Z",
+    license_or_basis: "Open access publication",
+    access_class: "public",
+    status: "approved",
+    reviewed_at: "2026-12-20T10:00:00.000Z",
+    review_due_at: "2027-06-20T10:00:00.000Z",
+    created_at: "2026-12-20T10:00:00.000Z",
+    updated_at: "2026-12-20T10:00:00.000Z",
+  };
+  let queryCalls = 0;
+  let capturedQuery;
+  const pool = {
+    async query(sql, values) {
+      queryCalls += 1;
+      capturedQuery = { sql, values };
+      return { rows: [sourceRow] };
+    },
+  };
+  const admin = identity("admin-1", "administrator");
+  const applicant = identity("applicant-1", "applicant");
+
+  await withServer(pool, async (base) => {
+    const anonymous = await fetch(base + "/api/v1/arbor/knowledge-sources");
+    assert.equal(anonymous.status, 401);
+
+    const forbidden = await fetch(base + "/api/v1/arbor/knowledge-sources", {
+      headers: { authorization: "Bearer synthetic-applicant" },
+    });
+    assert.equal(forbidden.status, 403);
+    assert.equal(queryCalls, 0);
+
+    const response = await fetch(base + "/api/v1/arbor/knowledge-sources?domain=research&status=approved&limit=10", {
+      headers: { authorization: "Bearer synthetic-admin" },
+    });
+    assert.equal(response.status, 200);
+    const payload = await response.json();
+    assert.equal(payload.status, "metadata_only");
+    assert.equal(payload.sources.length, 1);
+    assert.deepEqual(payload.sources[0], {
+      id: "source-001",
+      domain: "research",
+      title: "Public research report",
+      publisher: "Research Institute",
+      canonicalUrl: "https://example.org/report",
+      sourceType: "scientific_publication",
+      publishedAt: "2026-01-10",
+      checkedAt: "2026-12-20T10:00:00.000Z",
+      licenseOrBasis: "Open access publication",
+      accessClass: "public",
+      reviewStatus: "approved",
+      reviewedAt: "2026-12-20T10:00:00.000Z",
+      reviewDueAt: "2027-06-20T10:00:00.000Z",
+      createdAt: "2026-12-20T10:00:00.000Z",
+      updatedAt: "2026-12-20T10:00:00.000Z",
+    });
+    assert.equal("documentContent" in payload.sources[0], false);
+    assert.match(capturedQuery.sql, /domain_key = \$1 AND status = \$2/);
+    assert.match(capturedQuery.sql, /LIMIT \$3/);
+    assert.deepEqual(capturedQuery.values, ["research", "approved", 10]);
+
+    const invalid = await fetch(base + "/api/v1/arbor/knowledge-sources?domain=unknown");
+    assert.equal(invalid.status, 401);
+  }, {
+    resolvePrincipal: async (req) => req.headers.authorization === "Bearer synthetic-admin"
+      ? admin
+      : req.headers.authorization === "Bearer synthetic-applicant" ? applicant : null,
+  });
+});
+
 test("ARBOR knowledge governance endpoint is public read-only metadata", async () => {
   await withServer(noDb, async (base) => {
     const response = await fetch(base + "/api/v1/arbor/knowledge-governance");
