@@ -96,6 +96,27 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 \n.ad-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 
 .ad-kpi-register{margin:18px 0 16px;padding:20px;background:var(--ad-panel);border:1px solid var(--ad-line);border-radius:5px}.ad-kpi-register h2{margin:0 0 7px;font:750 15px Manrope,sans-serif;color:var(--ad-ink)}.ad-kpi-register>p{margin:0 0 14px;color:var(--ad-muted);font-size:10px;line-height:1.7}.ad-kpi-table{width:100%;min-width:680px;border-collapse:collapse}.ad-kpi-table th,.ad-kpi-table td{padding:10px 9px;border-bottom:1px solid #e7e9e1;text-align:left;vertical-align:top;font-size:9px;line-height:1.6}.ad-kpi-table th{background:#f3f4ee;color:#859084;font-size:8px;letter-spacing:.6px;text-transform:uppercase}.ad-kpi-table-wrap{overflow-x:auto}
+
+/* Asset-review bridge: browser-local aggregate only; no server or cross-device sync. */
+.ad-asset-bridge{margin:20px 0;padding:22px;border:1px solid #dce1d6;border-radius:7px;background:#fbfaf6}
+.ad-asset-bridge-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.ad-asset-bridge h2{margin:0 0 7px;font:750 15px Manrope,sans-serif;color:var(--ad-ink)}
+.ad-asset-bridge p{margin:0;color:var(--ad-muted);font-size:10px;line-height:1.7}
+.ad-asset-bridge-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+.ad-asset-bridge-stat{padding:12px;background:#eef0e8;border-radius:5px}
+.ad-asset-bridge-stat strong{display:block;font:800 22px Manrope,sans-serif;color:#214734}
+.ad-asset-bridge-stat span{font-size:9px;color:#6d796e}
+.ad-asset-bridge-list{display:grid;gap:8px}
+.ad-asset-bridge-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border:1px solid #e5e8df;border-radius:5px;background:#fff}
+.ad-asset-bridge-item strong{display:block;color:#20372b;font-size:11px}
+.ad-asset-bridge-item small{display:block;margin-top:4px;color:#6d796e;font-size:9px;line-height:1.5}
+.ad-asset-bridge-progress{white-space:nowrap;color:#52634f;font-size:10px;font-weight:750}
+.ad-asset-bridge-empty{padding:14px;border:1px dashed #cbd2c6;border-radius:5px;color:#6d796e;font-size:10px;line-height:1.7}
+.ad-asset-bridge-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.ad-asset-bridge-actions a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid #214734;border-radius:4px;color:#214734;font-size:10px;font-weight:750;text-decoration:none}
+.ad-asset-bridge-actions a:first-child{background:#214734;color:#fff}
+@media(max-width:760px){.ad-asset-bridge-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-asset-bridge{padding:16px}}
+
 </style>
 <link rel="stylesheet" href="premium-cabinet-refinement.css">
 <link rel="stylesheet" href="mobile-a11y.css">
@@ -139,6 +160,20 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <div class="ad-method"><strong>Методика и ограничения.</strong> Единица учёта — одна строка реестра. Открытое дело — запись, статус которой не равен «Закрыто» и «Решение принято». Высокий приоритет учитывается по явной отметке в реестре. Нагрузка — количество активных дел по роли на дату среза, а не оценка трудозатрат. Индикатор истёкшей контрольной даты в этой демонстрационной версии рассчитывается календарно на фиксированную дату 31.10.2026: у открытой записи дата указана раньше даты среза. Это не подтверждает нарушение SLA и не учитывает допустимые приостановки. Показатели не меняются от даты на устройстве. Это не расчёт SLA: рабочие дни, переносы сроков и официальные регламенты не подключены. До интеграции показатели не использовать для кадровых или финансовых решений.</div>
 </div>
 </div>
+
+<section class="ad-asset-bridge" id="ad-asset-review-bridge" aria-labelledby="ad-asset-review-title">
+  <div class="ad-asset-bridge-head"><div><h2 id="ad-asset-review-title">Центр оценки активов · контроль проверок</h2><p>Сводка по карточкам проверки из локального прототипа. Отображаются только записи, сохранённые в этом браузере на этом устройстве.</p></div><span class="ad-demo">ЛОКАЛЬНЫЕ ДАННЫЕ</span></div>
+  <div class="ad-asset-bridge-stats" aria-live="polite" aria-atomic="true">
+    <div class="ad-asset-bridge-stat"><strong id="ad-asset-total">0</strong><span>Карточек проверки</span></div>
+    <div class="ad-asset-bridge-stat"><strong id="ad-asset-active">0</strong><span>В работе</span></div>
+    <div class="ad-asset-bridge-stat"><strong id="ad-asset-complete">0</strong><span>Все пункты отмечены</span></div>
+    <div class="ad-asset-bridge-stat"><strong id="ad-asset-pending">0</strong><span>Незавершённых пунктов</span></div>
+  </div>
+  <div class="ad-asset-bridge-list" id="ad-asset-list"><div class="ad-asset-bridge-empty">Карточки пока не созданы в этом браузере. Создайте тестовую запись в рабочем пространстве проверки — сводка появится здесь автоматически при следующем открытии страницы.</div></div>
+  <div class="ad-asset-bridge-actions"><a href="asset-review-workflow.html">Открыть маршруты проверки ↗</a><a href="asset-register.html">Перейти в реестр активов ↗</a></div>
+  <p style="margin-top:12px">Ограничение: это локальная сводка интерфейса, не серверная интеграция. Она не подтверждает права, качество документов, рыночную стоимость или итоговое согласование.</p>
+</section>
+
 <section class="ad-kpi-register" aria-labelledby="ad-kpi-register-title"><h2 id="ad-kpi-register-title">Паспорт управленческих показателей</h2><p>Каталог задаёт единые определения до подключения реальных источников. Все текущие значения на панели остаются демонстрационными; KPI не являются фактической отчётностью фонда.</p><div class="ad-kpi-table-wrap" role="region" aria-label="Паспорт KPI. Для просмотра всех столбцов используйте горизонтальную прокрутку." tabindex="0"><table class="ad-kpi-table"><caption class="ad-sr-only">Определения, формулы, периодичность, владельцы и ограничения семи управленческих показателей</caption><thead><tr><th scope="col">KPI</th><th scope="col">Формула / база расчёта</th><th scope="col">Период и единица</th><th scope="col">Источник и владелец</th><th scope="col">Исключения и статус</th></tr></thead><tbody>
 <tr><td><strong>Входящий поток</strong></td><td>Число уникальных case_id, созданных в периоде; повторное открытие не считать новым обращением без отдельного правила.</td><td>За неделю / месяц · обращения</td><td>Реестр обращений; владелец — операционный руководитель.</td><td>Дубликаты и тестовые записи исключать с фиксацией причины. Сейчас: только демо.</td></tr>
 <tr><td><strong>Активный портфель</strong></td><td>Число дел, не находящихся в конечном статусе на конец даты среза.</td><td>На дату среза · дела</td><td>Реестр и история статусов; владелец — руководитель направления.</td><td>Учитывать подтверждённые события закрытия и повторного открытия. Сейчас: только демо.</td></tr>
@@ -226,4 +261,42 @@ $("ad-print").addEventListener("click",()=>window.print());$("ad-status").addEve
   });
 })();
 </script>
+
+<script>
+(() => {
+  const key = "userdie.asset-review-workflow.v1";
+  const requiredChecks = 9;
+  const ids = ["total","active","complete","pending"];
+  const set = (name,value) => { const node=document.getElementById("ad-asset-"+name); if(node) node.textContent=String(value); };
+  let records=[];
+  try {
+    const parsed=JSON.parse(localStorage.getItem(key)||"[]");
+    if(Array.isArray(parsed)) records=parsed.filter(item=>item&&typeof item.id==="string"&&Array.isArray(item.done));
+  } catch (_) { records=[]; }
+  const completed = item => item.done.slice(0,requiredChecks).filter(Boolean).length;
+  const active=records.filter(item=>completed(item)<requiredChecks).length;
+  set("total",records.length); set("active",active);
+  set("complete",records.length-active);
+  set("pending",records.reduce((sum,item)=>sum+requiredChecks-completed(item),0));
+  const list=document.getElementById("ad-asset-list");
+  if(!list) return;
+  list.replaceChildren();
+  if(!records.length){
+    const empty=document.createElement("div"); empty.className="ad-asset-bridge-empty";
+    empty.textContent="Карточки пока не созданы в этом браузере. Создайте тестовую запись в рабочем пространстве проверки — сводка появится здесь автоматически при следующем открытии страницы.";
+    list.append(empty); return;
+  }
+  records.slice().sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||""))).slice(0,6).forEach(item=>{
+    const row=document.createElement("div"); row.className="ad-asset-bridge-item";
+    const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small");
+    name.textContent=String(item.name||"Без названия");
+    meta.textContent=[item.assetClass||"Класс не указан",item.ownerRole||"Ответственная роль не назначена"].join(" · ");
+    info.append(name,meta);
+    const progress=document.createElement("span"); progress.className="ad-asset-bridge-progress";
+    progress.textContent=completed(item)+" / "+requiredChecks+" этапов";
+    row.append(info,progress); list.append(row);
+  });
+})();
+</script>
+
 </body></html>
