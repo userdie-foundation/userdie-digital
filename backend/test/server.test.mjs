@@ -1651,8 +1651,10 @@ test("ARBOR source catalogue is authenticated, role-restricted, metadata-only, a
     assert.match(capturedQuery.sql, /LIMIT \$3/);
     assert.deepEqual(capturedQuery.values, ["research", "approved", 10]);
 
-    const invalid = await fetch(base + "/api/v1/arbor/knowledge-sources?domain=unknown");
-    assert.equal(invalid.status, 401);
+    const invalid = await fetch(base + "/api/v1/arbor/knowledge-sources?domain=unknown", {
+      headers: { authorization: "Bearer synthetic-admin" },
+    });
+    assert.equal(invalid.status, 400);
   }, {
     resolvePrincipal: async (req) => req.headers.authorization === "Bearer synthetic-admin"
       ? admin
