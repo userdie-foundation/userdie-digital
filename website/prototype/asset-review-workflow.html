@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f32"><meta name="robots" content="noindex,follow">
+<meta name="description" content="Рабочий прототип поэтапной проверки активов USERDIE DIGITAL.">
+<title>Проверка актива — USERDIE DIGITAL</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mobile-a11y.css">
+<style>
+:root{--rv-forest:#173f32;--rv-leaf:#28583f;--rv-gold:#b99a55;--rv-paper:#f6f5ef;--rv-line:#dfe2d8;--rv-muted:#66736a}
+.rv-hero{padding:48px 0 38px;background:linear-gradient(135deg,#102e25,#24513a);color:#f8f6ec}.rv-hero h1{max-width:820px;margin:12px 0;font:800 clamp(2.2rem,5vw,4rem)/1.05 Manrope,Arial,sans-serif;letter-spacing:-.04em}.rv-hero h1 em{color:#e2cf96;font-family:Georgia,serif;font-weight:500}.rv-hero p{max-width:760px;color:#e1e8dc;line-height:1.75}.rv-wrap{padding:28px 0 60px}.rv-notice{padding:15px 18px;margin-bottom:20px;border-left:4px solid var(--rv-gold);background:#f1eee4;color:#555d52;line-height:1.7}.rv-panel{padding:20px;margin:18px 0;border:1px solid var(--rv-line);border-radius:13px;background:#fff}.rv-panel h2{margin:0 0 7px;color:#214734;font-size:1.2rem}.rv-muted{color:var(--rv-muted);font-size:.88rem;line-height:1.65}.rv-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.rv-field{display:grid;gap:6px}.rv-field label{font-size:.76rem;font-weight:750;color:#405344}.rv-field input,.rv-field select,.rv-field textarea{width:100%;min-height:43px;padding:9px 11px;border:1px solid #d4dacf;border-radius:7px;background:#fff;color:#20372b;font:inherit;font-size:.86rem}.rv-field textarea{min-height:78px;resize:vertical}.rv-field input:focus-visible,.rv-field select:focus-visible,.rv-field textarea:focus-visible,.rv-btn:focus-visible,.rv-check input:focus-visible{outline:3px solid #c9d8b6;outline-offset:2px}.rv-wide{grid-column:1/-1}.rv-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.rv-btn{min-height:42px;padding:10px 15px;border:1px solid #214734;border-radius:7px;background:#214734;color:#fff;font-weight:750;font-size:.82rem;cursor:pointer}.rv-btn.secondary{background:#fff;color:#214734}.rv-btn.danger{border-color:#a45a48;background:#fff;color:#914d39}.rv-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.rv-metric{padding:13px;border-radius:9px;background:#eef0e8}.rv-metric strong{display:block;color:#214734;font:800 1.5rem Manrope,Arial,sans-serif}.rv-metric span{color:#657168;font-size:.72rem}.rv-list{display:grid;gap:12px}.rv-case{padding:17px;border:1px solid var(--rv-line);border-radius:11px;background:#fff}.rv-case-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.rv-case h3{margin:0 0 5px;color:#214734;font-size:1rem}.rv-case-meta{color:#71806e;font-size:.75rem}.rv-progress{height:7px;margin:13px 0 5px;border-radius:9px;background:#e9ece4;overflow:hidden}.rv-progress span{display:block;height:100%;background:#47794f}.rv-progress-label{color:#657168;font-size:.72rem}.rv-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}.rv-check{display:flex;gap:9px;align-items:flex-start;padding:10px;border-radius:8px;background:#f5f5ef;color:#48584b;font-size:.8rem;line-height:1.45}.rv-check input{margin-top:2px;accent-color:#28583f}.rv-case-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.rv-empty{padding:18px;border:1px dashed #cbd2c6;border-radius:10px;color:#68756a;text-align:center}.rv-foot{padding:17px;border-radius:10px;background:#214734;color:#f5f4e9}.rv-foot p{margin:6px 0 0;color:#dce6d9;font-size:.83rem;line-height:1.65}
+@media(max-width:760px){.rv-form{grid-template-columns:1fr 1fr}.rv-summary{grid-template-columns:1fr 1fr}.rv-checks{grid-template-columns:1fr}.rv-panel{padding:16px}}
+@media(max-width:480px){.rv-form{grid-template-columns:1fr}.rv-hero{padding:38px 0 30px}.rv-case{padding:14px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<header class="header"><div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="УСЕРДИЕ — главная"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
+<button class="prototype-menu-toggle" type="button" aria-controls="rv-nav" aria-expanded="false"><span class="prototype-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Меню</span></button>
+<nav id="rv-nav" class="primary-navigation" aria-label="Навигация"><a href="platform.html">Карта платформы</a><a href="asset-register.html">Реестр активов</a><a href="valuation-intelligence.html">Интеллект оценки</a><a href="analytics-dashboard.html">Аналитический центр</a></nav>
+<a class="button button-dark header-cta" href="workspace.html">Рабочее пространство ↗</a>
+</div></header>
+<main id="main">
+<section class="rv-hero"><div class="container"><p class="eyebrow">USERDIE DIGITAL · ЦЕНТР ОЦЕНКИ АКТИВОВ</p><h1>Проверка актива.<br><em>От источника — к обоснованному решению.</em></h1><p>Контрольный маршрут для документальной, правовой и оценочной проверки. Каждый этап фиксируется отдельно; отсутствие подтверждения не заменяется предположением или автоматическим выводом.</p></div></section>
+<section class="rv-wrap"><div class="container">
+<div class="rv-notice"><strong>Демонстрационный локальный прототип.</strong> Записи хранятся только в браузере этого устройства. Это не юридически значимая система, не защищённое хранилище и не заключение об оценке. Не вводите персональные, банковские, коммерческие или конфиденциальные сведения. Реальные данные допускаются только после запуска серверной базы, ролевого доступа, защищённого документооборота, аудита и резервного копирования.</div>
+<section class="rv-panel" aria-labelledby="rv-create-title"><h2 id="rv-create-title">Создать карточку проверки</h2><p class="rv-muted">Используйте условное наименование или внутренний тестовый код. Не загружайте документы — фиксируйте только ссылку на утверждённый источник без секретных данных.</p>
+<form id="rv-form" class="rv-form">
+<div class="rv-field"><label for="rv-name">Объект / условный код *</label><input id="rv-name" name="name" maxlength="120" required placeholder="Например, TEST-ASSET-001"></div>
+<div class="rv-field"><label for="rv-class">Класс актива *</label><select id="rv-class" name="assetClass"><option>Финансовый инструмент</option><option>Недвижимость / имущество</option><option>Интеллектуальный ресурс</option><option>Денежное требование</option><option>Иное право</option></select></div>
+<div class="rv-field"><label for="rv-owner">Ответственная роль</label><input id="rv-owner" name="ownerRole" maxlength="100" placeholder="Например, куратор направления"></div>
+<div class="rv-field rv-wide"><label for="rv-note">Краткое примечание без конфиденциальных сведений</label><textarea id="rv-note" name="note" maxlength="500" placeholder="Цель проверки, известные ограничения или следующий шаг"></textarea></div>
+<div class="rv-actions rv-wide"><button class="rv-btn" type="submit">Создать маршрут проверки</button><button class="rv-btn secondary" id="rv-export" type="button">Экспорт реестра CSV</button></div>
+</form></section>
+<div class="rv-summary" aria-live="polite"><div class="rv-metric"><strong id="rv-total">0</strong><span>Карточек всего</span></div><div class="rv-metric"><strong id="rv-active">0</strong><span>В работе</span></div><div class="rv-metric"><strong id="rv-ready">0</strong><span>Все этапы отмечены</span></div><div class="rv-metric"><strong id="rv-pending">0</strong><span>Незавершённых пунктов</span></div></div>
+<section class="rv-panel"><div class="rv-case-head"><div><h2>Маршруты проверки</h2><p class="rv-muted">Отмечайте только фактически выполненные действия. Полная отметка списка означает завершение контрольного перечня, но не подтверждает юридическую чистоту или рыночную стоимость.</p></div><div class="rv-actions"><label class="rv-muted" for="rv-filter">Показать:</label><select id="rv-filter" class="rv-btn secondary"><option value="all">Все карточки</option><option value="open">В работе</option><option value="complete">Все пункты отмечены</option></select></div></div><div id="rv-list" class="rv-list" aria-live="polite"><div class="rv-empty">Пока нет карточек проверки. Создайте первую выше.</div></div></section>
+<div class="rv-foot"><strong>Граница ответственности</strong><p>АРБОР может объяснять этапы, помогать находить пробелы в данных и формировать список вопросов. Правовую квалификацию, экспертную оценку, утверждение стоимости и окончательное решение выполняют уполномоченные специалисты и руководители на основании документов.</p></div>
+<p class="rv-muted" style="margin-top:18px"><a href="asset-register.html">← Вернуться в реестр активов</a> · <a href="platform.html">К карте платформы</a></p>
+</div></section>
+</main>
+<footer class="footer"><div class="container"><p>USERDIE DIGITAL · Центр оценки активов</p><p>Локальная демонстрационная модель. Не использовать для принятия юридических или финансовых решений.</p></div></footer>
+<script>
+(()=> {
+ const storageKey="userdie.asset-review-workflow.v1";
+ const checks=[
+  "Идентифицирован объект и определён его класс",
+  "Установлен источник происхождения сведений",
+  "Получены документы или ссылки на основание права",
+  "Проверены правообладатель и объём прав",
+  "Выявлены ограничения, залоги и обременения",
+  "Определены дата и метод оценки",
+  "Проверены источники рыночных данных и допущения",
+  "Назначена независимая экспертная проверка",
+  "Зафиксированы ответственный и результат согласования"
+ ];
+ const $=id=>document.getElementById(id),safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let records=[];try{const data=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(data))records=data.filter(x=>x&&typeof x.id==="string"&&Array.isArray(x.done));}catch(_){records=[]}
+ const save=next=>{try{localStorage.setItem(storageKey,JSON.stringify(next));records=next;return true}catch(_){alert("Браузер не позволил сохранить данные. Изменения не применены.");return false}};
+ const progress=x=>x.done.filter(Boolean).length;
+ function render(){
+  const filter=$("rv-filter").value,visible=records.filter(x=>filter==="all"||(filter==="open"&&progress(x)<checks.length)||(filter==="complete"&&progress(x)===checks.length));
+  $("rv-total").textContent=records.length;$("rv-active").textContent=records.filter(x=>progress(x)<checks.length).length;$("rv-ready").textContent=records.filter(x=>progress(x)===checks.length).length;$("rv-pending").textContent=records.reduce((n,x)=>n+checks.length-progress(x),0);
+  const list=$("rv-list");list.replaceChildren();
+  if(!visible.length){const empty=document.createElement("div");empty.className="rv-empty";empty.textContent=records.length?"По выбранному фильтру карточек нет.":"Пока нет карточек проверки. Создайте первую выше.";list.append(empty);return}
+  visible.forEach(item=>{
+   const done=progress(item),card=document.createElement("article");card.className="rv-case";
+   const head=document.createElement("div");head.className="rv-case-head";
+   const info=document.createElement("div");info.innerHTML="<h3>"+safe(item.name)+"</h3><div class='rv-case-meta'>"+safe(item.assetClass)+" · "+safe(item.ownerRole||"Ответственная роль не назначена")+" · Создано "+new Date(item.createdAt).toLocaleDateString("ru-RU")+"</div>";
+   const status=document.createElement("span");status.className="rv-case-meta";status.textContent=done===checks.length?"Контрольный список отмечен полностью":"Выполнено "+done+" из "+checks.length;
+   head.append(info,status);card.append(head);
+   if(item.note){const note=document.createElement("p");note.className="rv-muted";note.textContent=item.note;card.append(note)}
+   const bar=document.createElement("div");bar.className="rv-progress";const fill=document.createElement("span");fill.style.width=(done/checks.length*100)+"%";bar.append(fill);card.append(bar);
+   const label=document.createElement("div");label.className="rv-progress-label";label.textContent="Прогресс контрольного перечня: "+Math.round(done/checks.length*100)+"%";card.append(label);
+   const checksBox=document.createElement("div");checksBox.className="rv-checks";
+   checks.forEach((labelText,index)=>{const label=document.createElement("label");label.className="rv-check";const input=document.createElement("input");input.type="checkbox";input.checked=Boolean(item.done[index]);input.dataset.case=item.id;input.dataset.check=String(index);const text=document.createElement("span");text.textContent=labelText;label.append(input,text);checksBox.append(label)});
+   card.append(checksBox);
+   const actions=document.createElement("div");actions.className="rv-case-actions";const remove=document.createElement("button");remove.type="button";remove.className="rv-btn danger";remove.dataset.remove=item.id;remove.textContent="Удалить карточку";actions.append(remove);card.append(actions);list.append(card);
+  });
+ }
+ $("rv-form").addEventListener("submit",event=>{event.preventDefault();if(!$("rv-form").reportValidity())return;const data=new FormData(event.currentTarget),record={id:"REV-"+Date.now().toString(36).toUpperCase(),name:String(data.get("name")).trim(),assetClass:data.get("assetClass"),ownerRole:String(data.get("ownerRole")||"").trim(),note:String(data.get("note")||"").trim(),done:checks.map(()=>false),createdAt:new Date().toISOString()};if(!record.name)return;if(save([record,...records])){event.currentTarget.reset();render();$("rv-name").focus()}});
+ $("rv-list").addEventListener("change",event=>{const input=event.target.closest("input[data-case][data-check]");if(!input)return;const next=records.map(x=>x.id===input.dataset.case?{...x,done:x.done.map((v,i)=>i===Number(input.dataset.check)?input.checked:v)}:x);if(save(next))render()});
+ $("rv-list").addEventListener("click",event=>{const button=event.target.closest("[data-remove]");if(!button)return;if(!confirm("Удалить эту локальную карточку проверки?"))return;if(save(records.filter(x=>x.id!==button.dataset.remove)))render()});
+ $("rv-filter").addEventListener("change",render);
+ $("rv-export").addEventListener("click",()=>{if(!records.length){alert("Нет карточек для экспорта.");return}const headers=["id","name","assetClass","ownerRole","note","completedChecks","totalChecks","createdAt"],quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv="\uFEFF"+[headers.join(";"),...records.map(x=>headers.map(k=>quote(k==="completedChecks"?progress(x):k==="totalChecks"?checks.length:x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-asset-review-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)});
+ render();
+})();
+</script>
+<script>
+(()=>{const header=document.querySelector(".header"),button=document.querySelector(".prototype-menu-toggle"),nav=document.getElementById("rv-nav");if(!header||!button||!nav)return;header.classList.add("prototype-menu-enhanced");const mobile=matchMedia("(max-width:680px)"),close=()=>{button.setAttribute("aria-expanded","false");nav.hidden=mobile.matches},sync=()=>{if(mobile.matches)close();else{nav.hidden=false;button.setAttribute("aria-expanded","false")}};button.addEventListener("click",()=>{const open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));nav.hidden=open});nav.addEventListener("click",e=>{if(e.target.closest("a")&&mobile.matches)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&button.getAttribute("aria-expanded")==="true"){close();button.focus()}});mobile.addEventListener("change",sync);sync()})();
+</script>
+</body></html>
