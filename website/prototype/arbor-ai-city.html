@@ -340,7 +340,21 @@
 @media(max-width:480px){.arbor-route-results{grid-template-columns:1fr}.arbor-route-search-row{grid-template-columns:1fr}.arbor-route-search-row button{width:100%}}
 @media(prefers-reduced-motion:reduce){.arbor-bot-avatar svg circle:nth-of-type(2),.arbor-bot-avatar svg circle:nth-of-type(3){animation:none}.arbor-route-result{transition:none}.arbor-route-result:hover{transform:none}}
 
-\n/* Six visible limbs connect the central trunk to the six living districts. */\n.arbor-branch{position:absolute;z-index:1;left:50%;height:13px;border:1px solid #d8bd7d66;border-radius:999px;background:linear-gradient(180deg,#dfc58b 0%,#a47e4d 48%,#60472f 100%);box-shadow:inset 0 2px 3px #fff4,0 5px 10px #071b1455;transform-origin:0 50%;pointer-events:none}\n.arbor-branch-left{transform-origin:100% 50%;left:calc(50% - 8px)}\n.arbor-branch-left-a{top:174px;width:100px;transform:rotate(205deg)}\n.arbor-branch-left-b{top:207px;width:88px;transform:rotate(218deg)}\n.arbor-branch-left-c{top:238px;width:75px;height:10px;transform:rotate(232deg)}\n.arbor-branch-right{left:calc(50% + 8px)}\n.arbor-branch-right-a{top:174px;width:100px;transform:rotate(-25deg)}\n.arbor-branch-right-b{top:207px;width:88px;transform:rotate(-38deg)}\n.arbor-branch-right-c{top:238px;width:75px;height:10px;transform:rotate(-52deg)}\n.arbor-trunk{z-index:2}\n@media(max-width:560px){.arbor-branch{height:11px}.arbor-branch-left-a,.arbor-branch-right-a{width:84px}.arbor-branch-left-b,.arbor-branch-right-b{width:74px}.arbor-branch-left-c,.arbor-branch-right-c{width:62px}}\n@media(prefers-reduced-motion:reduce){.arbor-branch{transition:none}}\n
+
+/* Six visible limbs connect the central trunk to the six living districts. */
+.arbor-branch{position:absolute;z-index:1;left:50%;height:13px;border:1px solid #d8bd7d66;border-radius:999px;background:linear-gradient(180deg,#dfc58b 0%,#a47e4d 48%,#60472f 100%);box-shadow:inset 0 2px 3px #fff4,0 5px 10px #071b1455;transform-origin:0 50%;pointer-events:none}
+.arbor-branch-left{transform-origin:100% 50%;left:calc(50% - 8px)}
+.arbor-branch-left-a{top:174px;width:100px;transform:rotate(205deg)}
+.arbor-branch-left-b{top:207px;width:88px;transform:rotate(218deg)}
+.arbor-branch-left-c{top:238px;width:75px;height:10px;transform:rotate(232deg)}
+.arbor-branch-right{left:calc(50% + 8px)}
+.arbor-branch-right-a{top:174px;width:100px;transform:rotate(-25deg)}
+.arbor-branch-right-b{top:207px;width:88px;transform:rotate(-38deg)}
+.arbor-branch-right-c{top:238px;width:75px;height:10px;transform:rotate(-52deg)}
+.arbor-trunk{z-index:2}
+@media(max-width:560px){.arbor-branch{height:11px}.arbor-branch-left-a,.arbor-branch-right-a{width:84px}.arbor-branch-left-b,.arbor-branch-right-b{width:74px}.arbor-branch-left-c,.arbor-branch-right-c{width:62px}}
+@media(prefers-reduced-motion:reduce){.arbor-branch{transition:none}}
+
 /* Selected district illuminates its corresponding living branch. */
 .arbor-branch{transition:filter .22s ease,background .22s ease,box-shadow .22s ease}
 .arbor-branch.is-active{
