@@ -242,6 +242,26 @@
 @media(max-width:680px){.hero-visual.hero-film-visual.arbor-home-film{height:auto;min-height:0;max-height:none;aspect-ratio:380/253}.arbor-home-video{height:100%;}}
 @media(prefers-reduced-motion:reduce){.arbor-home-video{animation:none;}}
 </style>
+
+<style>
+/* ARBOR GUIDE MENU — compact, editorial and safe on narrow screens. */
+.arbor-mascot{z-index:1100;right:clamp(12px,2vw,26px);bottom:calc(12px + env(safe-area-inset-bottom));}
+.arbor-mascot-panel{box-sizing:border-box;width:min(410px,calc(100vw - 28px));max-height:min(68svh,570px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(17px,3vw,23px);border:1px solid #cbb981;border-radius:20px;background:linear-gradient(155deg,#fffef9 0%,#f7f6ee 100%);box-shadow:0 22px 64px rgba(11,35,25,.28);}
+.arbor-mascot-panel-head{align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e8e2d2;}
+.arbor-mascot-panel-head:before{content:"ЦИФРОВОЙ ПРОВОДНИК · USERDIE";display:block;position:absolute;transform:translateY(-25px);color:#9a8048;font-size:9px;font-weight:800;letter-spacing:1.5px;}
+.arbor-mascot-panel h2{font:800 clamp(19px,4vw,23px)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.45px;}
+.arbor-mascot-close{width:38px;height:38px;flex:0 0 38px;border:1px solid #d9cfb0;border-radius:11px;background:#fffdf6;font-size:23px;}
+.arbor-mascot-panel>p{margin:10px 0 16px;font-size:14px;line-height:1.65;color:#4d5e51;}
+.arbor-mascot-links{gap:8px;}
+.arbor-mascot-links a{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 13px;border:1px solid #dedbcf;border-radius:11px;background:rgba(255,255,255,.78);font-size:13px;line-height:1.4;transition:background .18s,border-color .18s,transform .18s;}
+.arbor-mascot-links a:before{content:attr(data-step);display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#edf0e6;color:#987d43;font-size:10px;font-weight:800;letter-spacing:.3px;}
+.arbor-mascot-links a:hover{transform:translateX(2px);border-color:#bca66e;background:#f3f2e8;}
+.arbor-mascot-note{display:block;margin-top:15px;padding-top:12px;border-top:1px solid #e8e2d2;font-size:10px;line-height:1.6;}
+.arbor-mascot-trigger{box-shadow:0 10px 28px rgba(10,35,25,.24);}
+.arbor-mascot-trigger:focus-visible,.arbor-mascot-close:focus-visible,.arbor-mascot-links a:focus-visible{outline:3px solid #c5a45e;outline-offset:3px;}
+@media(max-width:520px){.arbor-mascot{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));}.arbor-mascot-panel{width:min(390px,calc(100vw - 20px));max-height:min(66svh,540px);padding:17px;border-radius:17px}.arbor-mascot-panel h2{font-size:19px}.arbor-mascot-panel>p{font-size:13px}.arbor-mascot-links a{min-height:46px;font-size:12px}.arbor-mascot-avatar{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.arbor-mascot-links a,.arbor-mascot-trigger{transition:none}.arbor-mascot-links a:hover{transform:none}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -257,7 +277,7 @@
       </button>
       <nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация">
         <a href="#about">О фонде</a>
-        <a href="#directions">Направления помощи</a>
+        <a data-step="02" href="#directions">Направления помощи</a>
         <a href="#program-portfolio">Проекты</a>
         <a href="#workspace">Цифровая платформа</a>
         <a href="#transparency">Прозрачность</a>
@@ -804,10 +824,10 @@
       </div>
       <p>Я помогу познакомиться с фондом «УСЕРДИЕ», найти направления работы и открыть мой город знаний.</p>
       <nav class="arbor-mascot-links" aria-label="Быстрые переходы АРБОРа">
-        <a href="#about">О фонде «УСЕРДИЕ»</a>
+        <a data-step="01" href="#about">О фонде «УСЕРДИЕ»</a>
         <a href="#directions">Направления помощи</a>
-        <a href="#program-portfolio">Программы и проекты</a>
-        <a href="prototype/arbor-ai-city.html">Перейти в ARBOR AI CITY ↗</a>
+        <a data-step="03" href="#program-portfolio">Программы и проекты</a>
+        <a data-step="04" href="prototype/arbor-ai-city.html">Открыть ARBOR AI CITY ↗</a>
       </nav>
       <small class="arbor-mascot-note">Демонстрационный помощник: навигация по сайту, без подключения языковой модели. Ответственные решения остаются за людьми.</small>
     </section>
