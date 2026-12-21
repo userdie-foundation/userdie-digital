@@ -273,6 +273,24 @@
     resizeObserver.observe(host);
     resize();
 
+    // If mobile Safari or another browser loses its WebGL context, restore the
+    // accessible SVG immediately instead of leaving an empty visual panel.
+    renderer.domElement.addEventListener("webglcontextlost", event => {
+      event.preventDefault();
+      renderer.setAnimationLoop(null);
+      renderer.domElement.remove();
+      fallback.style.visibility = "visible";
+      host.dataset.arbor3d = "fallback";
+    }, { once: true });
+
+    // Release observers and GPU resources when the visitor leaves this page.
+    window.addEventListener("pagehide", () => {
+      renderer.setAnimationLoop(null);
+      resizeObserver.disconnect();
+      observer?.disconnect();
+      renderer.dispose();
+    }, { once: true });
+
     let pointerX = 0;
     let pointerY = 0;
     host.addEventListener("pointermove", event => {
