@@ -901,6 +901,9 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
     }
 
     if (url.pathname === "/api/v1/arbor/knowledge-sources") {
+      if (!["GET", "HEAD"].includes(req.method)) {
+        return sendJson(res, 405, { error: "method_not_allowed" }, req.method, { Allow: "GET, HEAD" });
+      }
       if (typeof resolvePrincipal !== "function") {
         return sendJson(res, 401, { error: "authentication_required" }, req.method);
       }
@@ -908,8 +911,10 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
       try { principal = await resolvePrincipal(req); } catch {
         return sendJson(res, 401, { error: "authentication_required" }, req.method);
       }
-      if (!isValidPrincipal(principal) ||
-          !isAuthorized({ principal, permission: "arbor:knowledge:sources:read" })) {
+      if (!isValidPrincipal(principal)) {
+        return sendJson(res, 401, { error: "authentication_required" }, req.method);
+      }
+      if (!isAuthorized({ principal, permission: "arbor:knowledge:sources:read" })) {
         return sendJson(res, 403, { error: "forbidden" }, req.method);
       }
 
