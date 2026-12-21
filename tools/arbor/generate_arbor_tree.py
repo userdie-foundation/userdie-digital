@@ -233,12 +233,19 @@ def build_tree():
     scene.render.resolution_percentage = 100
     scene.world.color = (0.012, 0.025, 0.018)
 
-    # Select the tree geometry only; lights and camera remain in the scene.
+    # glTF exports meshes reliably; convert Blender curve-based trunk, limbs
+    # and roots before building the final tree-only export selection.
     bpy.ops.object.select_all(action="DESELECT")
-    for obj in bpy.context.scene.objects:
-        if obj.name.startswith("ARBOR |") and "light" not in obj.name and "camera" not in obj.name:
-            obj.select_set(True)
-    bpy.context.view_layer.objects.active = bpy.context.selected_objects[0]
+    curve_objects = [
+        obj for obj in bpy.context.scene.objects
+        if obj.name.startswith("ARBOR |") and obj.type == "CURVE"
+    ]
+    for obj in curve_objects:
+        obj.select_set(True)
+    if curve_objects:
+        bpy.context.view_layer.objects.active = curve_objects[0]
+        bpy.ops.object.convert(target="MESH")
+    print(f"ARBOR curve objects converted to meshes: {len(curve_objects)}")
 
     compacted_leaf_objects = compact_foliage()
     print(f"ARBOR foliage objects compacted: {compacted_leaf_objects}")
@@ -256,6 +263,11 @@ def build_tree():
         obj.select_set(True)
     if not export_objects:
         raise RuntimeError("ARBOR export aborted: no tree geometry was selected.")
+    unsupported = [obj.name for obj in export_objects if obj.type not in {"MESH", "EMPTY"}]
+    if unsupported:
+        raise RuntimeError(
+            "ARBOR export aborted: unsupported geometry remains: " + ", ".join(unsupported)
+        )
     bpy.context.view_layer.objects.active = export_objects[0]
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
