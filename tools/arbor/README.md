@@ -18,6 +18,8 @@ The script exports:
 
 `website/assets/arbor-tree-3d.glb`
 
+Before export, generated leaf-cluster objects are joined into a single multi-material canopy mesh. This reduces scene-object overhead in the GLB while preserving the separate emerald material assignments and the visible canopy silhouette.
+
 The website now has a progressive WebGL scene in `website/assets/arbor-tree-3d.js`. It builds real Three.js geometry in the browser (trunk, recursive branches, exposed roots, layered canopy and six gold district nodes). The existing SVG remains visible as a fallback if WebGL or the CDN module is unavailable. The original city film and all six district controls remain in place. The Blender script below remains the separate offline GLB-export route.
 
 ## Design requirements
@@ -30,4 +32,4 @@ The website now has a progressive WebGL scene in `website/assets/arbor-tree-3d.j
 
 ## Current boundary
 
-The browser-side WebGL implementation is committed; the Blender-generated GLB has not been produced. Browser visual QA on desktop and mobile is still required before merge. The remote city film remains unchanged and is not represented as a 3D source capture.
+The browser-side WebGL implementation is committed. The Blender generator now compacts its procedural foliage before export, but the Blender-generated GLB has not yet been produced or validated. Browser visual QA on desktop and mobile is still required before merge. The remote city film remains unchanged and is not represented as a 3D source capture.
