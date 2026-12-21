@@ -1618,6 +1618,7 @@ test("ARBOR source catalogue is authenticated, role-restricted, metadata-only, a
 
     const methodDenied = await fetch(base + "/api/v1/arbor/knowledge-sources", {
       method: "POST",
+      headers: { origin: "https://platform.example" },
     });
     assert.equal(methodDenied.status, 405);
     assert.equal(methodDenied.headers.get("allow"), "GET, HEAD");
@@ -1664,6 +1665,7 @@ test("ARBOR source catalogue is authenticated, role-restricted, metadata-only, a
     });
     assert.equal(invalid.status, 400);
   }, {
+    allowedOrigin: "https://platform.example",
     resolvePrincipal: async (req) => req.headers.authorization === "Bearer synthetic-admin"
       ? admin
       : req.headers.authorization === "Bearer synthetic-applicant" ? applicant : null,
