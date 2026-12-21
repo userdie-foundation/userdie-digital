@@ -852,9 +852,10 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
     const isPrivacyConsentOperation = isPrivacyConsentRoute(url.pathname) &&
       isPrivacyConsentMethodAllowed(req.method, url.pathname);
     const isArborKnowledgeGovernanceRoute = url.pathname === "/api/v1/arbor/knowledge-governance";
+    const isArborKnowledgeSourcesRoute = url.pathname === "/api/v1/arbor/knowledge-sources";
     if (req.method !== "GET" && req.method !== "HEAD" && !isWorkspaceTaskStatusPatch &&
         !isValuationAnalyzePost && !isAnalyticalDocumentOperation && !isPrivacyConsentOperation &&
-        !isArborKnowledgeGovernanceRoute) {
+        !isArborKnowledgeGovernanceRoute && !isArborKnowledgeSourcesRoute) {
       return sendJson(res, 405, { error: "method_not_allowed" }, req.method);
     }
 
