@@ -422,7 +422,25 @@
 @media(max-width:560px){.arbor-tree{top:62px;width:430px;height:500px;transform:translateX(-50%) scale(.78);transform-origin:top center}}
 @media(prefers-reduced-motion:reduce){.arbor-tree{transition:none!important}.arbor-branch{transition:none!important}}
 
-</style></head><body class="arbor">
+</style>
+<style>
+/* ARBOR CITY GUIDE — same visual language as the foundation homepage. */
+.arbor-companion{z-index:1100;right:clamp(12px,2vw,24px);bottom:calc(12px + env(safe-area-inset-bottom));}
+.arbor-chat{box-sizing:border-box;width:min(420px,calc(100vw - 28px));max-height:min(72svh,650px);display:flex;flex-direction:column;border-radius:20px;}
+.arbor-chat[hidden]{display:none;}
+.arbor-chat-head{flex:0 0 auto;padding:15px 17px;}
+.arbor-chat-body{min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:16px;}
+.arbor-message{font-size:13px;line-height:1.7;}
+.arbor-chat-label{margin:15px 0 9px;font-size:10px;}
+.arbor-quick-actions{grid-template-columns:1fr 1fr;gap:8px;}
+.arbor-quick-actions button{min-height:54px;padding:10px 11px;font:700 12px/1.4 Manrope,'DM Sans',Arial,sans-serif;}
+.arbor-chat-foot{flex:0 0 auto;padding:10px 16px;}
+.arbor-launcher{max-width:min(320px,calc(100vw - 24px));}
+@media(max-width:560px){.arbor-companion{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));}.arbor-chat{width:min(390px,calc(100vw - 20px));max-height:min(70svh,590px);bottom:calc(62px + env(safe-area-inset-bottom));right:-1px;border-radius:17px}.arbor-chat-body{padding:13px}.arbor-quick-actions{grid-template-columns:1fr 1fr}.arbor-quick-actions button{min-height:50px;font-size:11px}.arbor-chat-head{padding:13px}.arbor-launcher{gap:8px;padding:6px 11px 6px 6px}}
+@media(max-width:360px){.arbor-quick-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.arbor-chat{animation:none}}
+</style>
+</head><body class="arbor">
 <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
 <main><section class="arbor-hero"><div class="aw"><p class="arbor-kicker">USERDIE DIGITAL · ИНТЕЛЛЕКТУАЛЬНАЯ ЭКОСИСТЕМА</p><h1>ARBOR <span>AI CITY</span></h1><p class="arbor-lead">Цифровой город искусственного интеллекта, растущий вокруг дерева знаний. Пространство, где специализированные ИИ-помощники помогают людям, исследуют, обучают и поддерживают гуманитарные инициативы.</p><div class="arbor-actions"><a class="arbor-btn" href="#districts">Исследовать город ↓</a><a class="arbor-btn alt" href="../index.html">На главную</a></div><figure class="arbor-visual"><img src="../assets/arbor-tree-core.svg" alt="Монументальное живое дерево ARBOR AI CITY с многослойной кроной, золотистыми ветвями и развитой системой корней" loading="eager" decoding="async"><figcaption>ARBOR TREE — живое архитектурное сердце цифрового города. Шесть интеллектуальных районов соединяются с общим стволом знаний и корневой системой.</figcaption></figure><section class="arbor-3d" aria-labelledby="arbor-world-title"><header class="arbor-3d-head"><span class="eyebrow">EXPLORE THE LIVING KNOWLEDGE TREE</span><h2 id="arbor-world-title">Интерактивное дерево ARBOR</h2><p>Выберите район — дерево откроет его назначение и покажет роль интеллектуального помощника.</p></header><div class="arbor-world"><div class="arbor-tree" aria-hidden="true">
 <img class="arbor-tree-art" src="../assets/arbor-tree-core.svg" alt="" loading="eager" decoding="async">
@@ -488,7 +506,7 @@
       <button class="arbor-chat-close" id="arbor-chat-close" type="button" aria-label="Закрыть окно">×</button>
     </div>
     <div class="arbor-chat-body">
-      <div class="arbor-message"><strong>Здравствуйте! Я АРБОР.</strong><br>Добро пожаловать в наш цифровой город. Помогу познакомиться с районами и понять, какой помощник отвечает за нужное направление.<span class="arbor-message-note">Пока я работаю как интерактивный проводник. Подключение языковой модели будет отдельным этапом.</span></div>
+      <div class="arbor-message"><strong>Здравствуйте! Я АРБОР.</strong><br>Помогу выбрать направление и открыть нужный район цифрового города. Помогу познакомиться с районами и понять, какой помощник отвечает за нужное направление.<span class="arbor-message-note">Сейчас доступна навигация по шести районам. Языковая модель пока не подключена.</span></div>
       <p class="arbor-chat-label">С ЧЕГО НАЧНЁМ?</p>
       <div class="arbor-quick-actions">
         <button type="button" data-arbor-action="humanity"><span>01 · HUMANITY</span>Город помощи</button>
