@@ -1616,6 +1616,14 @@ test("ARBOR source catalogue is authenticated, role-restricted, metadata-only, a
     const anonymous = await fetch(base + "/api/v1/arbor/knowledge-sources");
     assert.equal(anonymous.status, 401);
 
+    const crossOriginDenied = await fetch(base + "/api/v1/arbor/knowledge-sources", {
+      method: "POST",
+      headers: { origin: "https://untrusted.example" },
+    });
+    assert.equal(crossOriginDenied.status, 403);
+    assert.deepEqual(await crossOriginDenied.json(), { error: "origin_not_allowed" });
+    assert.equal(queryCalls, 0);
+
     const methodDenied = await fetch(base + "/api/v1/arbor/knowledge-sources", {
       method: "POST",
       headers: { origin: "https://platform.example" },
