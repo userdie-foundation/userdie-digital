@@ -852,9 +852,10 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
     const isPrivacyConsentOperation = isPrivacyConsentRoute(url.pathname) &&
       isPrivacyConsentMethodAllowed(req.method, url.pathname);
     const isArborKnowledgeGovernanceRoute = url.pathname === "/api/v1/arbor/knowledge-governance";
+    const isArborKnowledgeSourcesRoute = url.pathname === "/api/v1/arbor/knowledge-sources";
     if (req.method !== "GET" && req.method !== "HEAD" && !isWorkspaceTaskStatusPatch &&
         !isValuationAnalyzePost && !isAnalyticalDocumentOperation && !isPrivacyConsentOperation &&
-        !isArborKnowledgeGovernanceRoute) {
+        !isArborKnowledgeGovernanceRoute && !isArborKnowledgeSourcesRoute) {
       return sendJson(res, 405, { error: "method_not_allowed" }, req.method);
     }
 
@@ -898,6 +899,84 @@ export function createServer({ pool, allowedOrigin, resolvePrincipal, authentica
         connectedSourceCount: 0,
         domains: listArborKnowledgeDomains()
       }, req.method);
+    }
+
+    if (url.pathname === "/api/v1/arbor/knowledge-sources") {
+      if (!["GET", "HEAD"].includes(req.method)) {
+        return sendJson(res, 405, { error: "method_not_allowed" }, req.method, { Allow: "GET, HEAD" });
+      }
+      if (typeof resolvePrincipal !== "function") {
+        return sendJson(res, 401, { error: "authentication_required" }, req.method);
+      }
+      let principal;
+      try { principal = await resolvePrincipal(req); } catch {
+        return sendJson(res, 401, { error: "authentication_required" }, req.method);
+      }
+      if (!isValidPrincipal(principal)) {
+        return sendJson(res, 401, { error: "authentication_required" }, req.method);
+      }
+      if (!isAuthorized({ principal, permission: "arbor:knowledge:sources:read" })) {
+        return sendJson(res, 403, { error: "forbidden" }, req.method);
+      }
+
+      const domain = url.searchParams.get("domain");
+      const status = url.searchParams.get("status");
+      const limitValue = url.searchParams.get("limit");
+      const limit = limitValue === null ? 25 : Number(limitValue);
+      const allowedDomains = new Set(["humanity", "assets", "research", "partners", "education", "creative"]);
+      const allowedStatuses = new Set(["pending_review", "approved", "rejected", "stale", "revoked"]);
+      if ((domain !== null && !allowedDomains.has(domain)) ||
+          (status !== null && !allowedStatuses.has(status)) ||
+          !Number.isInteger(limit) || limit < 1 || limit > 50) {
+        return sendJson(res, 400, { error: "invalid_query" }, req.method);
+      }
+
+      const filters = [];
+      const values = [];
+      if (domain !== null) {
+        values.push(domain);
+        filters.push(`domain_key = $${values.length}`);
+      }
+      if (status !== null) {
+        values.push(status);
+        filters.push(`status = $${values.length}`);
+      }
+      values.push(limit);
+      const where = filters.length ? `WHERE ${filters.join(" AND ")}` : "";
+      try {
+        const result = await pool.query(
+          `SELECT id, domain_key, title, publisher, canonical_url, source_type,
+                  published_at, checked_at, license_or_basis, access_class, status,
+                  reviewed_at, review_due_at, created_at, updated_at
+             FROM arbor_knowledge_sources
+             ${where}
+             ORDER BY created_at DESC, id DESC
+             LIMIT $${values.length}`,
+          values
+        );
+        return sendJson(res, 200, {
+          status: "metadata_only",
+          sources: result.rows.map((row) => ({
+            id: row.id,
+            domain: row.domain_key,
+            title: row.title,
+            publisher: row.publisher,
+            canonicalUrl: row.canonical_url,
+            sourceType: row.source_type,
+            publishedAt: row.published_at,
+            checkedAt: row.checked_at,
+            licenseOrBasis: row.license_or_basis,
+            accessClass: row.access_class,
+            reviewStatus: row.status,
+            reviewedAt: row.reviewed_at,
+            reviewDueAt: row.review_due_at,
+            createdAt: row.created_at,
+            updatedAt: row.updated_at,
+          }))
+        }, req.method);
+      } catch {
+        return sendJson(res, 503, { error: "knowledge_registry_unavailable" }, req.method);
+      }
     }
 
     if (url.pathname === "/api/v1/arbor/assistants") {

@@ -176,6 +176,12 @@ export function isAuthorized({ principal, permission, resource = {} } = {}) {
     case "audit:read":
       return hasGrant(principal, "auditor", "global");
 
+    case "arbor:knowledge:sources:read":
+      return (
+        hasGrant(principal, "administrator", "global") ||
+        hasGrant(principal, "auditor", "global")
+      );
+
     case "users:manage":
     case "system:configure":
       return hasGrant(principal, "administrator", "global");
