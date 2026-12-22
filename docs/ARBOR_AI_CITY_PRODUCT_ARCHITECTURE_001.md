@@ -198,11 +198,17 @@ The visual root system represents five platform-wide foundations rather than add
 
 The roots support every district. They are not separate agents, legal entities, data repositories or grants of authority. A district may consume only approved knowledge and services within its own permissions. Cross-district access must be explicit, logged and purpose-limited.
 
-### 13.2. Navigation and content consistency
+### 13.2. Visual root architecture
+
+The 3D tree uses five restrained golden pathways beneath the trunk flare to make the five shared foundations legible as one connected system. Each pathway branches into a smaller rootlet and is visually anchored at a junction node. Existing botanical roots remain the structural base; the gold overlay is an editorial navigation metaphor, not a live data bus, network trace, access-control mechanism or claim that a model is currently connected. The root map remains readable in the static SVG fallback and the page explains the metaphor in text for visitors who cannot or do not use WebGL.
+
+The 3D enhancement must remain progressive: retain the SVG fallback, avoid blocking page content while loading WebGL, keep GPU work bounded, and respect `prefers-reduced-motion`. Root geometry must not alter district identifiers, permission boundaries or the human approval model.
+
+### 13.3. Navigation and content consistency
 
 The district identifier, English code, Russian title, mission summary and route keywords must be sourced from one canonical registry in a future implementation. Until that registry exists, manual copies must be checked together. A numbering mismatch between 3D controls, cards, search and guide is a release-blocking content defect. The current browser navigation remains deterministic demo behavior; no language model or production data connection is implied by this presentation layer.
 
-### 13.3. Root-to-district support map
+### 13.4. Root-to-district support map
 
 The interface highlights only the roots that materially support the selected district. This is an explanatory relationship, not an access-control grant:
 
