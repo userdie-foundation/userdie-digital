@@ -87,6 +87,24 @@ def foliage_cluster(center, count, spread, scale):
         leaf.data.materials.append(random.choice(mats))
 
 
+def compact_foliage():
+    """Join the generated leaf clusters into one multi-material mesh for GLB."""
+    leaves = [
+        obj for obj in bpy.context.scene.objects
+        if obj.name.startswith("ARBOR | leaf cluster") and obj.type == "MESH"
+    ]
+    if not leaves:
+        return 0
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for leaf in leaves:
+        leaf.select_set(True)
+    bpy.context.view_layer.objects.active = leaves[0]
+    bpy.ops.object.join()
+    foliage = bpy.context.view_layer.objects.active
+    foliage.name = "ARBOR | canopy foliage mesh"
+    return len(leaves)
+
 def grow_branch(start, direction, length, radius, depth, name):
     direction = Vector(direction).normalized()
     bend = Vector((
@@ -215,12 +233,42 @@ def build_tree():
     scene.render.resolution_percentage = 100
     scene.world.color = (0.012, 0.025, 0.018)
 
-    # Select the tree geometry only; lights and camera remain in the scene.
+    # glTF exports meshes reliably; convert Blender curve-based trunk, limbs
+    # and roots before building the final tree-only export selection.
     bpy.ops.object.select_all(action="DESELECT")
-    for obj in bpy.context.scene.objects:
-        if obj.name.startswith("ARBOR |") and "light" not in obj.name and "camera" not in obj.name:
-            obj.select_set(True)
-    bpy.context.view_layer.objects.active = bpy.context.selected_objects[0]
+    curve_objects = [
+        obj for obj in bpy.context.scene.objects
+        if obj.name.startswith("ARBOR |") and obj.type == "CURVE"
+    ]
+    for obj in curve_objects:
+        obj.select_set(True)
+    if curve_objects:
+        bpy.context.view_layer.objects.active = curve_objects[0]
+        bpy.ops.object.convert(target="MESH")
+    print(f"ARBOR curve objects converted to meshes: {len(curve_objects)}")
+
+    compacted_leaf_objects = compact_foliage()
+    print(f"ARBOR foliage objects compacted: {compacted_leaf_objects}")
+
+    # Joining foliage changes the active selection; rebuild the complete export
+    # selection so the GLB contains trunk, limbs, roots, nodes, plinth and canopy.
+    bpy.ops.object.select_all(action="DESELECT")
+    export_objects = [
+        obj for obj in bpy.context.scene.objects
+        if obj.name.startswith("ARBOR |")
+        and "light" not in obj.name
+        and "camera" not in obj.name
+    ]
+    for obj in export_objects:
+        obj.select_set(True)
+    if not export_objects:
+        raise RuntimeError("ARBOR export aborted: no tree geometry was selected.")
+    unsupported = [obj.name for obj in export_objects if obj.type not in {"MESH", "EMPTY"}]
+    if unsupported:
+        raise RuntimeError(
+            "ARBOR export aborted: unsupported geometry remains: " + ", ".join(unsupported)
+        )
+    bpy.context.view_layer.objects.active = export_objects[0]
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(
