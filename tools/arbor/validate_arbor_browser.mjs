@@ -62,12 +62,15 @@ async function verifyScene(page, label, screenshotPath) {
   const scene = await page.locator(".arbor-tree").evaluate(element => {
     const rect = element.getBoundingClientRect();
     const canvas = element.querySelector("canvas");
+    const orbit = document.querySelector(".arbor-orbit")?.getBoundingClientRect();
     return {
       width: rect.width,
       height: rect.height,
       canvasWidth: canvas?.width || 0,
       canvasHeight: canvas?.height || 0,
-      districtCount: document.querySelectorAll("[data-arbor-district]").length
+      districtCount: document.querySelectorAll("[data-arbor-district]").length,
+      orbitTop: orbit?.top ?? 0,
+      treeBottom: rect.bottom
     };
   });
   if (scene.width < 220 || scene.height < 180 || scene.canvasWidth < 1 || scene.canvasHeight < 1) {
@@ -76,6 +79,9 @@ async function verifyScene(page, label, screenshotPath) {
   if (scene.districtCount !== 6) {
     throw new Error(`${label}: expected six district controls, found ${scene.districtCount}.`);
   }
+  if (scene.orbitTop < scene.treeBottom - 1) {
+    throw new Error(`${label}: district navigation overlaps the tree.`);
+  }
 
   await page.locator('[data-arbor-district="humanity"]').click();
   const status = await page.locator("#arbor-3d-status").innerText();
@@ -83,11 +89,11 @@ async function verifyScene(page, label, screenshotPath) {
     throw new Error(`${label}: district interaction did not update the accessible status.`);
   }
 
-  await page.locator(".arbor-tree").screenshot({ path: screenshotPath, animations: "disabled" });
+  await page.locator(".arbor-world").screenshot({ path: screenshotPath, animations: "disabled" });
   if (pageErrors.length) {
     throw new Error(`${label}: browser page errors: ${pageErrors.join(" | ")}`);
   }
-  console.log(`${label}: WebGL ready; canvas ${scene.canvasWidth}×${scene.canvasHeight}; six districts; interaction passed.`);
+  console.log(`${label}: WebGL ready; canvas ${scene.canvasWidth}×${scene.canvasHeight}; six districts; no overlap; interaction passed.`);
 }
 
 await mkdir(ARTIFACTS, { recursive: true });

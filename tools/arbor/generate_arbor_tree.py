@@ -129,15 +129,15 @@ def grow_branch(start, direction, length, radius, depth, name):
     if depth <= 0:
         foliage_cluster(end, random.randint(7, 12), 0.42, 0.24)
         return
-    spread = 0.36 if depth > 1 else 0.28
+    spread = 0.25 if depth > 1 else 0.20
     for side in (-1, 1):
         child_dir = direction + Vector((
-            side * spread + random.uniform(-0.08, 0.08),
+            side * spread + random.uniform(-0.06, 0.06),
             random.uniform(-0.16, 0.16),
             random.uniform(0.12, 0.32),
         ))
         grow_branch(
-            end, child_dir, length * random.uniform(0.56, 0.72),
+            end, child_dir, length * random.uniform(0.48, 0.58),
             radius * 0.66, depth - 1, name + ".fork"
         )
     if depth == 1:
@@ -239,9 +239,9 @@ def build_tree():
     district_angles = [25, 85, 145, 205, 265, 325]
     for index, degrees in enumerate(district_angles, 1):
         angle = math.radians(degrees)
-        direction = (math.cos(angle) * 0.62, math.sin(angle) * 0.58, 0.9)
-        start = (0.02, 0.0, 3.0 + (index % 3) * 0.36)
-        grow_branch(start, direction, 1.95, 0.18, 3, f"ARBOR | district limb {index:02d}")
+        direction = (math.cos(angle) * 0.56, math.sin(angle) * 0.52, 0.95)
+        start = (0.02, 0.0, 3.0 + (index % 3) * 0.34)
+        grow_branch(start, direction, 1.8, 0.18, 2, f"ARBOR | district limb {index:02d}")
 
     # Deep exposed roots radiate from the base and taper into the forest floor.
     for index in range(14):
@@ -256,14 +256,14 @@ def build_tree():
 
     # Layered canopy: organic clusters rather than one flat spherical crown.
     crown_layers = [
-        (0.0, 0.0, 5.7, 1.55, 48, 0.34),
-        (-1.35, 0.0, 5.05, 1.18, 30, 0.31),
-        (1.35, 0.05, 5.15, 1.2, 32, 0.32),
-        (0.0, -1.05, 5.2, 1.05, 26, 0.29),
-        (0.0, 1.05, 5.25, 1.05, 26, 0.29),
-        (-0.78, 0.15, 6.55, 1.0, 25, 0.28),
-        (0.82, 0.1, 6.5, 1.0, 25, 0.28),
-        (0.0, 0.0, 7.15, 0.82, 22, 0.25),
+        (0.0, 0.0, 5.65, 1.62, 60, 0.33),
+        (-1.0, 0.0, 5.12, 1.3, 38, 0.3),
+        (1.0, 0.05, 5.18, 1.3, 38, 0.31),
+        (0.0, -0.82, 5.18, 1.2, 32, 0.29),
+        (0.0, 0.82, 5.22, 1.2, 32, 0.29),
+        (-0.62, 0.12, 6.45, 1.08, 30, 0.27),
+        (0.64, 0.1, 6.42, 1.08, 30, 0.27),
+        (0.0, 0.0, 7.08, 0.88, 26, 0.25),
     ]
     for x, y, z, spread, count, size in crown_layers:
         foliage_cluster((x, y, z), count, spread * 0.52, size)
