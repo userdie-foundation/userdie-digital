@@ -9,8 +9,10 @@ camera. It exports website/assets/arbor-tree-3d.glb relative to the repository.
 """
 from __future__ import annotations
 
+import json
 import math
 import random
+import struct
 from pathlib import Path
 
 import bpy
@@ -31,8 +33,12 @@ def material(name, color, roughness=0.72, metallic=0.0, emission=0.0):
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic
     if emission:
-        bsdf.inputs["Emission Color"].default_value = (*color, 1.0)
-        bsdf.inputs["Emission Strength"].default_value = emission
+        emission_color = bsdf.inputs.get("Emission Color") or bsdf.inputs.get("Emission")
+        emission_strength = bsdf.inputs.get("Emission Strength")
+        if emission_color is not None:
+            emission_color.default_value = (*color, 1.0)
+        if emission_strength is not None:
+            emission_strength.default_value = emission
     return mat
 
 
@@ -58,7 +64,7 @@ def curve_branch(name, points, radius, mat, taper=0.22):
         bp.co = point
         bp.handle_left_type = "AUTO"
         bp.handle_right_type = "AUTO"
-        bp.radius = max(taper, 1.0 - i / max(1, len(points)) * 0.82)
+        bp.radius = max(taper, 1.0 - i / max(1, len(points) - 1) * 0.82)
     obj = bpy.data.objects.new(name, curve)
     bpy.context.collection.objects.link(obj)
     obj.data.materials.append(mat)
@@ -135,6 +141,85 @@ def grow_branch(start, direction, length, radius, depth, name):
         )
     if depth == 1:
         foliage_cluster(end, 9, 0.48, 0.25)
+
+
+
+def validate_glb(path: Path):
+    """Fail closed unless the exported file is a structurally valid ARBOR glTF 2.0 binary."""
+    if not path.is_file():
+        raise RuntimeError(f"ARBOR GLB validation failed: file does not exist: {path}")
+    payload = path.read_bytes()
+    if len(payload) < 20:
+        raise RuntimeError("ARBOR GLB validation failed: file is too small to contain a GLB header.")
+
+    magic, version, declared_length = struct.unpack_from("<4sII", payload, 0)
+    if magic != b"glTF" or version != 2:
+        raise RuntimeError("ARBOR GLB validation failed: invalid GLB magic or version.")
+    if declared_length != len(payload):
+        raise RuntimeError(
+            f"ARBOR GLB validation failed: header length {declared_length} "
+            f"does not match file size {len(payload)}."
+        )
+
+    json_length, json_type = struct.unpack_from("<II", payload, 12)
+    if json_type != 0x4E4F534A:
+        raise RuntimeError("ARBOR GLB validation failed: first chunk is not JSON.")
+    json_end = 20 + json_length
+    if json_end > len(payload):
+        raise RuntimeError("ARBOR GLB validation failed: JSON chunk exceeds the file boundary.")
+
+    try:
+        document = json.loads(payload[20:json_end].decode("utf-8").rstrip())
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"ARBOR GLB validation failed: invalid JSON chunk: {error}") from error
+
+    if document.get("asset", {}).get("version") != "2.0":
+        raise RuntimeError("ARBOR GLB validation failed: glTF asset version is not 2.0.")
+
+    meshes = document.get("meshes", [])
+    nodes = document.get("nodes", [])
+    materials = document.get("materials", [])
+    accessors = document.get("accessors", [])
+    primitive_count = 0
+    vertex_count = 0
+    for mesh in meshes:
+        for primitive in mesh.get("primitives", []):
+            position_index = primitive.get("attributes", {}).get("POSITION")
+            if not isinstance(position_index, int) or position_index >= len(accessors):
+                raise RuntimeError("ARBOR GLB validation failed: mesh primitive has no valid POSITION accessor.")
+            vertex_count += accessors[position_index].get("count", 0)
+            primitive_count += 1
+
+    if not meshes or not nodes or not materials or primitive_count == 0 or vertex_count == 0:
+        raise RuntimeError("ARBOR GLB validation failed: geometry, nodes, materials or vertices are missing.")
+
+    node_names = [node.get("name", "") for node in nodes]
+    named = [name.lower() for name in node_names]
+    district_nodes = sum("golden district node" in name for name in named)
+    root_nodes = sum("exposed root" in name for name in named)
+    if not any("central trunk" in name for name in named):
+        raise RuntimeError("ARBOR GLB validation failed: central trunk is missing.")
+    if not any("canopy foliage mesh" in name for name in named):
+        raise RuntimeError("ARBOR GLB validation failed: compacted canopy mesh is missing.")
+    if district_nodes != 6:
+        raise RuntimeError(f"ARBOR GLB validation failed: expected 6 district nodes, found {district_nodes}.")
+    if root_nodes < 14:
+        raise RuntimeError(f"ARBOR GLB validation failed: expected at least 14 exposed roots, found {root_nodes}.")
+    if any("camera" in name or "light" in name for name in named):
+        raise RuntimeError("ARBOR GLB validation failed: presentation camera or lights leaked into tree-only export.")
+
+    summary = {
+        "bytes": len(payload),
+        "meshes": len(meshes),
+        "nodes": len(nodes),
+        "materials": len(materials),
+        "primitives": primitive_count,
+        "vertices": vertex_count,
+        "district_nodes": district_nodes,
+        "exposed_roots": root_nodes,
+    }
+    print("ARBOR GLB structural validation passed: " + json.dumps(summary, sort_keys=True))
+    return summary
 
 
 def build_tree():
@@ -227,7 +312,8 @@ def build_tree():
     bpy.context.scene.camera = camera
 
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    # Rendering is not required for GLB export; avoid pinning the generator to
+    # one render-engine identifier across Blender 4.x minor releases.
     scene.render.resolution_x = 1400
     scene.render.resolution_y = 1400
     scene.render.resolution_percentage = 100
@@ -278,6 +364,7 @@ def build_tree():
         export_apply=True,
     )
     print(f"ARBOR GLB exported: {OUTPUT}")
+    validate_glb(OUTPUT)
 
 
 if __name__ == "__main__":
