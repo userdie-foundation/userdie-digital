@@ -2,6 +2,8 @@ import fs from "node:fs";
 
 const allowedTaskLabels = new Set(["robot:docs", "robot:copy", "robot:a11y", "robot:tests"]);
 const blockedTerms = /legal|lawyer|юрид|финанс|бюджет|плат[её]ж|персональн|personal|medical|credential|secret|dns|mx|production data|real user data/i;
+const DEFAULT_MAX_PAGES = 5;
+const DEFAULT_MAX_RETRIES = 2;
 
 const labelNames = issue => (issue.labels || []).map(label => typeof label === "string" ? label : label.name);
 
@@ -35,24 +37,82 @@ export function selectNextIssue(issues, existingPulls = []) {
     .sort((a, b) => priority(a) - priority(b) || a.number - b.number)[0] || null;
 }
 
-async function githubGet(path, token) {
-  const response = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/${path}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
+export function parseNextPageUrl(linkHeader, expectedPathPrefix) {
+  if (!linkHeader) return null;
+  const next = linkHeader.split(",").map(part => {
+    const match = part.match(/<([^>]+)>;\s*rel="next"/);
+    return match ? match[1] : null;
+  }).find(Boolean);
+  if (!next) return null;
+
+  const url = new URL(next);
+  if (url.protocol !== "https:" || url.hostname !== "api.github.com" ||
+      !url.pathname.startsWith(expectedPathPrefix)) {
+    throw new Error("GitHub pagination returned an unexpected next-page URL; request stopped.");
+  }
+  return url.toString();
+}
+
+const retryableStatus = status => status === 429 || [500, 502, 503, 504].includes(status);
+
+export async function fetchAllPages(path, token, {
+  repository,
+  fetchImpl = fetch,
+  sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
+  maxPages = DEFAULT_MAX_PAGES,
+  maxRetries = DEFAULT_MAX_RETRIES
+} = {}) {
+  if (!repository || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
+    throw new Error("A valid GITHUB_REPOSITORY is required.");
+  }
+  if (!token) throw new Error("GITHUB_TOKEN is required.");
+  const prefix = `/repos/${repository}/`;
+  let url = `https://api.github.com${prefix}${path}`;
+  const records = [];
+
+  for (let page = 0; page < maxPages && url; page += 1) {
+    let response;
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      try {
+        response = await fetchImpl(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"
+          }
+        });
+        if (response.ok) break;
+        if (!retryableStatus(response.status) || attempt === maxRetries) {
+          throw new Error(`GitHub API ${response.status}; request stopped without exposing response content.`);
+        }
+        const retryAfter = Number(response.headers?.get?.("retry-after"));
+        await sleep(Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, 10000)
+          : 250 * (2 ** attempt));
+      } catch (error) {
+        if (error.message.startsWith("GitHub API ") || attempt === maxRetries) throw error;
+        await sleep(250 * (2 ** attempt));
+      }
     }
-  });
-  if (!response.ok) throw new Error(`GitHub API ${response.status}: ${path}`);
-  return response.json();
+
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("GitHub API returned an unexpected collection shape.");
+    records.push(...data);
+    url = parseNextPageUrl(response.headers?.get?.("link"), prefix);
+    if (url && page === maxPages - 1) {
+      throw new Error(`GitHub pagination exceeded the safety limit of ${maxPages} pages; refusing to plan from an incomplete queue.`);
+    }
+  }
+  return records;
 }
 
 async function main() {
   const token = process.env.GITHUB_TOKEN;
-  if (!token || !process.env.GITHUB_REPOSITORY) throw new Error("GITHUB_TOKEN and GITHUB_REPOSITORY are required.");
+  const repository = process.env.GITHUB_REPOSITORY;
+  if (!token || !repository) throw new Error("GITHUB_TOKEN and GITHUB_REPOSITORY are required.");
   const [issues, pulls] = await Promise.all([
-    githubGet("issues?state=open&per_page=100", token),
-    githubGet("pulls?state=open&per_page=100", token)
+    fetchAllPages("issues?state=open&per_page=100", token, { repository }),
+    fetchAllPages("pulls?state=open&per_page=100", token, { repository })
   ]);
   const eligible = issues.filter(isEligibleIssue);
   const selected = selectNextIssue(issues, pulls);
