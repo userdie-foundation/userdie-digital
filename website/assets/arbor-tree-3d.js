@@ -145,12 +145,12 @@
       if (depth <= 0) return end;
       for (const side of [-1, 1]) {
         const childDirection = d.clone().add(new THREE.Vector3(
-          side * (0.24 + rng() * 0.08),
+          side * (0.20 + rng() * 0.07),
           (rng() - 0.5) * 0.20,
           0.20 + rng() * 0.22
         ));
         growBranch(parent, end.toArray(), childDirection,
-          length * (0.48 + rng() * 0.10), radius * 0.62, depth - 1, rng);
+          length * (0.42 + rng() * 0.08), radius * 0.62, depth - 1, rng);
       }
       return end;
     }
@@ -159,9 +159,9 @@
       const group = new THREE.Group();
       tree.add(group);
       const angle = degrees * Math.PI / 180;
-      const direction = new THREE.Vector3(Math.cos(angle) * 0.56, 0.95, Math.sin(angle) * 0.52);
-      const start = [0.02, 3.0 + (index % 3) * 0.34, 0];
-      growBranch(group, start, direction, 1.8, 0.18, 2, seeded(20261221 + index * 37));
+      const direction = new THREE.Vector3(Math.cos(angle) * 0.48, 1.05, Math.sin(angle) * 0.44);
+      const start = [0.02, 3.15 + (index % 3) * 0.3, 0];
+      growBranch(group, start, direction, 1.62, 0.18, 2, seeded(20261221 + index * 37));
       const nodePosition = [
         Math.cos(angle) * 0.78,
         3.25 + (index % 3) * 0.42,
@@ -219,13 +219,13 @@
     });
 
     const leafGeometry = makeLeafGeometry();
-    const leafCount = 1600;
+    const leafCount = 2200;
     const leaves = new THREE.InstancedMesh(leafGeometry, leafMaterial, leafCount);
     const dummy = new THREE.Object3D();
     const leafColors = [0x8fbd72, 0x6fa85f, 0x4d8e4f, 0xb2d18a, 0x39794a];
     for (let i = 0; i < leafCount; i++) {
       const lobe = canopyLobes[i % canopyLobes.length];
-      const spread = 0.52 + random() * 0.45;
+      const spread = 0.94 + random() * 0.14;
       const theta = random() * Math.PI * 2;
       const vertical = (random() * 2 - 1);
       const radial = Math.sqrt(Math.max(0, 1 - vertical * vertical));

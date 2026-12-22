@@ -129,7 +129,7 @@ def grow_branch(start, direction, length, radius, depth, name):
     if depth <= 0:
         foliage_cluster(end, random.randint(7, 12), 0.42, 0.24)
         return
-    spread = 0.25 if depth > 1 else 0.20
+    spread = 0.21 if depth > 1 else 0.17
     for side in (-1, 1):
         child_dir = direction + Vector((
             side * spread + random.uniform(-0.06, 0.06),
@@ -137,7 +137,7 @@ def grow_branch(start, direction, length, radius, depth, name):
             random.uniform(0.12, 0.32),
         ))
         grow_branch(
-            end, child_dir, length * random.uniform(0.48, 0.58),
+            end, child_dir, length * random.uniform(0.42, 0.50),
             radius * 0.66, depth - 1, name + ".fork"
         )
     if depth == 1:
@@ -239,9 +239,9 @@ def build_tree():
     district_angles = [25, 85, 145, 205, 265, 325]
     for index, degrees in enumerate(district_angles, 1):
         angle = math.radians(degrees)
-        direction = (math.cos(angle) * 0.56, math.sin(angle) * 0.52, 0.95)
-        start = (0.02, 0.0, 3.0 + (index % 3) * 0.34)
-        grow_branch(start, direction, 1.8, 0.18, 2, f"ARBOR | district limb {index:02d}")
+        direction = (math.cos(angle) * 0.48, math.sin(angle) * 0.44, 1.05)
+        start = (0.02, 0.0, 3.15 + (index % 3) * 0.3)
+        grow_branch(start, direction, 1.62, 0.18, 2, f"ARBOR | district limb {index:02d}")
 
     # Deep exposed roots radiate from the base and taper into the forest floor.
     for index in range(14):
