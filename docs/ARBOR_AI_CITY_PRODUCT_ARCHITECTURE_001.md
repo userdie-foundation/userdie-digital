@@ -201,3 +201,17 @@ The roots support every district. They are not separate agents, legal entities, 
 ### 13.2. Navigation and content consistency
 
 The district identifier, English code, Russian title, mission summary and route keywords must be sourced from one canonical registry in a future implementation. Until that registry exists, manual copies must be checked together. A numbering mismatch between 3D controls, cards, search and guide is a release-blocking content defect. The current browser navigation remains deterministic demo behavior; no language model or production data connection is implied by this presentation layer.
+
+### 13.3. Root-to-district support map
+
+The interface highlights only the roots that materially support the selected district. This is an explanatory relationship, not an access-control grant:
+
+| Root | Supported districts |
+|---|---|
+| Knowledge | All six districts |
+| Memory | HUMANITY, ASSETS, RESEARCH, PARTNERS |
+| Trust | HUMANITY, ASSETS, PARTNERS |
+| Interaction | HUMANITY, PARTNERS, EDUCATION, CREATIVE |
+| Human decision | All six districts |
+
+Selecting a district illuminates its corresponding branch and highlights the applicable root cards. The mapping must remain consistent with the district registry. Highlighting is visual guidance only; actual permissions must be enforced server-side and cannot be inferred from UI state.
