@@ -66,4 +66,22 @@ describe("asset register valuation evidence gate", () => {
     });
   });
 
+  it("exports unverified legacy amounts only in the explicitly flagged column", async () => {
+    const { getAssetValuationExportFields } = await import("../website/prototype/asset-register-validation.js");
+    expect(getAssetValuationExportFields({ value: "950000", status: "Не проверено" })).toEqual({
+      value: "",
+      unverifiedLegacyValue: "950000",
+      valuationValidation: "Требует проверки",
+    });
+  });
+  it("exports a valuation amount in the verified column only after the evidence gate passes", async () => {
+    const { getAssetValuationExportFields } = await import("../website/prototype/asset-register-validation.js");
+    expect(getAssetValuationExportFields(complete)).toEqual({
+      value: "1250000",
+      unverifiedLegacyValue: "",
+      valuationValidation: "Поля прошли проверку прототипа",
+    });
+  });
+
+
 });
