@@ -209,6 +209,41 @@
         0.058, 0.008, barkLight, 8, 11);
     }
 
+    // Five fine golden root pathways visually connect the root flare with the
+    // shared foundations described in the product model. They are a metaphor,
+    // not live data channels or permission-bearing connections.
+    const rootTrace = new THREE.MeshStandardMaterial({
+      color: 0xd9bd78, metalness: 0.58, roughness: 0.34,
+      emissive: 0x6b4e1b, emissiveIntensity: 0.22,
+      transparent: true, opacity: 0.78, depthWrite: false
+    });
+    const rootNodeMaterial = new THREE.MeshStandardMaterial({
+      color: 0xe7cf91, metalness: 0.48, roughness: 0.3,
+      emissive: 0x8a6428, emissiveIntensity: 0.32
+    });
+    const rootDirections = [18, 90, 162, 234, 306];
+    rootDirections.forEach((degrees, index) => {
+      const angle = degrees * Math.PI / 180;
+      const direction = new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle));
+      const lateral = new THREE.Vector3(-direction.z, 0, direction.x);
+      const reach = 1.72 + (index % 2) * 0.24;
+      const shoulder = direction.clone().multiplyScalar(0.72).add(new THREE.Vector3(0, 0.17, 0));
+      const mid = direction.clone().multiplyScalar(1.2).addScaledVector(lateral, index % 2 ? 0.12 : -0.12);
+      mid.y = 0.085;
+      const tip = direction.clone().multiplyScalar(reach);
+      tip.y = 0.035;
+      taperedCurve(tree, [[0, 0.3, 0], shoulder.toArray(), mid.toArray(), tip.toArray()],
+        0.052, 0.009, rootTrace, 7, 22);
+      const junction = mid.clone().addScaledVector(lateral, index % 2 ? -0.34 : 0.34);
+      const forkTip = direction.clone().multiplyScalar(reach * 0.82).addScaledVector(lateral, index % 2 ? -0.52 : 0.52);
+      forkTip.y = 0.028;
+      taperedCurve(tree, [mid.toArray(), junction.toArray(), forkTip.toArray()],
+        0.022, 0.0045, rootTrace, 6, 14);
+      const node = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), rootNodeMaterial);
+      node.position.copy(mid);
+      tree.add(node);
+    });
+
     // Layered canopy masses provide depth; individual instanced leaves add botanical detail.
     const canopyLobes = [
       [0, 5.58, 0, 1.42, 1.06, 1.06],
