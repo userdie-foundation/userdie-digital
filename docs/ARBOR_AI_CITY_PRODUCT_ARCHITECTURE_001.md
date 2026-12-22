@@ -173,3 +173,31 @@ A high answer-acceptance rate is not a substitute for safety evaluation. Release
 This blueprint formalises the original ARBOR concept as a governed multi-assistant city. The tree metaphor remains the public-facing navigation and identity. The six districts remain specialised services, not independent authorities. The ARBOR guide coordinates navigation; people own permissions and decisions.
 
 **Current truth:** ARBOR has a published visual/page concept and a read-only assistant catalogue. It is not yet a connected multi-agent AI service. The next milestone is governance-aligned product hardening and a narrowly scoped, source-grounded pilot—not an unrestricted autonomous-agent launch.
+
+## 13. District and root-system model — editorial expansion (22 December 2026)
+
+The six districts form the visible service map of ARBOR AI CITY. Their numbering is canonical and must remain consistent across the 3D tree, navigation, search results, district cards and guide:
+
+| Code | District | Mission | Human control boundary |
+|---|---|---|---|
+| 01 | HUMANITY — City of Care | Social programmes, humanitarian initiatives, accessible-environment information and routes to support | No automated eligibility, refusal, beneficiary ranking or allocation of aid |
+| 02 | ASSETS — City of Assets | Organise asset files, rights evidence, restrictions, valuation methods and document versions | No autonomous valuation opinion, legal conclusion or asset decision |
+| 03 | RESEARCH — City of Research | Research questions, source comparison, evidence quality, hypotheses and knowledge synthesis | Findings remain traceable; expert review required for consequential conclusions |
+| 04 | PARTNERS — City of Partners | Open-source organisation profiles, cooperation briefs and partnership workflows | No autonomous legal due diligence, contract approval or commitment |
+| 05 | EDUCATION — City of Learning | Learning paths, accessible explanations, digital and AI literacy | No official certification or assessment authority |
+| 06 | CREATIVE — City of Creation | Draft publications, presentations, scripts, media and cultural concepts | Human authorship review and approval before publication |
+
+### 13.1. Five foundational roots
+
+The visual root system represents five platform-wide foundations rather than additional districts:
+1. **Knowledge root** — traceable sources, provenance, dates, versions and confidence status.
+2. **Memory root** — project context and institutional experience, always distinguishable from primary evidence and subject to correction.
+3. **Trust root** — identity, least-privilege access, privacy, audit and data protection.
+4. **Interaction root** — controlled hand-offs between districts, people and partners with an accountable recipient and recorded outcome.
+5. **Human-decision root** — ethics, expert review and the person's authority to accept, amend or reject AI-generated work.
+
+The roots support every district. They are not separate agents, legal entities, data repositories or grants of authority. A district may consume only approved knowledge and services within its own permissions. Cross-district access must be explicit, logged and purpose-limited.
+
+### 13.2. Navigation and content consistency
+
+The district identifier, English code, Russian title, mission summary and route keywords must be sourced from one canonical registry in a future implementation. Until that registry exists, manual copies must be checked together. A numbering mismatch between 3D controls, cards, search and guide is a release-blocking content defect. The current browser navigation remains deterministic demo behavior; no language model or production data connection is implied by this presentation layer.
