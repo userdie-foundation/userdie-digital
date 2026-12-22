@@ -489,6 +489,22 @@
   .arbor-orbit{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .arbor-district{min-height:56px;padding:9px 7px;font-size:9px}
 }
+
+/* Keep the floating guide from covering the final district controls on phones. */
+@media(max-width:560px){
+  .arbor-world{padding-bottom:112px}
+  .arbor-launcher{
+    width:54px;
+    height:54px;
+    max-width:54px;
+    padding:5px;
+    gap:0;
+    justify-content:center;
+    border-radius:50%;
+  }
+  .arbor-launcher-copy{display:none}
+  .arbor-bot-avatar{width:42px;height:42px;flex-basis:42px}
+}
 </style>
 </head><body class="arbor">
 <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>

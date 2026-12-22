@@ -89,11 +89,22 @@ async function verifyScene(page, label, screenshotPath) {
     throw new Error(`${label}: district interaction did not update the accessible status.`);
   }
 
+  await page.locator(".arbor-world").scrollIntoViewIfNeeded();
   await page.locator(".arbor-world").screenshot({ path: screenshotPath, animations: "disabled" });
+  const mobileLauncherOverlap = await page.evaluate(() => {
+    const launcher = document.querySelector(".arbor-launcher")?.getBoundingClientRect();
+    const finalDistrict = document.querySelector('[data-arbor-district="creative"]')?.getBoundingClientRect();
+    return Boolean(launcher && finalDistrict &&
+      launcher.left < finalDistrict.right && launcher.right > finalDistrict.left &&
+      launcher.top < finalDistrict.bottom && launcher.bottom > finalDistrict.top);
+  });
+  if (label.includes("iPhone") && mobileLauncherOverlap) {
+    throw new Error(`${label}: floating guide overlaps the final district control.`);
+  }
   if (pageErrors.length) {
     throw new Error(`${label}: browser page errors: ${pageErrors.join(" | ")}`);
   }
-  console.log(`${label}: WebGL ready; canvas ${scene.canvasWidth}×${scene.canvasHeight}; six districts; no overlap; interaction passed.`);
+  console.log(`${label}: WebGL ready; canvas ${scene.canvasWidth}×${scene.canvasHeight}; six districts; controls clear; interaction passed.`);
 }
 
 await mkdir(ARTIFACTS, { recursive: true });
