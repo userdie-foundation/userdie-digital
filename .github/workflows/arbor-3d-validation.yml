@@ -1,0 +1,77 @@
+name: ARBOR 3D validation
+
+on:
+  pull_request:
+    paths:
+      - "tools/arbor/**"
+      - "website/assets/arbor-tree-3d.js"
+      - "website/prototype/arbor-ai-city.html"
+      - ".github/workflows/arbor-3d-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/arbor/**"
+      - "website/assets/arbor-tree-3d.js"
+      - "website/prototype/arbor-ai-city.html"
+      - ".github/workflows/arbor-3d-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  blender-glb:
+    name: Generate and validate Blender GLB
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Blender 4.x
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y blender python3-numpy
+          blender --version
+          PYTHONPATH=/usr/lib/python3/dist-packages blender --background --python-expr 'import numpy; print("NumPy available to Blender:", numpy.__version__)'
+          python3 - <<'PY'
+          import re
+          import subprocess
+          output = subprocess.check_output(["blender", "--version"], text=True)
+          match = re.search(r"Blender (\d+)\.(\d+)", output)
+          if not match or int(match.group(1)) != 4:
+              raise SystemExit("This validation requires Blender 4.x.")
+          PY
+      - name: Generate and structurally validate ARBOR GLB
+        run: PYTHONPATH=/usr/lib/python3/dist-packages blender --background --python-exit-code 1 --python tools/arbor/generate_arbor_tree.py
+      - name: Confirm non-empty validated GLB
+        run: test -s website/assets/arbor-tree-3d.glb
+      - name: Upload validated GLB
+        uses: actions/upload-artifact@v4
+        with:
+          name: arbor-tree-glb
+          path: website/assets/arbor-tree-3d.glb
+          if-no-files-found: error
+          retention-days: 14
+
+  browser-preview:
+    name: Desktop and iPhone-size WebKit preview
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright browsers
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Render and verify ARBOR WebGL scene
+        run: node tools/arbor/validate_arbor_browser.mjs
+      - name: Upload desktop and mobile previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arbor-browser-previews
+          path: artifacts/*.png
+          if-no-files-found: error
+          retention-days: 14

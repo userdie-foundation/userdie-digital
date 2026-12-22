@@ -439,6 +439,72 @@
 @media(max-width:560px){.arbor-companion{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));}.arbor-chat{width:min(390px,calc(100vw - 20px));max-height:min(70svh,590px);bottom:calc(62px + env(safe-area-inset-bottom));right:-1px;border-radius:17px}.arbor-chat-body{padding:13px}.arbor-quick-actions{grid-template-columns:1fr 1fr}.arbor-quick-actions button{min-height:50px;font-size:11px}.arbor-chat-head{padding:13px}.arbor-launcher{gap:8px;padding:6px 11px 6px 6px}}
 @media(max-width:360px){.arbor-quick-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.arbor-chat{animation:none}}
+
+/* ARBOR 3D composition: keep the tree unobstructed and place district navigation below it. */
+.arbor-world{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  width:100%;
+  min-height:0;
+  max-width:940px;
+  margin:0 auto;
+}
+.arbor-tree{
+  position:relative;
+  left:auto;
+  top:auto;
+  width:min(100%,430px);
+  height:500px;
+  margin:0 auto;
+  flex:0 0 auto;
+  transform:none!important;
+}
+.arbor-orbit{
+  position:relative;
+  inset:auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  width:min(100%,760px);
+  margin:0 auto;
+}
+.arbor-district{
+  position:relative;
+  inset:auto!important;
+  min-width:0;
+  width:100%;
+  min-height:60px;
+}
+@media(max-width:760px){
+  .arbor-world{gap:14px;min-height:0}
+  .arbor-tree{width:min(100%,360px);height:430px}
+  .arbor-orbit{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .arbor-district{min-height:58px}
+}
+@media(max-width:560px){
+  .arbor-world{min-height:0;perspective:none}
+  .arbor-tree{width:min(100%,360px);height:430px;transform:none!important}
+  .arbor-orbit{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .arbor-district{min-height:56px;padding:9px 7px;font-size:9px}
+}
+
+/* Keep the floating guide from covering the final district controls on phones. */
+@media(max-width:560px){
+  .arbor-world{padding-bottom:112px}
+  .arbor-launcher{
+    width:54px;
+    height:54px;
+    max-width:54px;
+    padding:5px;
+    gap:0;
+    justify-content:center;
+    border-radius:50%;
+  }
+  .arbor-launcher-copy{display:none}
+  .arbor-bot-avatar{width:42px;height:42px;flex-basis:42px}
+}
 </style>
 </head><body class="arbor">
 <header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
