@@ -57,6 +57,7 @@ def curve_branch(name, points, radius, mat, taper=0.22):
     curve.resolution_u = 12
     curve.bevel_depth = radius
     curve.bevel_resolution = 4
+    curve.use_fill_caps = True
     spline = curve.splines.new("BEZIER")
     spline.bezier_points.add(len(points) - 1)
     for i, point in enumerate(points):
@@ -114,26 +115,26 @@ def compact_foliage():
 def grow_branch(start, direction, length, radius, depth, name):
     direction = Vector(direction).normalized()
     bend = Vector((
-        random.uniform(-0.18, 0.18),
-        random.uniform(-0.14, 0.14),
-        random.uniform(0.04, 0.22),
+        random.uniform(-0.12, 0.12),
+        random.uniform(-0.10, 0.10),
+        random.uniform(0.04, 0.16),
     ))
     points = [
         Vector(start),
-        Vector(start) + direction * length * 0.48 + bend * length * 0.35,
-        Vector(start) + direction * length + bend * length,
+        Vector(start) + direction * length * 0.48 + bend * length * 0.24,
+        Vector(start) + direction * length * 0.92 + bend * length * 0.7,
     ]
     curve_branch(name, points, radius, BARK if depth > 1 else BARK_LIGHT)
     end = points[-1]
     if depth <= 0:
         foliage_cluster(end, random.randint(7, 12), 0.42, 0.24)
         return
-    spread = 0.48 if depth > 1 else 0.34
+    spread = 0.36 if depth > 1 else 0.28
     for side in (-1, 1):
         child_dir = direction + Vector((
-            side * spread + random.uniform(-0.12, 0.12),
-            random.uniform(-0.2, 0.2),
-            random.uniform(0.08, 0.34),
+            side * spread + random.uniform(-0.08, 0.08),
+            random.uniform(-0.16, 0.16),
+            random.uniform(0.12, 0.32),
         ))
         grow_branch(
             end, child_dir, length * random.uniform(0.56, 0.72),
@@ -238,9 +239,9 @@ def build_tree():
     district_angles = [25, 85, 145, 205, 265, 325]
     for index, degrees in enumerate(district_angles, 1):
         angle = math.radians(degrees)
-        direction = (math.cos(angle) * 0.82, math.sin(angle) * 0.72, 0.68)
-        start = (0.02, 0.0, 3.2 + (index % 3) * 0.52)
-        grow_branch(start, direction, 2.35, 0.19, 3, f"ARBOR | district limb {index:02d}")
+        direction = (math.cos(angle) * 0.62, math.sin(angle) * 0.58, 0.9)
+        start = (0.02, 0.0, 3.0 + (index % 3) * 0.36)
+        grow_branch(start, direction, 1.95, 0.18, 3, f"ARBOR | district limb {index:02d}")
 
     # Deep exposed roots radiate from the base and taper into the forest floor.
     for index in range(14):

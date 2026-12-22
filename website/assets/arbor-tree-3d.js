@@ -85,6 +85,18 @@
           indices.push(a, b, a + 1, b, b + 1, a + 1);
         }
       }
+      // Close both tube ends so branches and roots finish as solid forms,
+      // not hollow, needle-like open rings.
+      const startCapIndex = positions.length / 3;
+      positions.push(points[0][0], points[0][1], points[0][2]);
+      const endCapIndex = positions.length / 3;
+      const finalRing = segments * (radial + 1);
+      const lastPoint = points[points.length - 1];
+      positions.push(lastPoint[0], lastPoint[1], lastPoint[2]);
+      for (let j = 0; j < radial; j++) {
+        indices.push(startCapIndex, j + 1, j);
+        indices.push(endCapIndex, finalRing + j, finalRing + j + 1);
+      }
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
       geometry.setIndex(indices);
@@ -121,21 +133,21 @@
     function growBranch(parent, start, direction, length, radius, depth, rng) {
       const d = direction.clone().normalize();
       const bend = new THREE.Vector3(
-        (rng() - 0.5) * 0.36,
-        (rng() - 0.5) * 0.22,
-        0.12 + rng() * 0.22
+        (rng() - 0.5) * 0.24,
+        (rng() - 0.5) * 0.16,
+        0.08 + rng() * 0.16
       );
       const origin = new THREE.Vector3(...start);
-      const mid = origin.clone().addScaledVector(d, length * 0.52).addScaledVector(bend, length * 0.3);
-      const end = origin.clone().addScaledVector(d, length).addScaledVector(bend, length);
+      const mid = origin.clone().addScaledVector(d, length * 0.48).addScaledVector(bend, length * 0.24);
+      const end = origin.clone().addScaledVector(d, length * 0.92).addScaledVector(bend, length * 0.7);
       taperedCurve(parent, [origin.toArray(), mid.toArray(), end.toArray()],
         radius, Math.max(0.012, radius * 0.2), depth < 2 ? barkLight : bark, 9, 12);
       if (depth <= 0) return end;
       for (const side of [-1, 1]) {
         const childDirection = d.clone().add(new THREE.Vector3(
-          side * (0.42 + rng() * 0.12),
-          (rng() - 0.5) * 0.28,
-          0.18 + rng() * 0.25
+          side * (0.30 + rng() * 0.09),
+          (rng() - 0.5) * 0.20,
+          0.20 + rng() * 0.22
         ));
         growBranch(parent, end.toArray(), childDirection,
           length * (0.54 + rng() * 0.12), radius * 0.62, depth - 1, rng);
@@ -147,9 +159,9 @@
       const group = new THREE.Group();
       tree.add(group);
       const angle = degrees * Math.PI / 180;
-      const direction = new THREE.Vector3(Math.cos(angle) * 0.82, 0.7, Math.sin(angle) * 0.72);
-      const start = [0.02, 2.8 + (index % 3) * 0.42, 0];
-      growBranch(group, start, direction, 2.35, 0.205, 3, seeded(20261221 + index * 37));
+      const direction = new THREE.Vector3(Math.cos(angle) * 0.62, 0.9, Math.sin(angle) * 0.58);
+      const start = [0.02, 2.95 + (index % 3) * 0.36, 0];
+      growBranch(group, start, direction, 1.95, 0.18, 3, seeded(20261221 + index * 37));
       const nodePosition = [
         Math.cos(angle) * 0.78,
         3.25 + (index % 3) * 0.42,
@@ -197,7 +209,7 @@
     ];
     canopyLobes.forEach(([x, y, z, sx, sy, sz], index) => {
       const lobe = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1, 3),
+        new THREE.SphereGeometry(1, 24, 16),
         canopyMaterials[index % canopyMaterials.length]
       );
       lobe.position.set(x, y, z);
@@ -207,13 +219,13 @@
     });
 
     const leafGeometry = makeLeafGeometry();
-    const leafCount = 520;
+    const leafCount = 760;
     const leaves = new THREE.InstancedMesh(leafGeometry, leafMaterial, leafCount);
     const dummy = new THREE.Object3D();
     const leafColors = [0x8fbd72, 0x6fa85f, 0x4d8e4f, 0xb2d18a, 0x39794a];
     for (let i = 0; i < leafCount; i++) {
       const lobe = canopyLobes[i % canopyLobes.length];
-      const spread = 0.58 + random() * 0.9;
+      const spread = 0.55 + random() * 0.5;
       const theta = random() * Math.PI * 2;
       const vertical = (random() * 2 - 1);
       const radial = Math.sqrt(Math.max(0, 1 - vertical * vertical));
@@ -230,8 +242,8 @@
       dummy.position.copy(position);
       dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
       dummy.rotateY(random() * Math.PI * 2);
-      const size = 0.58 + random() * 0.78;
-      dummy.scale.set(size, size, size);
+      const size = 0.28 + random() * 0.28;
+      dummy.scale.set(size * 0.86, size * 1.18, size * 0.82);
       dummy.updateMatrix();
       leaves.setMatrixAt(i, dummy.matrix);
       leaves.setColorAt(i, new THREE.Color(leafColors[Math.floor(random() * leafColors.length)]));
