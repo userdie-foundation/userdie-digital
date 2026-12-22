@@ -23,7 +23,7 @@ const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url || "/", "http://127.0.0.1");
     const pathname = decodeURIComponent(url.pathname);
-    const target = resolve(WEB_ROOT, `.\${pathname}`);
+    const target = resolve(WEB_ROOT, "." + pathname);
     if (target !== WEB_ROOT && !target.startsWith(WEB_ROOT + sep)) {
       response.writeHead(403).end("Forbidden");
       return;
