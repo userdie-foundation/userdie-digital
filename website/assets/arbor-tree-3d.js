@@ -109,15 +109,33 @@
     }
 
     function makeLeafGeometry() {
+      // A softly cupped leaf blade with a rounded shoulder and tapered tip.
+      // A small curved surface reads more naturally than a flat diamond at phone scale.
       const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute("position", new THREE.Float32BufferAttribute([
-        0, 0.54, 0,
-        -0.13, 0.29, 0,
-        0, 0.025, 0.045,
-        0.13, 0.29, 0,
-        0, 0.0, 0
-      ], 3));
-      geometry.setIndex([0, 1, 2, 0, 2, 3, 1, 4, 2, 2, 4, 3]);
+      const positions = [];
+      const indices = [];
+      const rows = 12;
+      const columns = 8;
+      for (let row = 0; row <= rows; row++) {
+        const t = row / rows;
+        const width = 0.145 * Math.pow(Math.sin(Math.PI * t), 0.82);
+        for (let column = 0; column <= columns; column++) {
+          const across = (column / columns) * 2 - 1;
+          const x = across * width;
+          const y = 0.66 * t;
+          const z = 0.035 * Math.sin(Math.PI * t) * (1 - across * across);
+          positions.push(x, y, z);
+        }
+      }
+      for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++) {
+          const a = row * (columns + 1) + column;
+          const b = a + columns + 1;
+          indices.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setIndex(indices);
       geometry.computeVertexNormals();
       return geometry;
     }
@@ -163,9 +181,9 @@
       const start = [0.02, 3.15 + (index % 3) * 0.3, 0];
       growBranch(group, start, direction, 1.62, 0.18, 2, seeded(20261221 + index * 37));
       const nodePosition = [
-        Math.cos(angle) * 0.78,
-        3.25 + (index % 3) * 0.42,
-        Math.sin(angle) * 0.62
+        Math.cos(angle) * 1.38,
+        4.45 + (index % 3) * 0.22,
+        Math.sin(angle) * 1.08
       ];
       const node = new THREE.Mesh(new THREE.IcosahedronGeometry(0.115, 2), gold.clone());
       node.position.set(...nodePosition);
@@ -186,9 +204,9 @@
       const fork = p1.clone().addScaledVector(direction, 0.58).add(side);
       const tip = p2.clone().addScaledVector(side, 1.35);
       taperedCurve(tree, [[0, 0.52, 0], p1.toArray(), p2.toArray()],
-        0.18, 0.009, barkLight, 9, 16);
+        0.19, 0.014, bark, 10, 18);
       taperedCurve(tree, [fork.toArray(), tip.toArray()],
-        0.052, 0.004, bark, 7, 9);
+        0.058, 0.008, barkLight, 8, 11);
     }
 
     // Layered canopy masses provide depth; individual instanced leaves add botanical detail.
@@ -219,10 +237,10 @@
     });
 
     const leafGeometry = makeLeafGeometry();
-    const leafCount = 2200;
+    const leafCount = 3600;
     const leaves = new THREE.InstancedMesh(leafGeometry, leafMaterial, leafCount);
     const dummy = new THREE.Object3D();
-    const leafColors = [0x8fbd72, 0x6fa85f, 0x4d8e4f, 0xb2d18a, 0x39794a];
+    const leafColors = [0x78a95e, 0x639b52, 0x4c8748, 0x91b96b, 0x3d7442];
     for (let i = 0; i < leafCount; i++) {
       const lobe = canopyLobes[i % canopyLobes.length];
       const spread = 0.94 + random() * 0.14;
@@ -242,8 +260,8 @@
       dummy.position.copy(position);
       dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
       dummy.rotateY(random() * Math.PI * 2);
-      const size = 0.36 + random() * 0.34;
-      dummy.scale.set(size * 0.82, size * 1.12, size * 0.78);
+      const size = 0.34 + random() * 0.22;
+      dummy.scale.set(size * 0.88, size * 1.08, size * 0.82);
       dummy.updateMatrix();
       leaves.setMatrixAt(i, dummy.matrix);
       leaves.setColorAt(i, new THREE.Color(leafColors[Math.floor(random() * leafColors.length)]));
