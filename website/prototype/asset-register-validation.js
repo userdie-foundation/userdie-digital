@@ -75,3 +75,19 @@ export function getAssetValuationDisplay(input = {}) {
   const formatted = Number(rawValue).toLocaleString("ru-RU");
   return { hasValue: true, verified: true, label: [formatted, currency].filter(Boolean).join(" ") };
 }
+
+/** Keep unverified legacy amounts visible only in an explicitly flagged export column. */
+export function getAssetValuationExportFields(input = {}) {
+  const rawValue = String(input.value ?? "").trim();
+  const display = getAssetValuationDisplay(input);
+  const hasValue = rawValue !== "";
+  return {
+    value: display.verified ? rawValue : "",
+    unverifiedLegacyValue: hasValue && !display.verified ? rawValue : "",
+    valuationValidation: !hasValue
+      ? "Оценка не указана"
+      : display.verified
+        ? "Поля прошли проверку прототипа"
+        : "Требует проверки",
+  };
+}
