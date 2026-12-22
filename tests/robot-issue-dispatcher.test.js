@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isEligibleIssue, selectNextIssue } from "../.github/scripts/robot-issue-dispatcher.mjs";
+import {
+  fetchAllPages,
+  isEligibleIssue,
+  parseNextPageUrl,
+  selectNextIssue
+} from "../.github/scripts/robot-issue-dispatcher.mjs";
 
 const issue = (number, labels, title = "Improve accessible page labels", body = "") => ({
   number, title, body, state: "open", labels: labels.map(name => ({ name })),
@@ -46,4 +51,69 @@ test("skips an issue identified only by its robot branch name", () => {
 test("returns null for an empty or fully blocked queue", () => {
   assert.equal(selectNextIssue([]), null);
   assert.equal(selectNextIssue([issue(9, ["robot-approved", "backend"])]), null);
+});
+
+test("parses a GitHub next-page link and ignores other relations", () => {
+  const header = '<https://api.github.com/repos/userdie-foundation/userdie-digital/issues?page=2>; rel="next", <https://api.github.com/repos/userdie-foundation/userdie-digital/issues?page=4>; rel="last"';
+  assert.equal(
+    parseNextPageUrl(header, "/repos/userdie-foundation/userdie-digital/"),
+    "https://api.github.com/repos/userdie-foundation/userdie-digital/issues?page=2"
+  );
+  assert.equal(parseNextPageUrl(null, "/repos/userdie-foundation/userdie-digital/"), null);
+});
+
+test("rejects pagination links outside the repository API path", () => {
+  assert.throws(
+    () => parseNextPageUrl('<https://attacker.example/steal>; rel="next"', "/repos/userdie-foundation/userdie-digital/"),
+    /unexpected next-page URL/
+  );
+});
+
+test("fetches all bounded pages and preserves the authorization header", async () => {
+  const requested = [];
+  const pages = [
+    { data: [{ number: 1 }], link: '<https://api.github.com/repos/userdie-foundation/userdie-digital/issues?page=2>; rel="next"' },
+    { data: [{ number: 2 }], link: null }
+  ];
+  const result = await fetchAllPages("issues?per_page=100", "test-token", {
+    repository: "userdie-foundation/userdie-digital",
+    fetchImpl: async (url, options) => {
+      requested.push({ url, authorization: options.headers.Authorization });
+      const page = pages.shift();
+      return { ok: true, headers: { get: name => name === "link" ? page.link : null }, json: async () => page.data };
+    }
+  });
+  assert.deepEqual(result.map(item => item.number), [1, 2]);
+  assert.equal(requested.length, 2);
+  assert.ok(requested.every(item => item.authorization === "Bearer test-token"));
+});
+
+test("fails closed when pagination exceeds the configured page limit", async () => {
+  await assert.rejects(
+    fetchAllPages("issues?per_page=100", "test-token", {
+      repository: "userdie-foundation/userdie-digital",
+      maxPages: 1,
+      fetchImpl: async () => ({
+        ok: true,
+        headers: { get: name => name === "link" ? '<https://api.github.com/repos/userdie-foundation/userdie-digital/issues?page=2>; rel="next"' : null },
+        json: async () => [{ number: 1 }]
+      })
+    }),
+    /exceeded the safety limit/
+  );
+});
+
+test("retries a transient GitHub API response once", async () => {
+  let calls = 0;
+  const result = await fetchAllPages("issues?per_page=100", "test-token", {
+    repository: "userdie-foundation/userdie-digital",
+    sleep: async () => {},
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) return { ok: false, status: 503, headers: { get: () => null } };
+      return { ok: true, headers: { get: () => null }, json: async () => [{ number: 9 }] };
+    }
+  });
+  assert.equal(calls, 2);
+  assert.deepEqual(result.map(item => item.number), [9]);
 });

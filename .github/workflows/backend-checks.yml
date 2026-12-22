@@ -55,6 +55,8 @@ jobs:
         env:
           PG_INTEGRATION_URL: postgresql://postgres:postgres@localhost:5432/userdie_test
         run: npm test
+      - name: Test Robot Team dispatcher safeguards
+        run: node --test ../tests/robot-issue-dispatcher.test.js
       - name: Build production container image
         run: docker build --pull -f Dockerfile -t userdie-digital-api:ci .
       - name: Smoke-test production container
