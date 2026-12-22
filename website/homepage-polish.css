@@ -578,6 +578,11 @@ body:has(> .header .brand[href="#top"]) #workspace .robot-status {
 }
 
 
+/* Direct entry points for the three functional contours. */
+.direction-card .direction-cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 12px;border:1px solid rgba(36,74,54,.28);border-radius:6px;color:#214734;font-size:.78rem;font-weight:800;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}.direction-card .direction-cta:hover{background:#edf0e7;border-color:#b69a5c;transform:translateY(-1px)}.direction-card .direction-cta:focus-visible{outline:3px solid #b69a5c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.direction-card .direction-cta{transition:none}.direction-card .direction-cta:hover{transform:none}}
+
+
 /* ARBOR mascot motion pass — lightweight depth and character animation.
    CSS/SVG only: no video, autoplay, external runtime, or additional network requests. */
 .arbor-mascot{perspective:900px}
