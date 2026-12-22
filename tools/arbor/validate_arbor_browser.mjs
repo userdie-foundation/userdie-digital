@@ -93,10 +93,10 @@ async function verifyScene(page, label, screenshotPath) {
   await page.locator(".arbor-world").screenshot({ path: screenshotPath, animations: "disabled" });
   const mobileLauncherOverlap = await page.evaluate(() => {
     const launcher = document.querySelector(".arbor-launcher")?.getBoundingClientRect();
-    const finalDistrict = document.querySelector('[data-arbor-district="creative"]')?.getBoundingClientRect();
-    return Boolean(launcher && finalDistrict &&
-      launcher.left < finalDistrict.right && launcher.right > finalDistrict.left &&
-      launcher.top < finalDistrict.bottom && launcher.bottom > finalDistrict.top);
+    const districts = [...document.querySelectorAll("[data-arbor-district]")].map(element => element.getBoundingClientRect());
+    return Boolean(launcher && districts.some(district =>
+      launcher.left < district.right && launcher.right > district.left &&
+      launcher.top < district.bottom && launcher.bottom > district.top));
   });
   if (label.includes("iPhone") && mobileLauncherOverlap) {
     throw new Error(`${label}: floating guide overlaps the final district control.`);
