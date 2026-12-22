@@ -28,8 +28,9 @@ jobs:
       - name: Install Blender 4.x
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y blender
+          sudo apt-get install --no-install-recommends -y blender python3-numpy
           blender --version
+          PYTHONPATH=/usr/lib/python3/dist-packages blender --background --python-expr 'import numpy; print("NumPy available to Blender:", numpy.__version__)'
           python3 - <<'PY'
           import re
           import subprocess
@@ -39,7 +40,9 @@ jobs:
               raise SystemExit("This validation requires Blender 4.x.")
           PY
       - name: Generate and structurally validate ARBOR GLB
-        run: blender --background --python tools/arbor/generate_arbor_tree.py
+        run: PYTHONPATH=/usr/lib/python3/dist-packages blender --background --python-exit-code 1 --python tools/arbor/generate_arbor_tree.py
+      - name: Confirm non-empty validated GLB
+        run: test -s website/assets/arbor-tree-3d.glb
       - name: Upload validated GLB
         uses: actions/upload-artifact@v4
         with:
