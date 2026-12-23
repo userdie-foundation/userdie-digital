@@ -39,6 +39,8 @@ for (const id of orbitOrder) {
   assert.ok(page.includes('.arbor-district[data-arbor-district="' + id + '"]'),
     "district layout must use stable data selectors rather than DOM-position selectors");
 }
+assert.ok(!/\\.arbor-district:nth-child\\(\\d+\\)/.test(page),
+  "responsive district positioning must not depend on DOM order");
 
 const expected = {
   humanity: "01 · HUMANITY",
