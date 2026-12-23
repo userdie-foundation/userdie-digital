@@ -7,7 +7,8 @@ const publicPages = [
   "website/prototype/aid-directions.html",
   "website/prototype/platform.html",
   "website/prototype/project-portfolio.html",
-  "website/prototype/assets-and-intellectual-capital.html"
+  "website/prototype/assets-and-intellectual-capital.html",
+  "website/prototype/arbor-ai-city.html"
 ];
 
 class Element {
