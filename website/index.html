@@ -308,7 +308,7 @@
           <p class="notice"><span aria-hidden="true"><svg class="decorative-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8 14.5 9.5 21.2 12 14.5 14.5 12 21.2 9.5 14.5 2.8 12 9.5 9.5 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span> Ответственная помощь начинается с доверия и проверенной информации.</p>
         </div>
         <figure class="hero-visual hero-emblem-visual hero-film-visual arbor-home-film">
-          <video class="arbor-home-video" autoplay muted loop playsinline controls preload="metadata" poster="assets/arbor-ai-city.svg" aria-label="Видеоролик АРБОР — проводник по ARBOR AI CITY">
+          <video class="arbor-home-video" muted loop playsinline controls preload="metadata" poster="assets/arbor-ai-city.svg" aria-label="Видеоролик АРБОР — проводник по ARBOR AI CITY">
             <source src="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4" type="video/mp4">
             Ваш браузер не поддерживает встроенное видео. <a href="https://videogen.vidiq.com/2df2c9d9-0acf-401c-872a-91294b7bec10/9c1f69ce-de44-468e-9c38-d56b489e9d04_minimax-475746682933333_ace5dc06-acac-4b04-bbd1-ab557808733a.mp4">Открыть видео АРБОР</a>.
           </video>
@@ -734,6 +734,25 @@
   </main>
 
   <footer class="footer"><div class="container footer-inner"><a class="brand brand-footer" href="#top"><span class="brand-emblem" aria-hidden="true"><img src="assets/fund-emblem.svg" alt="" loading="lazy" width="48" height="48"></span><span><strong>УСЕРДИЕ</strong><small>Благотворительный фонд</small></span></a><p>Информация о программах и сборах публикуется после подтверждения фондом</p><a href="prototype/platform.html">Карта платформы ↗</a><a href="prototype/platform-status.html">Статус платформы ↗</a><a href="legal/">Правовая информация ↗</a><a href="legal/forms.html">Согласия и разрешения ↗</a><a href="#top">Наверх ↑</a></div></footer>
+  <script>
+    // Respect the operating system's reduced-motion preference for the ARBOR hero video.
+    (() => {
+      const heroVideo = document.querySelector(".arbor-home-video");
+      if (!heroVideo) return;
+      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const syncPlayback = () => {
+        if (motionPreference.matches) {
+          heroVideo.pause();
+          return;
+        }
+        const playback = heroVideo.play();
+        if (playback && typeof playback.catch === "function") playback.catch(() => {});
+      };
+      syncPlayback();
+      motionPreference.addEventListener?.("change", syncPlayback);
+    })();
+  </script>
+
   <script>
     // External stock photos can fail on mobile networks or content filters.
     // Resolve the first-party fallback relative to this page, not the domain root.
