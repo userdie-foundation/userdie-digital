@@ -38,6 +38,8 @@ jobs:
         run: node .github/scripts/check-site-links.mjs
       - name: Validate public sitemap and discovery metadata
         run: node .github/scripts/check-public-discovery.mjs
+      - name: Check ARBOR reduced-motion behavior
+        run: node .github/scripts/check-arbor-motion-preference.mjs
       - name: Check HTML accessibility baseline
         run: node .github/scripts/check-html-accessibility.mjs
       - name: Check inline JavaScript syntax
