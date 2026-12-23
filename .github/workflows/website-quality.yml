@@ -12,6 +12,7 @@ on:
       - ".github/scripts/check-document-register.mjs"
       - ".github/scripts/check-html-accessibility.mjs"
       - ".github/scripts/check-premium-cabinet-assets.mjs"
+      - ".github/scripts/check-arbor-navigation.mjs"
       - ".github/workflows/website-quality.yml"
   pull_request:
   workflow_dispatch:
@@ -40,6 +41,8 @@ jobs:
         run: node .github/scripts/check-public-discovery.mjs
       - name: Check ARBOR reduced-motion behavior
         run: node .github/scripts/check-arbor-motion-preference.mjs
+      - name: Check ARBOR navigation and district numbering
+        run: node .github/scripts/check-arbor-navigation.mjs
       - name: Check HTML accessibility baseline
         run: node .github/scripts/check-html-accessibility.mjs
       - name: Check inline JavaScript syntax
