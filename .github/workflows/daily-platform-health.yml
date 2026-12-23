@@ -61,16 +61,25 @@ jobs:
             exit 1
           fi
           echo "Website deployment completed successfully."
-      - name: Check custom-domain HTTPS readiness (non-blocking)
+      - name: Check custom-domain HTTPS and homepage identity
         id: domain
         run: |
-          if curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 https://xn--d1abbl2ben.online/ --output /dev/null; then
-            echo "status=PASS — HTTPS доступен" >> "$GITHUB_OUTPUT"
-            echo "Custom-domain HTTPS check passed."
-          else
-            echo "status=WARNING — HTTPS не подтверждён" >> "$GITHUB_OUTPUT"
-            echo "::warning::Custom-domain HTTPS is not verified yet. Keep DNS and certificate readiness as a separate release task; repository, link and deployment checks are independent."
+          set -euo pipefail
+          base="https://xn--d1abbl2ben.online"
+          homepage="$(curl --fail --location --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 --max-time 25 "$base/")"
+          if grep -Eiq 'Почти готово|домен успешно привязан к хостингу|Index of /|Welcome to nginx|Apache2 Ubuntu Default Page' <<< "$homepage"; then
+            echo "status=FAIL — вместо сайта фонда обнаружена хостинговая заглушка" >> "$GITHUB_OUTPUT"
+            echo "::error::Custom domain serves a hosting placeholder instead of the foundation website."
+            exit 1
           fi
+          if ! grep -Fq '<title>УСЕРДИЕ — цифровая платформа благотворительного фонда</title>' <<< "$homepage" ||
+             ! grep -Fq 'Благотворительный фонд социально-правовой помощи инвалидам и пенсионерам' <<< "$homepage"; then
+            echo "status=FAIL — главная страница не подтвердила идентичность фонда" >> "$GITHUB_OUTPUT"
+            echo "::error::Custom-domain homepage did not contain the expected USERDIE title and legal organization identity."
+            exit 1
+          fi
+          echo "status=PASS — HTTPS доступен; главная страница подтверждает идентичность фонда" >> "$GITHUB_OUTPUT"
+          echo "Custom-domain HTTPS and homepage identity checks passed."
       - name: Check public discovery endpoints and verification file
         id: discovery
         run: |
