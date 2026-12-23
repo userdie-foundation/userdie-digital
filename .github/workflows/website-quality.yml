@@ -6,6 +6,7 @@ on:
     paths:
       - "website/**"
       - ".github/scripts/check-site-links.mjs"
+      - ".github/scripts/check-public-discovery.mjs"
       - ".github/scripts/check-inline-js.mjs"
       - ".github/scripts/check-mobile-navigation.mjs"
       - ".github/scripts/check-document-register.mjs"
@@ -35,6 +36,8 @@ jobs:
           node-version: "22"
       - name: Check internal links and accessibility references
         run: node .github/scripts/check-site-links.mjs
+      - name: Validate public sitemap and discovery metadata
+        run: node .github/scripts/check-public-discovery.mjs
       - name: Check HTML accessibility baseline
         run: node .github/scripts/check-html-accessibility.mjs
       - name: Check inline JavaScript syntax
