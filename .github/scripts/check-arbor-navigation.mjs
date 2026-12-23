@@ -11,7 +11,7 @@ assert.ok(page.includes('<button class="menu-toggle prototype-menu-toggle" type=
 assert.ok(page.includes('<nav id="primary-navigation" class="primary-navigation"'),
   "ARBOR primary navigation must retain its accessible landmark and stable ID");
 
-const controllerStart = page.indexOf('querySelector(".site-header")');
+const controllerStart = page.indexOf('querySelector(".header")');
 assert.ok(controllerStart >= 0, "ARBOR must have an explicit responsive navigation controller");
 const controllerEnd = page.indexOf("</script>", controllerStart);
 const controller = page.slice(controllerStart, controllerEnd);
