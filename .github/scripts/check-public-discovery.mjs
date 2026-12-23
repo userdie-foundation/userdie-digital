@@ -92,7 +92,7 @@ for (const [index, block] of urlBlocks.entries()) {
     fail(relativePath + ": canonical URL does not match sitemap location (" + attribute(canonicals[0], "href") + ")");
   }
 
-  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, "").trim();
+  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
   if (!title) fail(relativePath + ": missing or empty <title>");
 
   const descriptions = [...html.matchAll(/<meta\b[^>]*>/gi)]
