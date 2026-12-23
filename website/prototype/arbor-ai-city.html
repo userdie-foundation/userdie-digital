@@ -530,7 +530,7 @@
 }
 </style>
 </head><body class="arbor">
-<header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
+<header class="header site-header"><div class="container header-inner"><a class="brand" href="../index.html"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><strong>УСЕРДИЕ</strong></a><button class="menu-toggle prototype-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Меню</button><nav id="primary-navigation" class="primary-navigation" aria-label="Главная навигация"><a href="../index.html#about">О фонде</a><a href="../index.html#directions">Помощь</a><a href="../index.html#program-portfolio">Проекты</a><a href="./fund-profile.html">Фонд</a></nav></div></header>
 <main><section class="arbor-hero"><div class="aw"><p class="arbor-kicker">USERDIE DIGITAL · ИНТЕЛЛЕКТУАЛЬНАЯ ЭКОСИСТЕМА</p><h1>ARBOR <span>AI CITY</span></h1><p class="arbor-lead">Цифровой город искусственного интеллекта, растущий вокруг дерева знаний. Пространство, где специализированные ИИ-помощники помогают людям, исследуют, обучают и поддерживают гуманитарные инициативы.</p><div class="arbor-actions"><a class="arbor-btn" href="#districts">Исследовать город ↓</a><a class="arbor-btn alt" href="../index.html">На главную</a></div><figure class="arbor-visual"><img src="../assets/arbor-tree-core.svg" alt="Монументальное живое дерево ARBOR AI CITY с многослойной кроной, золотистыми ветвями и развитой системой корней" loading="eager" decoding="async"><figcaption>ARBOR TREE — живое архитектурное сердце цифрового города. Шесть интеллектуальных районов соединяются с общим стволом знаний и корневой системой.</figcaption></figure><section class="arbor-3d" aria-labelledby="arbor-world-title"><header class="arbor-3d-head"><span class="eyebrow">EXPLORE THE LIVING KNOWLEDGE TREE</span><h2 id="arbor-world-title">Интерактивное дерево ARBOR</h2><p>Выберите район — дерево откроет его назначение и покажет роль интеллектуального помощника.</p></header><div class="arbor-world"><div class="arbor-tree" aria-hidden="true">
 <img class="arbor-tree-art" src="../assets/arbor-tree-core.svg" alt="" loading="eager" decoding="async">
 <div class="arbor-branch arbor-branch-left arbor-branch-left-a" data-arbor-branch="humanity"></div>
@@ -559,8 +559,8 @@
   <div class="arbor-route-meta"><span id="arbor-route-count" aria-live="polite">Показаны все направления</span><span>Навигация без передачи данных</span></div>
   <div class="arbor-route-results" id="arbor-route-results" aria-live="polite">
     <a class="arbor-route-result" href="#district-humanity"><small>01 · HUMANITY</small><strong>Город помощи</strong><span>Социальные программы и гуманитарные инициативы.</span></a>
-    <a class="arbor-route-result" href="#district-research"><small>02 · RESEARCH</small><strong>Город исследований</strong><span>Источники, данные и исследовательские материалы.</span></a>
-    <a class="arbor-route-result" href="#district-assets"><small>03 · ASSETS</small><strong>Город активов</strong><span>Документы, методики и экспертная проверка.</span></a>
+    <a class="arbor-route-result" href="#district-research"><small>03 · RESEARCH</small><strong>Город исследований</strong><span>Источники, данные и исследовательские материалы.</span></a>
+    <a class="arbor-route-result" href="#district-assets"><small>02 · ASSETS</small><strong>Город активов</strong><span>Документы, методики и экспертная проверка.</span></a>
     <a class="arbor-route-result" href="#district-partners"><small>04 · PARTNERS</small><strong>Город партнёров</strong><span>Организации, сотрудничество и рабочие материалы.</span></a>
     <a class="arbor-route-result" href="#district-education"><small>05 · EDUCATION</small><strong>Город образования</strong><span>Учебные маршруты и технологическая грамотность.</span></a>
     <a class="arbor-route-result" href="#district-creative"><small>06 · CREATIVE</small><strong>Город творчества</strong><span>Публикации, презентации и медиапроекты.</span></a>
@@ -617,7 +617,50 @@
 </div>
 
 <footer class="aw arbor-foot"><span>ARBOR AI CITY · Концепция цифровой экосистемы USERDIE DIGITAL</span><a href="../index.html">На главную ↗</a></footer>
-<script>(()=>{const b=document.querySelector('.menu-toggle'),n=document.getElementById('primary-navigation');if(!b||!n)return;b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));n.classList.toggle('is-open',!o);});})();</script>
+<script>
+(() => {
+  const header = document.querySelector(".header");
+  const toggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#primary-navigation");
+  if (!header || !toggle || !navigation) return;
+
+  // Reuse the tested USERDIE responsive navigation contract.
+  header.classList.add("menu-enhanced");
+  header.classList.add("prototype-menu-enhanced");
+  const mobile = window.matchMedia("(max-width: 680px)");
+  const closeMenu = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    navigation.hidden = mobile.matches;
+  };
+  const openMenu = () => {
+    toggle.setAttribute("aria-expanded", "true");
+    navigation.hidden = false;
+  };
+  const syncLayout = () => {
+    if (mobile.matches) {
+      if (toggle.getAttribute("aria-expanded") !== "true") closeMenu();
+    } else {
+      navigation.hidden = false;
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  };
+
+  syncLayout();
+  toggle.addEventListener("click", () => {
+    toggle.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu();
+  });
+  navigation.addEventListener("click", (event) => {
+    if (event.target.closest("a") && mobile.matches) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  mobile.addEventListener("change", syncLayout);
+})();
+</script>
 <script>
 (() => {
   const profiles = {
@@ -819,8 +862,8 @@
   if(!form||!input||!results||!count) return;
   const districts=[
     {id:"humanity",anchor:"#district-humanity",code:"01 · HUMANITY",title:"Город помощи",summary:"Социальные программы и гуманитарные инициативы.",terms:"помощь людям социальные программы обращения инвалид пенсионер ветеран гуманитарный"},
-    {id:"research",anchor:"#district-research",code:"02 · RESEARCH",title:"Город исследований",summary:"Источники, данные и исследовательские материалы.",terms:"исследования аналитика наука источники данные проверка гипотезы"},
-    {id:"assets",anchor:"#district-assets",code:"03 · ASSETS",title:"Город активов",summary:"Документы, методики и экспертная проверка.",terms:"активы оценка стоимость имущество документы методика эксперт"},
+    {id:"research",anchor:"#district-research",code:"03 · RESEARCH",title:"Город исследований",summary:"Источники, данные и исследовательские материалы.",terms:"исследования аналитика наука источники данные проверка гипотезы"},
+    {id:"assets",anchor:"#district-assets",code:"02 · ASSETS",title:"Город активов",summary:"Документы, методики и экспертная проверка.",terms:"активы оценка стоимость имущество документы методика эксперт"},
     {id:"partners",anchor:"#district-partners",code:"04 · PARTNERS",title:"Город партнёров",summary:"Организации, сотрудничество и рабочие материалы.",terms:"партнёры партнерство организация сотрудничество международный"},
     {id:"education",anchor:"#district-education",code:"05 · EDUCATION",title:"Город образования",summary:"Учебные маршруты и технологическая грамотность.",terms:"образование обучение учеба учебный технологии грамотность"},
     {id:"creative",anchor:"#district-creative",code:"06 · CREATIVE",title:"Город творчества",summary:"Публикации, презентации и медиапроекты.",terms:"творчество публикации медиа презентации сценарии коммуникации"}
