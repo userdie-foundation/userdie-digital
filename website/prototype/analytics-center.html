@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f32">
+<meta name="description" content="Аналитический центр USERDIE DIGITAL: исследования, управленческая аналитика, интеллектуальные ресурсы, качество данных и экспертные материалы.">
+<title>Аналитический центр — USERDIE DIGITAL</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mobile-a11y.css">
+<link rel="canonical" href="https://xn--d1abbl2ben.online/prototype/analytics-center.html">
+<style>
+:root{--ac-ink:#20372b;--ac-green:#173f32;--ac-gold:#c9ad6b;--ac-paper:#f5f4ed;--ac-muted:#69776d;--ac-line:rgba(32,55,43,.15)}
+body.analytics-center-page{background:var(--ac-paper)}
+.ac-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(48px,7vw,88px) 0;background:linear-gradient(118deg,#102f25,#1d5039 65%,#2a5941);color:#f9f7ef}
+.ac-hero:after{position:absolute;z-index:-1;content:"";width:520px;height:520px;right:-160px;top:-310px;border:1px solid rgba(220,199,145,.35);border-radius:50%;box-shadow:0 0 0 36px rgba(220,199,145,.05),0 0 0 82px rgba(220,199,145,.03),0 0 0 136px rgba(220,199,145,.02)}
+.ac-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:42px}
+.ac-kicker{margin:0 0 20px;color:#dfce9c;font-size:10px;font-weight:800;letter-spacing:2px}
+.ac-hero h1{max-width:720px;margin:0 0 20px;color:white;font:750 clamp(42px,6vw,78px)/.98 Manrope,Arial,sans-serif;letter-spacing:-.055em}
+.ac-hero h1 em{color:#e2d1a2;font-style:normal}
+.ac-lead{max-width:670px;color:#e0e8de;font-size:clamp(15px,1.7vw,18px);line-height:1.8}
+.ac-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+.ac-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 21px;border:1px solid #dfcd98;border-radius:5px;background:#dfcd98;color:#193d2d;font-size:12px;font-weight:800}
+.ac-textlink{color:#f1ecd9;font-size:12px;text-decoration:underline;text-underline-offset:5px}
+.ac-graphic{position:relative;display:grid;place-items:center;min-height:310px}
+.ac-ring{position:absolute;width:min(100%,330px);aspect-ratio:1;border:1px solid rgba(226,208,157,.5);border-radius:50%;box-shadow:0 0 0 25px rgba(226,208,157,.04),0 0 0 58px rgba(226,208,157,.025)}
+.ac-ring:before,.ac-ring:after{position:absolute;content:"";inset:14%;border:1px solid rgba(226,208,157,.28);border-radius:50%}
+.ac-ring:after{inset:30%;border-style:dashed}
+.ac-graph{position:relative;width:190px;height:160px}
+.ac-graph svg{width:100%;height:100%;overflow:visible}
+.ac-graphic-label{position:absolute;color:#e5d6af;font-size:9px;font-weight:800;letter-spacing:1.3px}
+.ac-graphic-label.one{top:7%;left:0}.ac-graphic-label.two{right:0;bottom:7%}
+.ac-ribbon{display:grid;grid-template-columns:repeat(3,1fr);background:#eeede5;border-bottom:1px solid var(--ac-line)}
+.ac-ribbon div{padding:18px clamp(12px,3vw,32px);border-right:1px solid var(--ac-line)}
+.ac-ribbon div:last-child{border:0}
+.ac-ribbon strong{display:block;color:#31543d;font:800 10px Manrope,Arial,sans-serif;letter-spacing:.08em}
+.ac-ribbon span{display:block;margin-top:6px;color:#748075;font-size:10px;line-height:1.5}
+.ac-section{padding:clamp(48px,7vw,82px) 0}
+.ac-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:28px}
+.ac-eyebrow{margin:0 0 10px;color:#9a8048;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.ac-heading h2,.ac-work-intro h2{margin:0;color:#203a2d;font:750 clamp(28px,4vw,46px)/1.08 Manrope,Arial,sans-serif;letter-spacing:-.045em}
+.ac-heading>p{max-width:390px;margin:0;color:var(--ac-muted);font-size:12px;line-height:1.8}
+.ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.ac-card{display:flex;min-height:280px;flex-direction:column;padding:23px;border:1px solid #deded2;border-radius:11px;background:#fffdf8;color:var(--ac-ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.ac-card:hover{transform:translateY(-4px);border-color:#c7ae74;box-shadow:0 16px 35px rgba(27,54,39,.08)}
+.ac-card.feature{background:linear-gradient(155deg,#e8eddf,#fffdf8);border-color:#c8d1bf}
+.ac-card-top{display:flex;align-items:center;justify-content:space-between}
+.ac-num{color:#9c8756;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.ac-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #c9b77e;border-radius:50%;color:#31553d;font-size:22px}
+.ac-card small{margin:22px 0 8px;color:#8b8d7c;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.ac-card h3{margin:0 0 11px;color:#243e30;font:750 19px/1.25 Manrope,Arial,sans-serif}
+.ac-card p{margin:0 0 20px;color:#68756a;font-size:12px;line-height:1.8}
+.ac-card a{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--ac-line);color:#315a3f;font-size:11px;font-weight:800}
+.ac-card a span{color:#a18449;font-size:18px}
+.ac-work{background:#eeeee6}
+.ac-work-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+.ac-work-intro p:not(.ac-eyebrow){max-width:430px;color:#69776c;font-size:13px;line-height:1.8}
+.ac-steps{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0;padding:0;list-style:none}
+.ac-steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--ac-line)}
+.ac-steps b{color:#a68c51;font-size:11px}
+.ac-steps strong{display:block;margin-bottom:5px;color:#2b4834;font:750 12px Manrope,Arial,sans-serif}
+.ac-steps span{color:#6c786e;font-size:11px;line-height:1.65}
+.ac-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:26px}
+.ac-principle{padding:19px;border-top:2px solid #c8ae70;background:#faf9f4}
+.ac-principle strong{display:block;margin-bottom:7px;color:#294432;font:750 12px Manrope,Arial,sans-serif}
+.ac-principle p{margin:0;color:#6b776c;font-size:11px;line-height:1.7}
+.ac-notice{margin-top:28px;padding:24px;border-left:4px solid #b99a59;border-radius:7px;background:#f7f3e8;color:#5f6b60;font-size:12px;line-height:1.8}
+.ac-notice strong{color:#294432}
+.ac-bottom{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:28px;padding:30px;border-radius:10px;background:#173f32;color:#fff}
+.ac-bottom h2{margin:0 0 8px;color:#fff;font:750 25px Manrope,Arial,sans-serif}
+.ac-bottom p{max-width:620px;margin:0;color:#dce6dc;font-size:12px;line-height:1.7}
+.ac-back{display:inline-flex;margin-top:23px;color:#426249;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.ac-hero-grid{grid-template-columns:1fr .7fr;gap:18px}.ac-grid{grid-template-columns:repeat(2,1fr)}.ac-card:last-child{grid-column:1/-1}.ac-work-grid{grid-template-columns:1fr;gap:25px}}
+@media(max-width:600px){.ac-hero-grid{grid-template-columns:1fr}.ac-hero h1{font-size:clamp(43px,12vw,60px)}.ac-graphic{min-height:235px}.ac-ring{width:220px}.ac-graph{width:150px;height:130px}.ac-ribbon{grid-template-columns:1fr}.ac-ribbon div{border-right:0;border-bottom:1px solid var(--ac-line);padding:13px 18px}.ac-heading{display:block}.ac-heading>p{margin-top:14px}.ac-grid{grid-template-columns:1fr}.ac-card,.ac-card:last-child{grid-column:auto;min-height:0;padding:20px}.ac-steps{grid-template-columns:1fr}.ac-principles{grid-template-columns:1fr}.ac-bottom{align-items:flex-start;flex-direction:column}.ac-bottom .ac-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.ac-card{transition:none}.ac-card:hover{transform:none}}
+</style>
+</head>
+<body class="analytics-center-page">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<header class="header"><div class="container header-inner">
+<a class="brand" href="../index.html#top" aria-label="УСЕРДИЕ — на главную"><span class="brand-emblem"><img src="../assets/fund-emblem.svg" alt="" aria-hidden="true"></span><span><strong>УСЕРДИЕ</strong><small>USERDIE DIGITAL</small></span></a>
+<button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false"><span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-toggle-label">Меню</span></button>
+<nav id="primary-navigation" class="primary-navigation" aria-label="Навигация"><a href="../index.html#contours">Три контура</a><a href="analytics-dashboard.html">Панель руководителя</a><a href="intellectual-resources.html">Банк знаний</a><a href="assets-and-intellectual-capital.html">Центр оценки активов</a><a href="workspace.html">Рабочее пространство</a></nav>
+<a class="button button-dark header-cta" href="analytics-dashboard.html">Открыть аналитику ↗</a>
+</div></header>
+<main id="main">
+<section class="ac-hero"><div class="container ac-hero-grid">
+<div><p class="ac-kicker">USERDIE DIGITAL · ТРЕТИЙ КОНТУР</p><h1>Аналитический <em>центр</em></h1>
+<p class="ac-lead">Среда исследований, управленческой аналитики и интеллектуальных ресурсов. Здесь данные превращаются в проверяемые наблюдения, экспертные материалы и основания для решений — с понятным источником и ответственностью.</p>
+<div class="ac-actions"><a class="ac-button" href="analytics-dashboard.html">Панель руководителя <span aria-hidden="true">↗</span></a><a class="ac-textlink" href="#directions">Изучить направления</a></div></div>
+<div class="ac-graphic" aria-hidden="true"><span class="ac-graphic-label one">DATA · EVIDENCE</span><div class="ac-ring"></div><div class="ac-graph"><svg viewBox="0 0 190 160" fill="none" stroke="#e4d3a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 132H174M27 122V97h20v25M69 122V69h20v53M111 122V48h20v74M153 122V25h14v97" opacity=".65"/><path d="m24 82 35-22 28 8 36-35 39-12" stroke-width="2.5"/><circle cx="24" cy="82" r="4" fill="#e4d3a4"/><circle cx="59" cy="60" r="4" fill="#e4d3a4"/><circle cx="87" cy="68" r="4" fill="#e4d3a4"/><circle cx="123" cy="33" r="4" fill="#e4d3a4"/><circle cx="162" cy="21" r="4" fill="#e4d3a4"/></svg></div><span class="ac-graphic-label two">INSIGHT · ACTION</span></div>
+</div></section>
+<div class="ac-ribbon"><div><strong>01 / ИССЛЕДОВАНИЯ</strong><span>Вопросы, гипотезы, источники и выводы</span></div><div><strong>02 / АНАЛИТИКА</strong><span>Показатели, периоды, методики и качество данных</span></div><div><strong>03 / ЗНАНИЯ</strong><span>Интеллектуальные ресурсы и экспертные материалы</span></div></div>
+<section class="ac-section" id="directions"><div class="container">
+<div class="ac-heading"><div><p class="ac-eyebrow">АРХИТЕКТУРА · 01</p><h2>Направления центра</h2></div><p>Третий контур связан с фондом и Центром оценки активов, но сохраняет собственную задачу: анализировать, объяснять и готовить доказательную основу.</p></div>
+<div class="ac-grid">
+<article class="ac-card feature"><div class="ac-card-top"><span class="ac-num">01 / MANAGEMENT</span><span class="ac-icon">⌗</span></div><small>УПРАВЛЕНЧЕСКАЯ АНАЛИТИКА</small><h3>Панель руководителя</h3><p>Демонстрационный обзор обращений, сроков, нагрузки и качества данных с фильтрами и пояснениями к показателям.</p><a href="analytics-dashboard.html">Открыть панель <span>↗</span></a></article>
+<article class="ac-card"><div class="ac-card-top"><span class="ac-num">02 / KNOWLEDGE</span><span class="ac-icon">✧</span></div><small>ИНТЕЛЛЕКТУАЛЬНЫЕ РЕСУРСЫ</small><h3>Банк знаний</h3><p>Методики, исследования, экспертные материалы, разработки, версии и права использования.</p><a href="intellectual-resources.html">Открыть банк знаний <span>↗</span></a></article>
+<article class="ac-card"><div class="ac-card-top"><span class="ac-num">03 / RESEARCH</span><span class="ac-icon">⌁</span></div><small>ИССЛЕДОВАНИЯ И ГИПОТЕЗЫ</small><h3>Исследовательская повестка</h3><p>Постановка вопросов, сбор открытых источников, проверка гипотез, фиксация ограничений и выводов.</p><a href="analytics-dashboard.html">Перейти к аналитическим инструментам <span>↗</span></a></article>
+<article class="ac-card"><div class="ac-card-top"><span class="ac-num">04 / DATA QUALITY</span><span class="ac-icon">◇</span></div><small>КАЧЕСТВО ДАННЫХ</small><h3>Источники и контроль</h3><p>Происхождение данных, актуальность, полнота, сопоставимость, определения и контрольные замечания.</p><a href="analytics-dashboard.html">Открыть демонстрацию показателей <span>↗</span></a></article>
+<article class="ac-card"><div class="ac-card-top"><span class="ac-num">05 / EXPERTISE</span><span class="ac-icon">◎</span></div><small>ЭКСПЕРТНЫЕ МАТЕРИАЛЫ</small><h3>Аналитические записки</h3><p>Структурированные обзоры для руководства: факты отдельно от интерпретаций, риски и рекомендации с источниками.</p><a href="workspace.html">Перейти в рабочее пространство <span>↗</span></a></article>
+<article class="ac-card"><div class="ac-card-top"><span class="ac-num">06 / ASSET INTELLIGENCE</span><span class="ac-icon">◈</span></div><small>ВЗАИМОДЕЙСТВИЕ КОНТУРОВ</small><h3>Аналитика активов</h3><p>Аналитическая поддержка Центра оценки активов без подмены его методологии и экспертного утверждения.</p><a href="assets-and-intellectual-capital.html">К Центру оценки активов <span>↗</span></a></article>
+</div></div></section>
+<section class="ac-section ac-work"><div class="container ac-work-grid">
+<div class="ac-work-intro"><p class="ac-eyebrow">СТАНДАРТ РАБОТЫ · 02</p><h2>От вопроса — к обоснованному выводу</h2><p>Аналитический материал должен быть воспроизводимым: другой специалист должен понимать, откуда взялись данные, как получен вывод и где проходят границы достоверности.</p></div>
+<ol class="ac-steps"><li><b>01</b><div><strong>Постановка вопроса</strong><span>Цель, предмет анализа, период и критерии результата.</span></div></li><li><b>02</b><div><strong>Сбор источников</strong><span>Происхождение, дата, надёжность и права на использование.</span></div></li><li><b>03</b><div><strong>Проверка данных</strong><span>Полнота, согласованность, ограничения и пробелы.</span></div></li><li><b>04</b><div><strong>Анализ и интерпретация</strong><span>Методика, расчёты, альтернативные объяснения и риски.</span></div></li><li><b>05</b><div><strong>Экспертная рецензия</strong><span>Проверка логики, источников и корректности формулировок.</span></div></li><li><b>06</b><div><strong>Представление руководству</strong><span>Выводы, неопределённость, варианты действий и ответственный.</span></div></li></ol>
+</div></section>
+<section class="ac-section"><div class="container"><div class="ac-heading"><div><p class="ac-eyebrow">ПРИНЦИПЫ · 03</p><h2>Аналитика без подмены ответственности</h2></div><p>Центр готовит основания для решений, но не присваивает полномочия фонда, экспертов или органов управления.</p></div>
+<div class="ac-principles"><article class="ac-principle"><strong>Факт отделён от оценки</strong><p>Каждое утверждение сопровождается источником, датой и уровнем подтверждения.</p></article><article class="ac-principle"><strong>ИИ помогает, человек утверждает</strong><p>Автоматизация может искать закономерности и пробелы, но не принимает юридические, финансовые и оценочные решения.</p></article><article class="ac-principle"><strong>Показатели имеют методику</strong><p>У каждого KPI должны быть определение, период, формула, источник и владелец данных.</p></article></div>
+<div class="ac-notice"><strong>Статус текущей версии.</strong> Страница описывает архитектуру и демонстрационные инструменты. Показатели в панели руководителя являются синтетическими и не представляют отчётность фонда. Подключение реальных данных допускается только после утверждения регламентов, ролевого доступа, защиты информации и процедур проверки. Аналитический центр — организационный контур платформы, а не подтверждение отдельного юридического лица.</div>
+<div class="ac-bottom"><div><h2>Перейдите к панели руководителя</h2><p>Посмотрите, как могут быть организованы показатели, фильтрация и контроль качества данных в демонстрационной модели.</p></div><a class="ac-button" href="analytics-dashboard.html">Открыть панель <span>↗</span></a></div>
+<a class="ac-back" href="../index.html#contours">← Вернуться к трём контурам USERDIE DIGITAL</a>
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><p>USERDIE DIGITAL · Аналитический центр</p><p>Доказательность · Знания · Ответственность</p></div></footer>
+<script>
+(()=>{const h=document.querySelector(".header"),b=document.querySelector(".menu-toggle"),n=document.querySelector("#primary-navigation");if(!h||!b||!n)return;h.classList.add("menu-enhanced");const m=window.matchMedia("(max-width:680px)");const close=()=>{b.setAttribute("aria-expanded","false");n.hidden=m.matches};const sync=()=>{if(m.matches){if(b.getAttribute("aria-expanded")!=="true")close()}else{n.hidden=false;b.setAttribute("aria-expanded","false")}};sync();b.addEventListener("click",()=>{if(b.getAttribute("aria-expanded")==="true")close();else{b.setAttribute("aria-expanded","true");n.hidden=false}});n.addEventListener("click",e=>{if(e.target.closest("a")&&m.matches)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&b.getAttribute("aria-expanded")==="true"){close();b.focus()}});m.addEventListener("change",sync)})();
+</script>
+</body></html>
