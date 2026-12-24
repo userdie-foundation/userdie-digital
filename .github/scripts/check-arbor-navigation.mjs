@@ -31,6 +31,17 @@ assert.ok(css.includes(".prototype-menu-enhanced .primary-navigation[hidden]{dis
 assert.ok(css.includes(".prototype-menu-enhanced .primary-navigation{"),
   "ARBOR must reuse the existing responsive navigation layout");
 
+const orbitOrder = [...page.matchAll(/<button class="arbor-district"[^>]*data-arbor-district="([^"]+)"/g)]
+  .map((match) => match[1]);
+assert.deepEqual(orbitOrder, ["humanity", "assets", "research", "partners", "education", "creative"],
+  "interactive tree buttons must follow canonical district numbering in keyboard and reading order");
+for (const id of orbitOrder) {
+  assert.ok(page.includes('.arbor-district[data-arbor-district="' + id + '"]'),
+    "district layout must use stable data selectors rather than DOM-position selectors");
+}
+assert.ok(!/\.arbor-district:nth-child\(\d+\)/.test(page),
+  "responsive district positioning must not depend on DOM order");
+
 const expected = {
   humanity: "01 · HUMANITY",
   assets: "02 · ASSETS",
