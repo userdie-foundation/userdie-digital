@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f32">
 <meta name="description" content="Аналитический центр USERDIE DIGITAL: исследования, управленческая аналитика, интеллектуальные ресурсы, качество данных и экспертные материалы.">
 <title>Аналитический центр — USERDIE DIGITAL</title>
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mobile-a11y.css">
 <link rel="canonical" href="https://xn--d1abbl2ben.online/prototype/analytics-center.html">
 <style>
 :root{--ac-ink:#20372b;--ac-green:#173f32;--ac-gold:#c9ad6b;--ac-paper:#f5f4ed;--ac-muted:#69776d;--ac-line:rgba(32,55,43,.15)}
@@ -122,5 +122,41 @@ body.analytics-center-page{background:var(--ac-paper)}
 </div></section>
 </main>
 <footer class="footer"><div class="container footer-inner"><p>USERDIE DIGITAL · Аналитический центр</p><p>Доказательность · Знания · Ответственность</p></div></footer>
-
+<script>
+(() => {
+  const header = document.querySelector(".header");
+  const button = document.querySelector(".prototype-menu-toggle");
+  const navigation = document.getElementById("primary-navigation");
+  if (!header || !button || !navigation) return;
+  header.classList.add("prototype-menu-enhanced");
+  const mobile = window.matchMedia("(max-width: 680px)");
+  const closeMenu = () => {
+    button.setAttribute("aria-expanded", "false");
+    navigation.hidden = mobile.matches;
+  };
+  const syncLayout = () => {
+    if (mobile.matches) closeMenu();
+    else {
+      navigation.hidden = false;
+      button.setAttribute("aria-expanded", "false");
+    }
+  };
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!expanded));
+    navigation.hidden = expanded;
+  });
+  navigation.addEventListener("click", event => {
+    if (event.target.closest("a") && mobile.matches) closeMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      button.focus();
+    }
+  });
+  mobile.addEventListener("change", syncLayout);
+  syncLayout();
+})();
+</script>
 </body></html>
