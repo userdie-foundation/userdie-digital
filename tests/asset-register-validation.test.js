@@ -42,8 +42,16 @@ describe("asset register valuation evidence gate", () => {
     expect(validateAssetValuationEntry({ ...complete, currency: "Не определена" }).field).toBe("awb-currency");
     expect(validateAssetValuationEntry({ ...complete, currency: "" }).field).toBe("awb-currency");
   });
-  it("does not allow monetary estimates in an unchecked state", () => {
-    expect(validateAssetValuationEntry({ ...complete, status: "Не проверено" }).field).toBe("awb-status");
+  it("rejects monetary values while evidence is being checked or independent review is pending", () => {
+    expect(validateAssetValuationEntry({ ...complete, status: "Проверяется" }).field).toBe("awb-status");
+    expect(validateAssetValuationEntry({ ...complete, status: "Требуется независимая проверка" }).field).toBe("awb-status");
+  });
+  it("rejects unknown confirmation states instead of treating them as approval", () => {
+    expect(validateAssetValuationEntry({ ...complete, status: "Статус не определён" }).field).toBe("awb-status");
+  });
+  it("accepts only the two evidence-ready states for a monetary entry", () => {
+    expect(validateAssetValuationEntry({ ...complete, status: "Документы получены" }).valid).toBe(true);
+    expect(validateAssetValuationEntry({ ...complete, status: "Подтверждено ответственным" }).valid).toBe(true);
   });
   it("rejects negative and non-numeric amounts", () => {
     expect(validateAssetValuationEntry({ ...complete, value: "-1" }).field).toBe("awb-value");
@@ -65,7 +73,6 @@ describe("asset register valuation evidence gate", () => {
       label: "Не указана",
     });
   });
-
   it("exports unverified legacy amounts only in the explicitly flagged column", async () => {
     const { getAssetValuationExportFields } = await import("../website/prototype/asset-register-validation.js");
     expect(getAssetValuationExportFields({ value: "950000", status: "Не проверено" })).toEqual({
@@ -82,6 +89,4 @@ describe("asset register valuation evidence gate", () => {
       valuationValidation: "Поля прошли проверку прототипа",
     });
   });
-
-
 });
