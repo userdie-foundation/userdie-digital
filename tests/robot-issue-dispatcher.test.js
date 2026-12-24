@@ -24,6 +24,13 @@ test("rejects sensitive work in either the title or body", () => {
   assert.equal(isEligibleIssue(issue(6, ["robot-approved", "robot:tests"], "Improve tests", "Use only synthetic test fixtures.")), true);
 });
 
+test("rejects finance, asset valuation, donor and healthcare work", () => {
+  assert.equal(isEligibleIssue(issue(21, ["robot-approved", "robot:docs"], "Prepare asset valuation summary")), false);
+  assert.equal(isEligibleIssue(issue(22, ["robot-approved", "robot:copy"], "Update partner page", "Includes beneficiary personal data.")), false);
+  assert.equal(isEligibleIssue(issue(23, ["robot-approved", "robot:tests"], "Update tests", "Covers patient health records.")), false);
+  assert.equal(isEligibleIssue(issue(24, ["robot-approved", "robot:docs"], "Refresh page copy", "Use only synthetic fixtures.")), true);
+});
+
 test("rejects closed issues and pull-request objects", () => {
   assert.equal(isEligibleIssue({ ...issue(7, ["robot-approved", "robot:docs"]), state: "closed" }), false);
   assert.equal(isEligibleIssue({ ...issue(8, ["robot-approved", "robot:docs"]), pull_request: { url: "x" } }), false);
@@ -62,10 +69,45 @@ test("parses a GitHub next-page link and ignores other relations", () => {
   assert.equal(parseNextPageUrl(null, "/repos/userdie-foundation/userdie-digital/"), null);
 });
 
+test("rejects pagination that changes collection or omits a numeric page", () => {
+  assert.throws(
+    () => parseNextPageUrl('<https://api.github.com/repos/userdie-foundation/userdie-digital/pulls?page=2>; rel="next"', "/repos/userdie-foundation/userdie-digital/", "/repos/userdie-foundation/userdie-digital/issues"),
+    /unexpected next-page URL/
+  );
+  assert.throws(
+    () => parseNextPageUrl('<https://api.github.com/repos/userdie-foundation/userdie-digital/issues?page=all>; rel="next"', "/repos/userdie-foundation/userdie-digital/", "/repos/userdie-foundation/userdie-digital/issues"),
+    /unexpected next-page URL/
+  );
+});
+
 test("rejects pagination links outside the repository API path", () => {
   assert.throws(
     () => parseNextPageUrl('<https://attacker.example/steal>; rel="next"', "/repos/userdie-foundation/userdie-digital/"),
     /unexpected next-page URL/
+  );
+});
+
+test("rejects API paths outside the open issue and pull-request collections", async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; throw new Error("must not be called"); };
+  await assert.rejects(
+    fetchAllPages("../user/repos", "test-token", { repository: "userdie-foundation/userdie-digital", fetchImpl }),
+    /Only bounded open issue and pull-request collections/
+  );
+  await assert.rejects(
+    fetchAllPages("issues?state=all&per_page=100", "test-token", { repository: "userdie-foundation/userdie-digital", fetchImpl }),
+    /Only bounded open issue and pull-request collections/
+  );
+  assert.equal(calls, 0);
+});
+
+test("rejects a non-retryable GitHub API response without exposing its body", async () => {
+  await assert.rejects(
+    fetchAllPages("issues?per_page=100", "test-token", {
+      repository: "userdie-foundation/userdie-digital",
+      fetchImpl: async () => ({ ok: false, status: 403, headers: { get: () => null }, json: async () => ({ message: "private detail" }) })
+    }),
+    error => error.message.includes("GitHub API 403") && !error.message.includes("private detail")
   );
 });
 

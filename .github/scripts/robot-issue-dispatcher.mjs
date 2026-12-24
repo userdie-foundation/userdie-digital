@@ -1,7 +1,7 @@
 import fs from "node:fs";
 
 const allowedTaskLabels = new Set(["robot:docs", "robot:copy", "robot:a11y", "robot:tests"]);
-const blockedTerms = /legal|lawyer|юрид|финанс|бюджет|плат[её]ж|персональн|personal|medical|credential|secret|dns|mx|production data|real user data/i;
+const blockedTerms = /legal|lawyer|юрид|contract|agreement|договор|контракт|финанс|бюджет|плат[её]ж|bank|банк|tax|налог|donor|донор|beneficiar|благополуч|заявител|персональн|personal data|personal|medical|health|patient|медицин|здоров|пациент|asset valuation|оценка активов|credential|secret|dns|mx|production data|real user data|investment|инвестиц|loan|credit|кредит|займ|пожертв/i;
 const DEFAULT_MAX_PAGES = 5;
 const DEFAULT_MAX_RETRIES = 2;
 
@@ -37,7 +37,7 @@ export function selectNextIssue(issues, existingPulls = []) {
     .sort((a, b) => priority(a) - priority(b) || a.number - b.number)[0] || null;
 }
 
-export function parseNextPageUrl(linkHeader, expectedPathPrefix) {
+export function parseNextPageUrl(linkHeader, expectedPathPrefix, expectedPathname = null) {
   if (!linkHeader) return null;
   const next = linkHeader.split(",").map(part => {
     const match = part.match(/<([^>]+)>;\s*rel="next"/);
@@ -46,8 +46,13 @@ export function parseNextPageUrl(linkHeader, expectedPathPrefix) {
   if (!next) return null;
 
   const url = new URL(next);
-  if (url.protocol !== "https:" || url.hostname !== "api.github.com" ||
-      !url.pathname.startsWith(expectedPathPrefix)) {
+  const allowedQueryKeys = new Set(["page", "per_page", "state", "sort", "direction"]);
+  const page = Number(url.searchParams.get("page"));
+  if (url.protocol !== "https:" || url.hostname !== "api.github.com" || url.username || url.password ||
+      !url.pathname.startsWith(expectedPathPrefix) ||
+      (expectedPathname && url.pathname !== expectedPathname) ||
+      !Number.isInteger(page) || page < 1 ||
+      [...url.searchParams.keys()].some(key => !allowedQueryKeys.has(key))) {
     throw new Error("GitHub pagination returned an unexpected next-page URL; request stopped.");
   }
   return url.toString();
@@ -67,7 +72,18 @@ export async function fetchAllPages(path, token, {
   }
   if (!token) throw new Error("GITHUB_TOKEN is required.");
   const prefix = `/repos/${repository}/`;
-  let url = `https://api.github.com${prefix}${path}`;
+  const initialUrl = new URL(path, `https://api.github.com${prefix}`);
+  const allowedPaths = [`${prefix}issues`, `${prefix}pulls`];
+  const allowedInitialQueryKeys = new Set(["state", "per_page"]);
+  const perPage = Number(initialUrl.searchParams.get("per_page") || "100");
+  if (initialUrl.origin !== "https://api.github.com" || initialUrl.username || initialUrl.password ||
+      !allowedPaths.includes(initialUrl.pathname) || initialUrl.hash ||
+      [...initialUrl.searchParams.keys()].some(key => !allowedInitialQueryKeys.has(key)) ||
+      (initialUrl.searchParams.has("state") && initialUrl.searchParams.get("state") !== "open") ||
+      !Number.isInteger(perPage) || perPage < 1 || perPage > 100) {
+    throw new Error("Only bounded open issue and pull-request collections are allowed.");
+  }
+  let url = initialUrl.toString();
   const records = [];
 
   for (let page = 0; page < maxPages && url; page += 1) {
@@ -98,7 +114,7 @@ export async function fetchAllPages(path, token, {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("GitHub API returned an unexpected collection shape.");
     records.push(...data);
-    url = parseNextPageUrl(response.headers?.get?.("link"), prefix);
+    url = parseNextPageUrl(response.headers?.get?.("link"), prefix, initialUrl.pathname);
     if (url && page === maxPages - 1) {
       throw new Error(`GitHub pagination exceeded the safety limit of ${maxPages} pages; refusing to plan from an incomplete queue.`);
     }
