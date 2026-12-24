@@ -37,7 +37,7 @@ export function selectNextIssue(issues, existingPulls = []) {
     .sort((a, b) => priority(a) - priority(b) || a.number - b.number)[0] || null;
 }
 
-export function parseNextPageUrl(linkHeader, expectedPathPrefix) {
+export function parseNextPageUrl(linkHeader, expectedPathPrefix, expectedPathname = null) {
   if (!linkHeader) return null;
   const next = linkHeader.split(",").map(part => {
     const match = part.match(/<([^>]+)>;\s*rel="next"/);
