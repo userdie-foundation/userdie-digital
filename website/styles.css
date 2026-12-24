@@ -1392,3 +1392,80 @@ img,svg,video,canvas{max-width:100%}
   .header-inner > .menu-toggle { padding-inline: 11px; }
   .header-inner > .header-cta { font-size: 11px; }
 }
+
+
+/* USERDIE DIGITAL — unify legacy prototype menu controls with the institutional navigation. */
+.menu-toggle,
+.prototype-menu-toggle{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  padding:0 15px;
+  border:1px solid #c9ad6b;
+  border-radius:13px;
+  background:#173f32;
+  color:#fffdf7;
+  font:700 14px/1.25 'DM Sans',Manrope,Arial,sans-serif;
+  cursor:pointer;
+  box-shadow:0 5px 14px rgba(23,63,50,.12);
+}
+.menu-toggle:hover,
+.prototype-menu-toggle:hover{background:#245b45;border-color:#d1b36b;color:#fffdf7}
+.prototype-menu-icon{display:grid;gap:4px;width:18px;flex:0 0 18px}
+.prototype-menu-icon span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor}
+.prototype-menu-toggle:focus-visible,
+.menu-toggle:focus-visible{outline:3px solid #d1b36b;outline-offset:4px}
+.prototype-menu-enhanced .header-inner>.prototype-menu-toggle{display:none}
+@media(max-width:680px){
+  .prototype-menu-enhanced .header-inner>.prototype-menu-toggle{
+    display:inline-flex;
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+    min-height:44px;
+    max-width:100%;
+  }
+  .prototype-menu-enhanced .header-inner>.primary-navigation{
+    grid-column:1/-1;
+    grid-row:3;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:7px;
+    width:100%;
+    min-width:0;
+    padding:12px;
+    border:1px solid #d1b36b;
+    border-radius:0 0 16px 16px;
+    background:#173f32;
+    box-shadow:0 16px 30px rgba(20,48,37,.16);
+  }
+  .prototype-menu-enhanced .header-inner>.primary-navigation[hidden]{display:none!important}
+  .prototype-menu-enhanced .header-inner>.primary-navigation a{
+    display:flex;
+    align-items:center;
+    min-height:46px;
+    padding:10px 13px;
+    border:1px solid rgba(209,179,107,.28);
+    border-radius:10px;
+    background:#f3f0e7;
+    color:#214735;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.35;
+    white-space:normal;
+  }
+  .prototype-menu-enhanced .header-inner>.primary-navigation a:hover,
+  .prototype-menu-enhanced .header-inner>.primary-navigation a:focus-visible{
+    background:#e7dfc9;
+    color:#173f32;
+    border-color:#d1b36b;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .prototype-menu-toggle,.prototype-menu-enhanced .header-inner>.primary-navigation a{transition:none}
+}
