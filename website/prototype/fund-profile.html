@@ -31,6 +31,7 @@
     .fund-dark .fund-card h2{color:#fff}.fund-dark .fund-card p{color:#dce5dc}.fund-dark .fund-card a{color:#e6d8ac;border-color:#c5ae70}
     @media(max-width:700px){.fund-grid{grid-template-columns:1fr}.fund-card{padding:20px}.fund-hero{padding:42px 0 34px}}
   </style>
+  <link rel="stylesheet" href="userdie-global-nav.css">
 </head>
 <body class="platform-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -44,7 +45,7 @@
         <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="menu-toggle-label">Меню</span>
       </button>
-      <nav id="primary-navigation" class="primary-navigation" aria-label="Навигация">
+      <nav id="primary-navigation" class="primary-navigation userdie-global-nav" aria-label="Навигация">
         <a href="../index.html#about">О фонде</a>
         <a href="../index.html#program-portfolio">Программы и проекты</a>
         <a href="../index.html#contours">Контуры</a>
@@ -104,14 +105,39 @@
   </footer>
   <script>
     (() => {
+      const header = document.querySelector('.header');
       const button = document.querySelector('.menu-toggle');
       const nav = document.getElementById('primary-navigation');
-      if (!button || !nav) return;
+      if (!header || !button || !nav) return;
+      header.classList.add('menu-enhanced');
+      const mobile = window.matchMedia('(max-width: 680px)');
+      const closeMenu = () => {
+        button.setAttribute('aria-expanded', 'false');
+        nav.hidden = mobile.matches;
+      };
+      const syncLayout = () => {
+        if (mobile.matches) closeMenu();
+        else {
+          nav.hidden = false;
+          button.setAttribute('aria-expanded', 'false');
+        }
+      };
       button.addEventListener('click', () => {
         const expanded = button.getAttribute('aria-expanded') === 'true';
         button.setAttribute('aria-expanded', String(!expanded));
-        nav.classList.toggle('is-open', !expanded);
+        nav.hidden = expanded;
       });
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a') && mobile.matches) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          button.focus();
+        }
+      });
+      mobile.addEventListener('change', syncLayout);
+      syncLayout();
     })();
   </script>
 </body>
