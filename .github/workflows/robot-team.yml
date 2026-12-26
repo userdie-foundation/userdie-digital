@@ -34,6 +34,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   robots:
+    # The robot job may create a working branch and open a PR.
+    # It still cannot push to main by policy; merging remains a human action.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main repository
