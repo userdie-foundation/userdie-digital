@@ -16,6 +16,12 @@ function safeText(value, max, required = false) {
   return text.slice(0, max);
 }
 
+function isValidIsoDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
 export function validateValuationInput(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return null;
   const allowed = new Set(["assetId", "assetClass", "title", "currency", "valuationDate", "description", "evidenceSummary", "knownLimitations"]);
@@ -30,7 +36,7 @@ export function validateValuationInput(input) {
   const knownLimitations = safeText(input.knownLimitations, 1500);
   if (!assetId || !title || !ALLOWED_ASSET_CLASSES.has(assetClass) ||
       !/^[A-Z]{3}$/.test(currency) || !description || !evidenceSummary ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(valuationDate)) return null;
+      !isValidIsoDate(valuationDate)) return null;
   return { assetId, assetClass, title, currency, valuationDate, description, evidenceSummary, knownLimitations };
 }
 
