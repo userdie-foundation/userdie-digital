@@ -20,6 +20,22 @@ test("valuation input accepts only bounded, explicit fields", () => {
   assert.equal(validateValuationInput({ ...valid, evidenceSummary: "" }), null);
 });
 
+test("valuation date must be a real ISO calendar date", () => {
+  assert.equal(validateValuationInput({ ...valid, valuationDate: "2024-02-29" }).valuationDate, "2024-02-29");
+  for (const valuationDate of [
+    "2025-02-29",
+    "2026-02-30",
+    "2026-04-31",
+    "2026-13-01",
+    "2026-00-10",
+    "2026-12-00",
+    "2026-1-01",
+    "2026-12-1",
+  ]) {
+    assert.equal(validateValuationInput({ ...valid, valuationDate }), null, valuationDate);
+  }
+});
+
 test("provider is disabled when no server secret or model is configured", () => {
   assert.equal(createValuationProvider({}), null);
   assert.equal(createValuationProvider({ apiKey: "secret" }), null);
