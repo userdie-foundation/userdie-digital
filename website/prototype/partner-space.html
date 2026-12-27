@@ -68,6 +68,34 @@
 <link rel="stylesheet" href="premium-cabinet-refinement.css">
 <link rel="stylesheet" href="mobile-a11y.css">
   <link rel="stylesheet" href="userdie-global-nav.css">
+
+<style>
+.readiness-section{padding:clamp(38px,6vw,72px) 0;background:#f4f6ef;border-top:1px solid #e0e6da}
+.readiness-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.readiness-heading h2{margin:0;color:#203b2c;font:700 clamp(25px,3vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.04em}
+.readiness-heading h2 em{font-family:Georgia,serif;color:#65815a;font-weight:400}
+.readiness-heading>p{max-width:420px;margin:0;color:#687568;font-size:12px;line-height:1.75}
+.readiness-card{max-width:900px;padding:clamp(18px,3vw,28px);border:1px solid #dce4d6;border-radius:14px;background:#fffefa;box-shadow:0 10px 28px rgba(34,53,40,.045)}
+.readiness-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px;color:#294735;font-size:13px}
+.readiness-progress-head span{color:#718071;font-size:11px;font-variant-numeric:tabular-nums}
+.readiness-card progress{display:block;width:100%;height:8px;margin-bottom:15px;overflow:hidden;border:0;border-radius:99px;background:#e8ede3;accent-color:#638257}
+.readiness-checklist{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.readiness-checklist li{border-top:1px solid #edf0e9}
+.readiness-checklist label{display:flex;align-items:flex-start;gap:13px;padding:15px 2px;cursor:pointer}
+.readiness-checklist input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:#52744b}
+.readiness-checklist label span{display:grid;gap:4px}
+.readiness-checklist strong{color:#294735;font-size:13px}
+.readiness-checklist small{color:#6d796e;font-size:11px;line-height:1.65}
+.readiness-checklist input:checked+span strong{color:#74816f;text-decoration:line-through;text-decoration-thickness:1px}
+.readiness-checklist input:focus-visible,.readiness-actions button:focus-visible{outline:3px solid #b99b5b;outline-offset:3px}
+.readiness-actions{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:12px;padding-top:14px;border-top:1px solid #edf0e9}
+.readiness-actions p{flex:1;min-width:220px;margin:0;color:#718071;font-size:10px;line-height:1.6}
+.readiness-actions button{min-height:38px;padding:8px 12px;border:1px solid #cbd6c2;border-radius:7px;background:#f7f9f3;color:#31583d;font:700 10px Manrope,sans-serif;cursor:pointer}
+.readiness-actions button:hover{background:#edf2e6}
+.readiness-disclaimer{max-width:900px;margin:13px 0 0;color:#7b806f;font-size:10px;line-height:1.7}
+@media(max-width:680px){.readiness-heading{align-items:flex-start;flex-direction:column;gap:9px}.readiness-card{border-radius:11px}.readiness-checklist label{gap:10px;padding:13px 0}.readiness-checklist strong{font-size:12px}.readiness-checklist small{font-size:10px}.readiness-actions{align-items:stretch;flex-direction:column}.readiness-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.readiness-section *{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body class="platform-page partner-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -191,7 +219,30 @@
       </div>
     </section>
 
-    <section class="platform-next">
+    
+<section class="readiness-section" id="partner-readiness" aria-labelledby="partner-readiness-title">
+  <div class="container">
+    <div class="readiness-heading">
+      <div><p class="eyebrow">ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</p><h2 id="partner-readiness-title">Готовность к <em>сотрудничеству.</em></h2></div>
+      <p>Проверьте, достаточно ли исходной информации для предметного разговора. Отметки не сохраняются и не передаются фонду.</p>
+    </div>
+    <div class="readiness-card" data-readiness="partner">
+      <div class="readiness-progress-head"><strong>Подготовка партнёра</strong><span data-progress-label>0 из 5 пунктов</span></div>
+      <progress max="5" value="0" aria-label="Прогресс подготовки к сотрудничеству" data-progress-bar></progress>
+      <ul class="readiness-checklist">
+        <li><label><input type="checkbox" data-progress-check><span><strong>Подготовить профиль организации</strong><small>Наименование, организационно-правовая форма, регион деятельности и официальные публичные сведения.</small></span></label></li>
+        <li><label><input type="checkbox" data-progress-check><span><strong>Определить представителя</strong><small>Убедитесь, что участник переговоров уполномочен представлять организацию. Персональные данные в чек-лист не вводятся.</small></span></label></li>
+        <li><label><input type="checkbox" data-progress-check><span><strong>Описать инициативу и результат</strong><small>Сформулируйте проблему, целевую группу, географию и ожидаемый общественно полезный результат.</small></span></label></li>
+        <li><label><input type="checkbox" data-progress-check><span><strong>Определить вклад и потребности</strong><small>Укажите на уровне концепции ресурсы, требуемую поддержку, роли сторон и возможные ограничения.</small></span></label></li>
+        <li><label><input type="checkbox" data-progress-check><span><strong>Проверить материалы для передачи</strong><small>Убедитесь, что материалы разрешено раскрывать. Не загружайте документы и закрытые сведения в этот макет.</small></span></label></li>
+      </ul>
+      <div class="readiness-actions"><p data-progress-status role="status" aria-live="polite">Отметьте готовые пункты. Это предварительная памятка, а не заявка на аккредитацию.</p><button type="button" data-progress-reset>Сбросить отметки</button></div>
+    </div>
+    <p class="readiness-disclaimer">Заполнение чек-листа не подтверждает статус партнёра, не создаёт обязательств и не предоставляет доступ к материалам фонда.</p>
+  </div>
+</section>
+
+<section class="platform-next">
       <div class="container platform-next-inner">
         <div><p class="eyebrow">СЛЕДУЮЩИЙ ЭТАП</p><h2>Безопасность — часть <em>архитектуры.</em></h2><p>До разработки рабочей версии нужно утвердить правила допуска партнёров, матрицу ролей, состав документов, порядок согласования и журналирование действий. Сейчас эта страница — только визуальная концепция.</p></div>
         <a class="button button-light" href="platform.html">К карте платформы <span aria-hidden="true">↗</span></a>
@@ -269,5 +320,33 @@
 })();
 </script>
 
+
+<script>
+(() => {
+  document.querySelectorAll('[data-readiness]').forEach(card => {
+    const checks = [...card.querySelectorAll('[data-progress-check]')];
+    const label = card.querySelector('[data-progress-label]');
+    const bar = card.querySelector('[data-progress-bar]');
+    const status = card.querySelector('[data-progress-status]');
+    const reset = card.querySelector('[data-progress-reset]');
+    const update = () => {
+      const completed = checks.filter(input => input.checked).length;
+      const total = checks.length;
+      if (label) label.textContent = completed + ' из ' + total + ' пунктов';
+      if (bar) bar.value = completed;
+      if (status) status.textContent = completed === total
+        ? 'Все пункты отмечены. Сохраните эту памятку для себя; она не отправлена фонду.'
+        : 'Выполнено ' + completed + ' из ' + total + '. Отметки действуют только до закрытия или обновления вкладки.';
+    };
+    checks.forEach(input => input.addEventListener('change', update));
+    if (reset) reset.addEventListener('click', () => {
+      checks.forEach(input => { input.checked = false; });
+      update();
+      checks[0]?.focus();
+    });
+    update();
+  });
+})();
+</script>
 </body>
 </html>
