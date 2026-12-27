@@ -53,6 +53,7 @@ body.workspace{background:var(--app-bg);min-height:100vh;font-size:14px}
 .contour-option:focus-visible{outline:3px solid #b96b49;outline-offset:3px}
 .contour-context{margin:13px 0 0;color:#45634b;font-size:10px;line-height:1.7}
 .contour-legal-note{margin:6px 0 0;color:#8a8e83;font-size:9px;line-height:1.7}
+.contour-action{margin:12px 0 0}.contour-action a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid #55764f;border-radius:4px;background:#edf2e6;color:#31583d;font-size:10px;font-weight:800;text-decoration:none}.contour-action a:hover{background:#dfe9c9}.contour-action a:focus-visible{outline:3px solid #6b8c54;outline-offset:3px}
 .metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .metric-card{padding:19px;background:var(--app-panel);border:1px solid var(--app-line);border-radius:5px}
 .metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--app-muted);font-size:10px}
@@ -732,7 +733,8 @@ body.workspace .page-view h3,body.workspace .workspace-notice strong{
     <button type="button" class="contour-option" data-contour="assets" aria-pressed="false"><span>02</span><strong>Центр оценки активов</strong><small>Методики, материалы и оценочные задачи</small></button>
     <button type="button" class="contour-option" data-contour="analytics" aria-pressed="false"><span>03</span><strong>Аналитический центр</strong><small>Исследования, знания и аналитические материалы</small></button>
   </div>
-  <p class="contour-context" id="contour-context" aria-live="polite">Выбран контур фонда «УСЕРДИЕ». Общие демо-задачи ниже пока не распределены по контурам.</p>
+  <p class="contour-context" id="contour-context" aria-live="polite">Выбран контур фонда «УСЕРДИЕ». Программы и обращения доступны в демонстрационных разделах; общие задачи пока не распределены по контурам.</p>
+  <p class="contour-action"><a id="contour-open-link" href="aid-directions.html">Открыть направления фонда ↗</a></p>
   <p class="contour-legal-note">Названия показывают целевую организационную модель и не подтверждают самостоятельный юридический статус двух центров. Выбор действует только в этой вкладке.</p>
 </div>
 <section class="ux-insights" aria-label="Аналитика и контроль сроков">
@@ -1378,13 +1380,24 @@ document.getElementById("team-task-form").addEventListener("submit",event=>{even
 document.getElementById("task-search").addEventListener("input",renderTasks);document.getElementById("task-filter").addEventListener("change",renderTasks);document.getElementById("task-contour-filter").addEventListener("change",renderTasks);
 
 const contourMessages={
-  fund:'Выбран контур фонда «УСЕРДИЕ». Общие демо-задачи ниже пока не распределены по контурам.',
-  assets:'Выбран контур Центра оценки активов. Карточки оценки и методики пока не подключены; общий список задач остаётся демонстрационным.',
-  analytics:'Выбран контур Аналитического центра. Реестр исследований и интеллектуальных ресурсов ещё не подключён; общий список задач остаётся демонстрационным.'
+  fund:'Выбран контур фонда «УСЕРДИЕ». Программы и обращения доступны в демонстрационных разделах; общие задачи пока не распределены по контурам.',
+  assets:'Выбран контур Центра оценки активов. Реестр активов и маршрут экспертной проверки доступны в локальном демо; права и оценочные значения требуют документального подтверждения.',
+  analytics:'Выбран контур Аналитического центра. Панель показателей и банк интеллектуальных ресурсов доступны как демо-разделы; владельцы KPI, источники и SLA требуют утверждения.'
 };
+const contourDestinations={
+  fund:{href:'aid-directions.html',label:'Открыть направления фонда'},
+  assets:{href:'assets-and-intellectual-capital.html',label:'Открыть Центр оценки активов'},
+  analytics:{href:'analytics-center.html',label:'Открыть Аналитический центр'}
+};
+const contourOpenLink=document.getElementById('contour-open-link');
 document.querySelectorAll('[data-contour]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=button.dataset.contour;
   document.querySelectorAll('[data-contour]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-  document.getElementById('contour-context').textContent=contourMessages[button.dataset.contour];
+  document.getElementById('contour-context').textContent=contourMessages[selected];
+  if(contourOpenLink&&contourDestinations[selected]){
+    contourOpenLink.href=contourDestinations[selected].href;
+    contourOpenLink.textContent=contourDestinations[selected].label+' ↗';
+  }
 }));
 
 const objectTypes={program:"Программа / проект",case:"Обращение / дело",task:"Задача",asset:"Актив",knowledge:"Интеллектуальный ресурс",document:"Документ",partner:"Партнёр",analysis:"Аналитический вывод"};
