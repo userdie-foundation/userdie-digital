@@ -399,7 +399,7 @@ body.applicant-page{background:#f7f8f3}
       if (label) label.textContent = completed + ' из ' + total + ' пунктов';
       if (bar) bar.value = completed;
       if (status) status.textContent = completed === total
-        ? 'Все пункты отмечены. Сохраните эту памятку для себя; она не отправлена фонду.'
+        ? 'Все пункты отмечены. Это локальная памятка; ничего не отправлено фонду.'
         : 'Выполнено ' + completed + ' из ' + total + '. Отметки действуют только до закрытия или обновления вкладки.';
     };
     checks.forEach(input => input.addEventListener('change', update));
