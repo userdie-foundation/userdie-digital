@@ -36,7 +36,7 @@ export function validateValuationInput(input) {
   const knownLimitations = safeText(input.knownLimitations, 1500);
   if (!assetId || !title || !ALLOWED_ASSET_CLASSES.has(assetClass) ||
       !/^[A-Z]{3}$/.test(currency) || !description || !evidenceSummary ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(valuationDate)) return null;
+      !isValidIsoDate(valuationDate)) return null;
   return { assetId, assetClass, title, currency, valuationDate, description, evidenceSummary, knownLimitations };
 }
 
