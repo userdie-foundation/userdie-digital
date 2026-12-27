@@ -14,6 +14,11 @@ const complete = {
 };
 
 describe("asset register valuation evidence gate", () => {
+  it("requires confirmation before deleting a local asset record", () => {
+    const markup = readFileSync(new URL("../website/prototype/asset-register.html", import.meta.url), "utf8");
+    expect(markup).toContain('if(!item||!confirm("Удалить локальную запись из этого браузера? Это действие нельзя отменить."))return;');
+  });
+
   it("passes the selected currency from the form into the validation gate", () => {
     const markup = readFileSync(new URL("../website/prototype/asset-register.html", import.meta.url), "utf8");
     expect(markup).toContain('currency:String(d.get("currency")||"")');
