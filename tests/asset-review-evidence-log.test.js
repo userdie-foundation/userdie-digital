@@ -32,6 +32,6 @@ describe("asset review evidence and decision log", () => {
   it("keeps the append-only demonstration boundary and prohibits confidential uploads", () => {
     expect(markup).toContain("Записи журнала добавляются последовательно и не редактируются в этом прототипе.");
     expect(markup).toContain("Не прикрепляйте файлы и не вносите персональные или конфиденциальные сведения.");
-    expect(markup).toContain("Демонстрационная локальная модель");
+    expect(markup).toContain("Локальная демонстрационная модель");
   });
 });
