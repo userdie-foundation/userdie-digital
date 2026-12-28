@@ -99,6 +99,7 @@
 
 <script type="module">
 import { validateAssetValuationEntry, getAssetValuationDisplay, getAssetValuationExportFields } from "./asset-register-validation.js";
+import { quoteCsvCell } from "./csv-export-safety.js";
 (()=>{
  const key="userdie.asset-register.local.v1",form=document.getElementById("awb-form"),rows=document.getElementById("awb-rows"),search=document.getElementById("awb-search");
  if(!form||!rows||!search)return;
@@ -146,7 +147,7 @@ import { validateAssetValuationEntry, getAssetValuationDisplay, getAssetValuatio
   }
   const btn=e.target.closest("[data-remove]");if(!btn)return;const id=btn.getAttribute("data-remove"),item=items.find(x=>x.id===id);if(!item||!confirm("Удалить локальную запись из этого браузера? Это действие нельзя отменить."))return;if(persist(items.filter(x=>x.id!==id)))render();});
  byId("awb-clear").addEventListener("click",()=>{if(!items.length)return;if(!confirm("Удалить все локальные записи этого браузера?"))return;if(persist([]))render();});
- byId("awb-export").addEventListener("click",()=>{if(!items.length){alert("Нет локальных записей для экспорта.");return;}const cols=["id","name","type","basis","owner","rightsBasis","encumbrances","valuationMethod","valuationSource","valuationDate","expert","value","unverifiedLegacyValue","valuationValidation","currency","status","date","createdAt"],quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv="\uFEFF"+[cols.join(";"),...items.map(x=>{const exportFields=getAssetValuationExportFields({...x,asOfDate:x.date});const exported={...x,...exportFields};return cols.map(k=>quote(exported[k])).join(";")})].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-asset-register-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
+ byId("awb-export").addEventListener("click",()=>{if(!items.length){alert("Нет локальных записей для экспорта.");return;}const cols=["id","name","type","basis","owner","rightsBasis","encumbrances","valuationMethod","valuationSource","valuationDate","expert","value","unverifiedLegacyValue","valuationValidation","currency","status","date","createdAt"],quoteCsvCell,csv="\uFEFF"+[cols.join(";"),...items.map(x=>{const exportFields=getAssetValuationExportFields({...x,asOfDate:x.date});const exported={...x,...exportFields};return cols.map(k=>quote(exported[k])).join(";")})].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-asset-register-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
  render();
 })();
 </script>
