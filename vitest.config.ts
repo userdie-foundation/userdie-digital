@@ -6,6 +6,7 @@ export default defineConfig({
     environment: "node",
     include: [
       "src/**/*.test.ts",
+      "tests/asset-review-*.test.js",
     ],
   },
 });
