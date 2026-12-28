@@ -26,6 +26,6 @@ describe("spreadsheet-safe CSV export", () => {
 
   it("uses the shared safe-cell encoder for asset register export", () => {
     expect(registerMarkup).toContain('import { quoteCsvCell } from "./csv-export-safety.js";');
-    expect(registerMarkup).toContain("quoteCsvCell(exported[k])");
+    expect(registerMarkup).toContain("quote=quoteCsvCell");
   });
 });
