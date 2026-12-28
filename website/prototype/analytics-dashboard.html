@@ -277,7 +277,7 @@ $("ad-print").addEventListener("click",()=>window.print());$("ad-status").addEve
     const parsed=JSON.parse(localStorage.getItem(key)||"[]");
     if(Array.isArray(parsed)) records=parsed.filter(item=>item&&typeof item.id==="string"&&Array.isArray(item.done));
   } catch (_) { records=[]; }
-  const completed = item => item.done.slice(0,requiredChecks).filter(Boolean).length;
+  const completed = item => Array.from({length:requiredChecks},(_,index)=>item.done[index]===true).filter(Boolean).length;
   const active=records.filter(item=>completed(item)<requiredChecks).length;
   set("total",records.length); set("active",active);
   set("complete",records.length-active);

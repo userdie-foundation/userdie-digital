@@ -57,7 +57,8 @@
   "Зафиксированы ответственный и результат согласования"
  ];
  const $=id=>document.getElementById(id),safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- let records=[];try{const data=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(data))records=data.filter(x=>x&&typeof x.id==="string"&&Array.isArray(x.done));}catch(_){records=[]}
+ const normalizeRecord=record=>({...record,done:checks.map((_,index)=>record.done[index]===true),events:(Array.isArray(record.events)?record.events:[]).filter(entry=>entry&&typeof entry==="object"&&typeof entry.id==="string"&&typeof entry.type==="string"&&typeof entry.reference==="string"&&typeof entry.decision==="string"&&typeof entry.role==="string"&&typeof entry.note==="string"&&typeof entry.createdAt==="string")});
+ let records=[];try{const data=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(data))records=data.filter(x=>x&&typeof x.id==="string"&&Array.isArray(x.done)).map(normalizeRecord);}catch(_){records=[]}
  const save=next=>{try{localStorage.setItem(storageKey,JSON.stringify(next));records=next;return true}catch(_){alert("Браузер не позволил сохранить данные. Изменения не применены.");return false}};
  const progress=x=>x.done.filter(Boolean).length;
  const eventTypes=["Ссылка на доказательство","Проверка источника","Результат сверки","Решение по проверке","Изменение статуса"];
