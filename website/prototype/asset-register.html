@@ -18,6 +18,84 @@
 /* Local-only asset register workbench: no server sync or sensitive document upload. */
 .awb{margin:28px 0 34px;padding:22px;border:1px solid #d9dfd3;border-radius:14px;background:#fbfaf6}.awb-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}.awb-head h2{margin:5px 0 8px;color:#203b2e}.awb-head p{max-width:720px;color:#657168;font-size:.88rem;line-height:1.65}.awb-local{display:inline-flex;padding:6px 9px;border-radius:99px;background:#edf0e7;color:#52634f;font-size:.7rem;font-weight:800}.awb-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.awb-field{display:grid;gap:6px}.awb-field label{font-size:.76rem;font-weight:750;color:#405344}.awb-field input,.awb-field select{width:100%;min-height:43px;padding:9px 11px;border:1px solid #d4dacf;border-radius:7px;background:#fff;color:#20372b;font:inherit;font-size:.85rem}.awb-field input:focus,.awb-field select:focus,.awb-toolbar input:focus{outline:3px solid #c9d8b6;outline-offset:1px}.awb-wide{grid-column:span 2}.awb-actions,.awb-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.awb-btn{min-height:42px;padding:10px 14px;border:1px solid #214734;border-radius:6px;background:#214734;color:#fff;font-weight:750;font-size:.82rem;cursor:pointer}.awb-btn.alt{background:#fff;color:#214734}.awb-btn:focus-visible,.awb-remove:focus-visible{outline:3px solid #c9d8b6;outline-offset:2px}.awb-toolbar{justify-content:space-between;margin:20px 0 10px}.awb-toolbar input{min-height:40px;min-width:min(100%,260px);padding:8px 11px;border:1px solid #d4dacf;border-radius:6px;background:#fff;font:inherit;font-size:.85rem}.awb-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.awb-count{padding:12px;background:#eef0e8;border-radius:8px}.awb-count strong{display:block;font:800 1.35rem Manrope,Arial,sans-serif;color:#214734}.awb-count span{font-size:.72rem;color:#657168}.awb-table-wrap{overflow:auto;border:1px solid #e0e3da;border-radius:9px;background:#fff}.awb-table{width:100%;min-width:760px;border-collapse:collapse}.awb-table th,.awb-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #e7e9e1;font-size:.78rem;line-height:1.5}.awb-table th{background:#f0f1e9;color:#637067;font-size:.67rem;letter-spacing:.05em;text-transform:uppercase}.awb-state{display:inline-block;padding:4px 7px;border-radius:99px;background:#edf0e7;color:#52634f;font-size:.68rem;font-weight:750}.awb-state.review{background:#f5efdf;color:#856b3d}.awb-state.missing{background:#f5e9e5;color:#914d39}.awb-remove{border:0;background:transparent;color:#8c4d3e;text-decoration:underline;cursor:pointer;font:inherit;font-size:.75rem}.awb-empty{padding:18px;color:#657168;font-size:.84rem}.awb-note{margin-top:14px;padding:12px 14px;background:#f3f0e7;border-left:3px solid #b99a53;color:#5e6258;font-size:.78rem;line-height:1.65}
 @media(max-width:760px){.awb{padding:16px}.awb-form{grid-template-columns:1fr}.awb-wide{grid-column:auto}.awb-counts{grid-template-columns:1fr 1fr}.awb-head{display:block}}
+
+/* Mobile-first register presentation: turn wide data rows into readable asset cards. */
+@media(max-width:760px){
+  .registry-wrap{padding:24px 0 42px}
+  .registry-alert{padding:14px 15px;font-size:.9rem}
+  .registry-alert .button{display:flex;width:100%;margin-top:12px}
+  .registry-table-wrap,.awb-table-wrap{
+    width:100%;max-width:100%;overflow:visible!important;
+    border:0;background:transparent;
+  }
+  .registry-table,.awb-table{
+    display:block!important;width:100%!important;min-width:0!important;
+    border:0!important;background:transparent!important;
+  }
+  .registry-table thead,.awb-table thead{
+    position:absolute!important;width:1px!important;height:1px!important;
+    padding:0!important;margin:-1px!important;overflow:hidden!important;
+    clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+  }
+  .registry-table tbody,.awb-table tbody{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;width:100%!important;
+  }
+  .registry-table tbody tr,.awb-table tbody tr{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    min-width:0!important;overflow:hidden;
+    border:1px solid #dce5dd!important;border-radius:12px!important;
+    background:#fff!important;box-shadow:0 5px 16px rgba(23,63,50,.045);
+  }
+  .registry-table td,.awb-table td{
+    display:grid!important;grid-template-columns:minmax(96px,34%) minmax(0,1fr)!important;
+    align-items:start;gap:10px!important;
+    min-width:0!important;padding:10px 13px!important;
+    border-bottom:1px solid #edf0e9!important;
+    font-size:.88rem!important;line-height:1.5!important;
+    overflow-wrap:anywhere;
+  }
+  .registry-table td:last-child,.awb-table td:last-child{border-bottom:0!important}
+  .registry-table td:before,.awb-table td:before{
+    color:#71806e;font-size:.67rem;font-weight:800;
+    letter-spacing:.045em;text-transform:uppercase;line-height:1.45;
+  }
+  .registry-table td:nth-child(1):before{content:"ID"}
+  .registry-table td:nth-child(2):before{content:"Класс"}
+  .registry-table td:nth-child(3):before{content:"Объект"}
+  .registry-table td:nth-child(4):before{content:"Право"}
+  .registry-table td:nth-child(5):before{content:"Оценка"}
+  .registry-table td:nth-child(6):before{content:"Подтверждение"}
+  .awb-table td:nth-child(1):before{content:"Объект"}
+  .awb-table td:nth-child(2):before{content:"Класс"}
+  .awb-table td:nth-child(3):before{content:"Правообладатель"}
+  .awb-table td:nth-child(4):before{content:"Основание права"}
+  .awb-table td:nth-child(5):before{content:"Обременения"}
+  .awb-table td:nth-child(6):before{content:"Метод оценки"}
+  .awb-table td:nth-child(7):before{content:"Источник оценки"}
+  .awb-table td:nth-child(8):before{content:"Сумма"}
+  .awb-table td:nth-child(9):before{content:"Статус"}
+  .awb-table td:nth-child(10):before{content:"Дата оценки"}
+  .awb-table td:nth-child(11):before{content:"Ответственный"}
+  .awb-table td:nth-child(12):before{content:"Действия"}
+  .awb-empty{display:block!important}
+  .awb{padding:14px!important}
+  .awb-form{gap:10px!important}
+  .awb-toolbar{align-items:stretch!important;flex-direction:column!important}
+  .awb-toolbar input{width:100%!important;min-width:0!important}
+  .awb-counts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .awb-count:last-child{grid-column:1/-1}
+  .awb-actions{display:grid!important;grid-template-columns:1fr!important}
+  .awb-btn{width:100%;min-height:46px}
+}
+@media(max-width:380px){
+  .registry-table td,.awb-table td{
+    grid-template-columns:88px minmax(0,1fr)!important;
+    gap:8px!important;padding:9px 10px!important;font-size:.82rem!important;
+  }
+  .registry-table td:before,.awb-table td:before{font-size:.62rem}
+}
+
 </style>
 <style>.brand-emblem{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px}.brand-emblem img{display:block;width:100%;height:100%;object-fit:contain}</style>
 <link rel="stylesheet" href="mobile-a11y.css">
