@@ -141,6 +141,7 @@ body.analytics-center-page{background:var(--ac-paper)}
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){closeMenu();button.focus();}});
   mobile.addEventListener('change',syncLayout);syncLayout();
   document.addEventListener('pointerdown',event=>{if(mobile.matches&&button.getAttribute('aria-expanded')==='true'&&event.target instanceof Node&&!header.contains(event.target))closeMenu();});
+  document.addEventListener('focusin',event=>{if(mobile.matches&&button.getAttribute('aria-expanded')==='true'&&event.target instanceof Node&&!header.contains(event.target))closeMenu();});
 })();
 </script>
 
