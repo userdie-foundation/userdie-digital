@@ -8,8 +8,8 @@ describe("CSV spreadsheet formula neutralization", () => {
   );
 
   it("neutralizes formulas preceded by whitespace or control characters", () => {
-    expect(quoteCsvCell("\\t=1+1")).toBe("\\"'\\t=1+1\\"");
-    expect(quoteCsvCell("  @SUM(A1)")).toBe("\\"'  @SUM(A1)\\"");
+    expect(quoteCsvCell("\\t=1+1")).toBe(`"'\\t=1+1"`);
+    expect(quoteCsvCell("  @SUM(A1)")).toBe(`"'  @SUM(A1)"`);
   });
 
   it("escapes embedded quotes without changing ordinary text", () => {
