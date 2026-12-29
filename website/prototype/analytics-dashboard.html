@@ -142,6 +142,26 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 @media(max-width:560px){.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-visual-panel{padding:15px}.ad-chart{min-height:190px}.ad-visual-head{gap:8px}.ad-visual-head h2{font-size:14px}}
 @media print{.ad-visual-grid{grid-template-columns:1.4fr .8fr;gap:8px}.ad-visual-panel{padding:10px;box-shadow:none}.ad-chart{min-height:0}.ad-chart-legend{font-size:7pt}}
 
+
+/* Analytics readiness: show blockers instead of manufacturing comparisons. */
+.ad-readiness{margin:18px 0;padding:21px;background:linear-gradient(145deg,#fffefa,#f4f5ee);border:1px solid #dce1d6;border-radius:7px}
+.ad-readiness-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:15px}
+.ad-readiness h2{margin:0;color:#20372b;font:750 16px Manrope,sans-serif}
+.ad-readiness-head p{margin:6px 0 0;color:#6d796e;font-size:10px;line-height:1.7;max-width:760px}
+.ad-readiness-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}
+.ad-readiness-card{padding:14px;border:1px solid #e3e6dc;border-radius:5px;background:#fff}
+.ad-readiness-card strong{display:block;margin-bottom:8px;color:#294a35;font:750 12px Manrope,sans-serif}
+.ad-readiness-state{display:inline-flex;padding:5px 7px;border:1px solid #e3d8bc;background:#f7f2e7;color:#806b43;border-radius:3px;font-size:8px;font-weight:800;letter-spacing:.45px}
+.ad-readiness-card p{margin:9px 0 0;color:#68756a;font-size:9px;line-height:1.65}
+.ad-readiness-table-wrap{overflow-x:auto}
+.ad-readiness-table{width:100%;min-width:650px;border-collapse:collapse}
+.ad-readiness-table th,.ad-readiness-table td{padding:10px 9px;border-bottom:1px solid #e7e9e1;text-align:left;vertical-align:top;font-size:9px;line-height:1.6}
+.ad-readiness-table th{background:#f0f2ea;color:#748174;font-size:8px;letter-spacing:.55px;text-transform:uppercase}
+.ad-readiness-foot{margin:13px 0 0;padding:12px 14px;border-left:3px solid #b99a59;background:#f7f3e8;color:#5f6b60;font-size:9px;line-height:1.7}
+.ad-readiness a{color:#426449;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.ad-readiness-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ad-readiness{padding:15px}.ad-readiness-grid{grid-template-columns:1fr}.ad-readiness-head{display:block}}
+@media print{.ad-readiness{break-inside:avoid;box-shadow:none}.ad-readiness-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="premium-cabinet-refinement.css">
 <link rel="stylesheet" href="mobile-a11y.css">
@@ -190,6 +210,29 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <div class="ad-method"><strong>Методика и ограничения.</strong> Единица учёта — одна строка реестра. Открытое дело — запись, статус которой не равен «Закрыто» и «Решение принято». Высокий приоритет учитывается по явной отметке в реестре. Нагрузка — количество активных дел по роли на дату среза, а не оценка трудозатрат. Индикатор истёкшей контрольной даты в этой демонстрационной версии рассчитывается календарно на фиксированную дату 31.10.2026: у открытой записи дата указана раньше даты среза. Это не подтверждает нарушение SLA и не учитывает допустимые приостановки. Показатели не меняются от даты на устройстве. Это не расчёт SLA: рабочие дни, переносы сроков и официальные регламенты не подключены. До интеграции показатели не использовать для кадровых или финансовых решений.</div>
 </div>
 </div>
+
+
+<section class="ad-readiness" id="ad-comparison-readiness" aria-labelledby="ad-readiness-title">
+  <div class="ad-readiness-head"><div><h2 id="ad-readiness-title">Сравнение периодов и результаты программ</h2><p>Контроль готовности к управленческому сравнению. Панель сейчас содержит один фиксированный демонстрационный срез; межпериодные изменения и социальный эффект не рассчитываются без сопоставимых подтверждённых источников.</p></div><span class="ad-demo">КОНТРОЛЬ ГОТОВНОСТИ</span></div>
+  <div class="ad-readiness-grid" aria-label="Статус готовности аналитических показателей">
+    <article class="ad-readiness-card"><strong>Сравнение периодов</strong><span class="ad-readiness-state">НЕТ БАЗЫ СРАВНЕНИЯ</span><p>Для сравнения необходимы минимум два сопоставимых периода и единые правила включения записей.</p></article>
+    <article class="ad-readiness-card"><strong>Соблюдение SLA</strong><span class="ad-readiness-state">НЕ РАССЧИТЫВАЕТСЯ</span><p>Не подключены утверждённый рабочий календарь, история приостановок и подтверждённые события закрытия.</p></article>
+    <article class="ad-readiness-card"><strong>Результаты программ</strong><span class="ad-readiness-state">НЕТ ПОДТВЕРЖДЁННОЙ БАЗЫ</span><p>Не представлены утверждённые baseline, цели, outcome-метрики и подтверждающие документы.</p></article>
+    <article class="ad-readiness-card"><strong>Источники фонда</strong><span class="ad-readiness-state">ИНТЕГРАЦИЯ НЕ ПОДКЛЮЧЕНА</span><p>Текущие графики работают на синтетическом наборе в браузере; API и производственные реестры не подключены.</p></article>
+  </div>
+  <div class="ad-readiness-table-wrap" role="region" aria-label="Условия допуска аналитических показателей. Для просмотра всех столбцов используйте горизонтальную прокрутку." tabindex="0">
+    <table class="ad-readiness-table"><caption class="ad-sr-only">Требования к допуску сравнительной и программной аналитики</caption>
+      <thead><tr><th scope="col">Показатель</th><th scope="col">Что требуется</th><th scope="col">Текущий статус</th><th scope="col">Условие допуска</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Динамика обращений</strong></td><td>Два периода, уникальные case_id, даты регистрации, правила исключения дублей.</td><td>Один синтетический срез.</td><td>Сверка с реестром и фиксация версии методики.</td></tr>
+        <tr><td><strong>Изменение активного портфеля</strong></td><td>Срезы на одинаковые даты и журнал переходов статусов.</td><td>История статусов отсутствует.</td><td>Подтверждённые события открытия, закрытия и повторного открытия.</td></tr>
+        <tr><td><strong>Соблюдение SLA</strong></td><td>Утверждённый SLA, календарь, due_at, события закрытия и приостановок.</td><td>Не рассчитывается.</td><td>Проверка контрольным набором с ожидаемыми результатами.</td></tr>
+        <tr><td><strong>Результаты программ</strong></td><td>Паспорт программы, baseline, целевые значения, outcome и доказательства.</td><td>Подтверждённые данные не подключены.</td><td>Утверждение владельцем программы и независимая проверка выборки.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ad-readiness-foot"><strong>Правило публикации:</strong> пока условия не выполнены, вместо процента роста, рейтинга или «эффективности» показывается статус готовности и недостающие основания. Это предотвращает подмену социального результата числом обращений. <a href="analytics-data-contract.html#kpi">Методика KPI и требования к источникам ↗</a></p>
+</section>
 
 <section class="ad-asset-bridge" id="ad-asset-review-bridge" aria-labelledby="ad-asset-review-title">
   <div class="ad-asset-bridge-head"><div><h2 id="ad-asset-review-title">Центр оценки активов · контроль проверок</h2><p>Сводка по карточкам проверки из локального прототипа. Отображаются только записи, сохранённые в этом браузере на этом устройстве.</p></div><span class="ad-demo">ЛОКАЛЬНЫЕ ДАННЫЕ</span></div>
