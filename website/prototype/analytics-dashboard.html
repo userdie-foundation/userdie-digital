@@ -119,6 +119,28 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 .ad-asset-bridge-actions a:first-child{background:#214734;color:#fff}
 @media(max-width:760px){.ad-asset-bridge-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-asset-bridge{padding:16px}}
 
+
+/* Executive analytics visual layer */
+.ad-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ad-visual-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px;margin:0 0 17px}
+.ad-visual-panel{min-width:0;padding:20px;background:linear-gradient(145deg,#fffefa 0%,#f6f7f0 100%);border:1px solid #dce1d6;border-radius:7px;box-shadow:0 10px 28px rgba(31,57,41,.045)}
+.ad-visual-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.ad-visual-head h2{margin:0;font:750 15px Manrope,sans-serif;color:#20372b}
+.ad-visual-head p{margin:5px 0 0;color:#6d796e;font-size:10px;line-height:1.6}
+.ad-visual-label{padding:6px 8px;border:1px solid #e3d9c2;border-radius:3px;background:#f7f2e7;color:#806b43;font-size:8px;font-weight:800;letter-spacing:.6px;white-space:nowrap}
+.ad-chart{width:100%;min-height:220px}
+.ad-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ad-chart-empty{display:grid;place-items:center;min-height:220px;padding:20px;border:1px dashed #cbd2c6;border-radius:5px;color:#6d796e;font-size:11px;text-align:center}
+.ad-chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;color:#657365;font-size:10px}
+.ad-chart-legend-item{display:inline-flex;align-items:center;gap:7px}
+.ad-chart-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.ad-chart-metric{margin-top:8px;color:#718071;font-size:9px;line-height:1.6}
+.ad-visual-kpi{background:linear-gradient(145deg,#fffefa,#f2f4eb);border-color:#d8dfd2}
+.ad-visual-kpi strong{color:#315b42}
+@media(max-width:1100px){.ad-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ad-visual-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-visual-panel{padding:15px}.ad-chart{min-height:190px}.ad-visual-head{gap:8px}.ad-visual-head h2{font-size:14px}}
+@media print{.ad-visual-grid{grid-template-columns:1.4fr .8fr;gap:8px}.ad-visual-panel{padding:10px;box-shadow:none}.ad-chart{min-height:0}.ad-chart-legend{font-size:7pt}}
+
 </style>
 <link rel="stylesheet" href="premium-cabinet-refinement.css">
 <link rel="stylesheet" href="mobile-a11y.css">
@@ -146,6 +168,11 @@ body.analytics-page{background:var(--ad-bg);min-height:100vh;font-size:14px}
 <article class="ad-card"><span>Высокий приоритет</span><strong id="kpi-high">3</strong><small>Требуют повышенного внимания</small></article>
 <article class="ad-card"><span>Завершённые дела</span><strong id="kpi-closed">2</strong><small>Закрыто / решение принято</small></article>
 <article class="ad-card"><span>Даты раньше среза</span><strong id="kpi-before-snapshot">0</strong><small>Календарное сравнение · не показатель просрочки SLA</small></article>
+<article class="ad-card ad-visual-kpi"><span>Доля завершённых</span><strong id="kpi-closure-rate">25%</strong><small>Доля закрытых записей в текущей выборке</small></article>
+</section>
+<section class="ad-visual-grid" aria-label="Графическая аналитика по текущей выборке">
+  <article class="ad-visual-panel"><div class="ad-visual-head"><div><h2>Динамика поступления</h2><p>Недельный тренд по датам регистрации обращений</p></div><span class="ad-visual-label">ТРЕНД</span></div><div class="ad-chart" id="ad-trend-chart" role="img" aria-label="График поступления демонстрационных обращений по неделям"></div><div class="ad-chart-metric" id="ad-trend-note">Данные рассчитываются по выбранным фильтрам.</div></article>
+  <article class="ad-visual-panel"><div class="ad-visual-head"><div><h2>Структура портфеля</h2><p>Открытые и завершённые записи</p></div><span class="ad-visual-label">СОСТАВ</span></div><div class="ad-chart" id="ad-status-donut" role="img" aria-label="Кольцевая диаграмма статусов обращений"></div><div class="ad-chart-legend" id="ad-status-legend"></div></article>
 </section>
 <div class="ad-grid">
 <div>
@@ -204,9 +231,45 @@ const safe=(value)=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;
 function filtered(){return cases.filter(c=>($("ad-status").value==="all"||($("ad-status").value==="open"?!c.closed:c.closed))&&($("ad-priority").value==="all"||c.priority===$("ad-priority").value));}
 function barRows(target,entries,total){const root=$(target);root.replaceChildren();if(!entries.length){root.innerHTML='<div class="ad-empty">Нет записей по выбранным фильтрам.</div>';return;}entries.forEach(([label,value],i)=>{const row=document.createElement("div");row.className="ad-bar-row";const name=document.createElement("span");name.textContent=label;const track=document.createElement("div");track.className="ad-track";const fill=document.createElement("div");fill.className="ad-fill"+(i%3===1?" alt":i%3===2?" gold":"");fill.style.width=(total?value/total*100:0)+"%";track.append(fill);const count=document.createElement("strong");count.textContent=value;row.append(name,track,count);root.append(row);});}
 const parseDate=value=>{const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value||"");return m?new Date(Number(m[3]),Number(m[2])-1,Number(m[1])):null;};
+
+function renderVisualCharts(list,group){
+ const trendRoot=$("ad-trend-chart"),donutRoot=$("ad-status-donut"),legendRoot=$("ad-status-legend"),trendNote=$("ad-trend-note");
+ const NS="http://www.w3.org/2000/svg";
+ const svgNode=(name,attrs={})=>{const node=document.createElementNS(NS,name);Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));return node;};
+ const empty=(root,message)=>{root.replaceChildren();const node=document.createElement("div");node.className="ad-chart-empty";node.textContent=message;root.append(node);};
+ const weekMap=new Map();
+ list.forEach(item=>{const date=parseDate(item.date);if(!date)return;const monday=new Date(date);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const key=monday.getTime();const label=monday.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"});weekMap.set(key,{label,count:(weekMap.get(key)?.count||0)+1});});
+ const weeks=[...weekMap.entries()].sort((a,b)=>a[0]-b[0]).map(entry=>entry[1]);
+ if(!weeks.length){empty(trendRoot,"Нет дат для построения графика по выбранным фильтрам.");trendNote.textContent="Добавьте корректные даты регистрации."; }
+ else{
+  const width=680,height=250,left=48,right=20,top=18,bottom=42,plotW=width-left-right,plotH=height-top-bottom,max=Math.max(1,...weeks.map(point=>point.count));
+  const x=index=>weeks.length===1?left+plotW/2:left+index*plotW/(weeks.length-1),y=value=>top+plotH-(value/max)*plotH;
+  const svg=svgNode("svg",{viewBox:"0 0 680 250","aria-hidden":"true",focusable:"false"});
+  for(let step=0;step<=4;step++){const value=max*step/4,yy=y(value);svg.append(svgNode("line",{x1:left,y1:yy,x2:width-right,y2:yy,stroke:"#e5e9df","stroke-width":"1"}));const label=svgNode("text",{x:left-12,y:yy+4,"text-anchor":"end",fill:"#849084","font-size":"10"});label.textContent=String(Math.round(value));svg.append(label);}
+  const coords=weeks.map((point,index)=>[x(index),y(point.count)]);
+  const linePath=coords.map((point,index)=>(index?"L":"M")+point[0]+" "+point[1]).join(" ");
+  const areaPath=linePath+" L "+coords[coords.length-1][0]+" "+(top+plotH)+" L "+coords[0][0]+" "+(top+plotH)+" Z";
+  const defs=svgNode("defs"),gradient=svgNode("linearGradient",{id:"ad-trend-fill",x1:"0",y1:"0",x2:"0",y2:"1"});gradient.append(svgNode("stop",{offset:"0%","stop-color":"#6f946f","stop-opacity":".28"}),svgNode("stop",{offset:"100%","stop-color":"#6f946f","stop-opacity":"0"}));defs.append(gradient);svg.append(defs);
+  svg.append(svgNode("path",{d:areaPath,fill:"url(#ad-trend-fill)"}),svgNode("path",{d:linePath,fill:"none",stroke:"#416e50","stroke-width":"3","stroke-linecap":"round","stroke-linejoin":"round"}));
+  coords.forEach((point,index)=>{const circle=svgNode("circle",{cx:point[0],cy:point[1],r:"5",fill:"#fffefa",stroke:"#416e50","stroke-width":"3"});const title=svgNode("title");title.textContent=weeks[index].label+": "+weeks[index].count+" обращ.";circle.append(title);svg.append(circle);const label=svgNode("text",{x:point[0],y:height-14,"text-anchor":"middle",fill:"#718071","font-size":"10"});label.textContent=weeks[index].label;svg.append(label);});
+  trendRoot.replaceChildren(svg);trendRoot.setAttribute("aria-label","Поступление по неделям: "+weeks.map(point=>point.label+" — "+point.count).join("; "));
+  trendNote.textContent="Всего по графику: "+weeks.reduce((sum,point)=>sum+point.count,0)+" записей · "+weeks.length+" календарных недель · демонстрационный набор.";
+ }
+ const total=list.length,open=list.filter(item=>!item.closed).length,closed=total-open;
+ donutRoot.replaceChildren();legendRoot.replaceChildren();
+ if(!total){empty(donutRoot,"Нет записей для построения структуры портфеля.");return;}
+ const svg=svgNode("svg",{viewBox:"0 0 240 220","aria-hidden":"true",focusable:"false"});
+ const circumference=2*Math.PI*68;
+ svg.append(svgNode("circle",{cx:120,cy:108,r:68,fill:"none",stroke:"#e9ece4","stroke-width":"22"}));
+ let offset=0;
+ [[open,"#416e50"],[closed,"#c5a66f"]].forEach(([value,color])=>{if(!value)return;const length=value/total*circumference;svg.append(svgNode("circle",{cx:120,cy:108,r:68,fill:"none",stroke:color,"stroke-width":"22","stroke-linecap":"butt","stroke-dasharray":length+" "+(circumference-length),"stroke-dashoffset":-offset,transform:"rotate(-90 120 108)"}));offset+=length;});
+ const center=svgNode("text",{x:120,y:103,"text-anchor":"middle",fill:"#20372b","font-size":"31","font-weight":"800"});center.textContent=String(total);const sub=svgNode("text",{x:120,y:124,"text-anchor":"middle",fill:"#718071","font-size":"10"});sub.textContent="записей";svg.append(center,sub);donutRoot.append(svg);
+ donutRoot.setAttribute("aria-label","Открытые: "+open+"; завершённые: "+closed+"; всего: "+total);
+ [[ "Открытые",open,"#416e50"],["Завершённые",closed,"#c5a66f"]].forEach(([label,value,color])=>{const item=document.createElement("span");item.className="ad-chart-legend-item";const dot=document.createElement("i");dot.className="ad-chart-dot";dot.style.background=color;const text=document.createElement("span");text.textContent=label+" · "+value;item.append(dot,text);legendRoot.append(item);});
+}
 function render(){const list=filtered(),total=list.length,open=list.filter(c=>!c.closed).length,closed=total-open,high=list.filter(c=>c.priority==="high").length;
-$("kpi-total").textContent=total;$("kpi-open").textContent=open;$("kpi-high").textContent=high;$("kpi-closed").textContent=closed;$("ad-count-label").textContent=total+" записей";
-const group=key=>{const m=new Map();list.forEach(c=>m.set(c[key],(m.get(c[key])||0)+1));return [...m.entries()].sort((a,b)=>b[1]-a[1]);};
+$("kpi-total").textContent=total;$("kpi-open").textContent=open;$("kpi-high").textContent=high;$("kpi-closed").textContent=closed;$("kpi-closure-rate").textContent=(total?Math.round(closed/total*100):0)+"%";$("ad-count-label").textContent=total+" записей";
+const group=key=>{const m=new Map();list.forEach(c=>m.set(c[key],(m.get(c[key])||0)+1));return [...m.entries()].sort((a,b)=>b[1]-a[1]);};renderVisualCharts(list,group);
 barRows("ad-program-bars",group("direction"),total);barRows("ad-status-bars",group("status"),total);const activeCases=list.filter(c=>!c.closed),activeOwners=new Map();activeCases.forEach(c=>activeOwners.set(c.owner,(activeOwners.get(c.owner)||0)+1));barRows("ad-owner-bars",[...activeOwners.entries()].sort((a,b)=>b[1]-a[1]),activeCases.length);const weekMap=new Map();list.forEach(c=>{const d=parseDate(c.date);if(!d)return;const monday=new Date(d);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const sunday=new Date(monday);sunday.setDate(sunday.getDate()+6);const key=monday.getTime();const label=monday.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"})+" – "+sunday.toLocaleDateString("ru-RU",{day:"2-digit",month:"short"});weekMap.set(key,[label,(weekMap.get(key)?.[1]||0)+1]);});barRows("ad-intake-bars",[...weekMap.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]),total);
 const body=$("ad-case-rows");body.replaceChildren();list.forEach(c=>{const tr=document.createElement("tr");tr.innerHTML="<td><strong>"+safe(c.id)+"</strong><small style='display:block;color:#899287;margin-top:3px'>"+safe(c.date)+"</small></td><td>"+safe(c.direction)+"</td><td>"+safe(c.owner)+"</td><td><span class='ad-status"+(c.closed?" closed":"")+"'>"+safe(c.status)+"</span></td><td><span class='ad-status"+(c.priority==="high"?" high":"")+"'>"+(c.priority==="high"?"Высокий":"Обычный")+"</span></td>";body.append(tr);});
 const snapshotDate=new Date(2026,9,31);const asOf=document.getElementById("ad-period");if(asOf)asOf.textContent="Период демо-выборки: 18–31 октября 2026 · контрольная дата демо-среза: 31.10.2026";const openWithDue=list.filter(c=>!c.closed&&c.due!=="—");const beforeSnapshot=openWithDue.filter(c=>{const d=parseDate(c.due);return d&&d<snapshotDate;}).length;document.getElementById("kpi-before-snapshot").textContent=beforeSnapshot;const soon=openWithDue.filter(c=>{const d=parseDate(c.due),limit=new Date(snapshotDate);limit.setDate(limit.getDate()+3);return d&&d>=snapshotDate&&d<=limit;}).length;const future=openWithDue.filter(c=>{const d=parseDate(c.due),limit=new Date(snapshotDate);limit.setDate(limit.getDate()+3);return d&&d>limit;}).length;const noDue=list.filter(c=>!c.closed&&c.due==="—").length;const deadlineRows=[["Дата раньше среза",beforeSnapshot,"before-snapshot"],["Срок в ближайшие 3 дня",soon,"soon"],["Срок позднее",future,""],["Дата не указана",noDue,""]];document.getElementById("ad-deadlines").innerHTML=deadlineRows.map(([label,value,cls])=>"<div class=\"ad-deadline-row\"><strong>"+label+"</strong><span class=\"ad-deadline-state "+cls+"\">"+value+"</span></div>").join("");const filled=list.filter(c=>c.id&&c.direction&&c.owner&&c.status&&c.priority).length,assigned=list.filter(c=>c.owner).length,withDue=list.filter(c=>!c.closed&&c.due!=="—").length,sourceCount=list.length;
