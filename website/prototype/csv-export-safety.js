@@ -5,7 +5,7 @@
 export function quoteCsvCell(value) {
   const text = String(value ?? "");
   const formulaLike = typeof value === "string"
-    && (/^[\u0000-\u0020]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text));
+    && /^[\s\u0000-\u001F]*[=+\-@]/u.test(text);
   const safeText = formulaLike ? `'${text}` : text;
   return `"${safeText.replace(/"/g, '""')}"`;
 }
