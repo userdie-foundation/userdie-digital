@@ -15,7 +15,7 @@ describe("spreadsheet-safe CSV export", () => {
 
   it("preserves ordinary text, CSV quotes and numeric values", () => {
     expect(quoteCsvCell('ordinary; text "quoted"')).toBe('"ordinary; text ""quoted"""');
-    expect(quoteCsvCell(-125)).toBe('" -125"'.replace(" ", ""));
+    expect(quoteCsvCell(-125)).toBe('"-125"');
     expect(quoteCsvCell(null)).toBe('""');
     expect(quoteCsvCell("\tordinary text")).toBe('"\tordinary text"');
   });
