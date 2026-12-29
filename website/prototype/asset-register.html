@@ -96,6 +96,34 @@
   .registry-table td:before,.awb-table td:before{font-size:.62rem}
 }
 
+
+/* Asset valuation center — live local register visual overview */
+.awb-insights{display:grid;gap:15px;margin:18px 0 20px}
+.awb-insight-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.awb-insight-kpi{min-width:0;padding:15px 16px;border:1px solid #dce2d7;border-radius:10px;background:linear-gradient(145deg,#fffefa,#f2f4ec)}
+.awb-insight-kpi span{display:block;color:#69776b;font-size:.7rem;line-height:1.45}
+.awb-insight-kpi strong{display:block;margin-top:7px;color:#214734;font:800 clamp(1.35rem,2.5vw,1.9rem) Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.awb-insight-kpi small{display:block;margin-top:4px;color:#859084;font-size:.65rem;line-height:1.5}
+.awb-insight-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.awb-insight-panel{min-width:0;padding:18px;border:1px solid #dce2d7;border-radius:11px;background:#fff}
+.awb-insight-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.awb-insight-head h3{margin:0;color:#214734;font:750 1rem Manrope,Arial,sans-serif}
+.awb-insight-head p{margin:5px 0 0;color:#778276;font-size:.7rem;line-height:1.5}
+.awb-insight-chip{padding:5px 7px;border:1px solid #e5dcc8;border-radius:4px;background:#f7f2e8;color:#806b43;font-size:.62rem;font-weight:800;letter-spacing:.05em;white-space:nowrap}
+.awb-insight-chart{min-height:190px}
+.awb-insight-chart svg{display:block;width:100%;height:auto}
+.awb-insight-empty{display:grid;place-items:center;min-height:175px;padding:18px;border:1px dashed #d5ddd2;border-radius:8px;color:#778276;font-size:.78rem;text-align:center}
+.awb-insight-legend{display:flex;flex-wrap:wrap;gap:9px 14px;margin-top:8px}
+.awb-insight-legend span{display:inline-flex;align-items:center;gap:6px;color:#687569;font-size:.68rem}
+.awb-insight-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.awb-insight-values{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.awb-insight-value{padding:7px 9px;border:1px solid #e1e5dc;border-radius:6px;background:#f7f8f3;color:#526454;font-size:.7rem}
+.awb-insight-value strong{color:#214734}
+.awb-insight-foot{margin:10px 0 0;color:#879084;font-size:.65rem;line-height:1.55}
+@media(max-width:760px){.awb-insight-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.awb-insight-grid{grid-template-columns:1fr}.awb-insight-panel{padding:15px}.awb-insight-chart{min-height:160px}}
+@media(max-width:360px){.awb-insight-kpi{padding:12px}.awb-insight-head{display:block}.awb-insight-chip{display:inline-block;margin-top:8px}}
+@media(prefers-reduced-motion:no-preference){.awb-insight-kpi,.awb-insight-panel{transition:box-shadow .2s ease,transform .2s ease}.awb-insight-kpi:hover,.awb-insight-panel:hover{box-shadow:0 9px 22px rgba(23,63,50,.07);transform:translateY(-1px)}}
+
 </style>
 <style>.brand-emblem{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px}.brand-emblem img{display:block;width:100%;height:100%;object-fit:contain}</style>
 <link rel="stylesheet" href="mobile-a11y.css">
@@ -138,7 +166,20 @@
 <div class="awb-actions awb-wide"><button class="awb-btn" type="submit">Добавить запись</button><button class="awb-btn alt" id="awb-export" type="button">Экспорт CSV</button><button class="awb-btn alt" id="awb-clear" type="button">Очистить локальные записи</button></div>
 </form>
 <div class="awb-counts" aria-live="polite"><div class="awb-count"><strong id="awb-total">0</strong><span>Записей в локальной зоне</span></div><div class="awb-count"><strong id="awb-confirmed">0</strong><span>Подтверждено ответственным</span></div><div class="awb-count"><strong id="awb-check">0</strong><span>Требуют проверки</span></div></div>
-<div class="awb-toolbar"><label for="awb-search" class="registry-kicker">ПОИСК ПО ЛОКАЛЬНЫМ ЗАПИСЯМ</label><input id="awb-search" type="search" placeholder="Название, класс, основание…"></div>
+<section class="awb-insights" aria-label="Визуальная аналитика локального реестра">
+ <div class="awb-insight-kpis">
+  <article class="awb-insight-kpi"><span>Всего активов в выборке</span><strong id="awb-viz-total">0</strong><small>Локальные карточки этого браузера</small></article>
+  <article class="awb-insight-kpi"><span>Суммы с подтверждёнными полями</span><strong id="awb-viz-valued">0</strong><small>Оценки, прошедшие контроль доказательств</small></article>
+  <article class="awb-insight-kpi"><span>Требуют проверки</span><strong id="awb-viz-review">0</strong><small>Неподтверждённые статусы и документы</small></article>
+  <article class="awb-insight-kpi"><span>Валюты в реестре</span><strong id="awb-viz-currencies">0</strong><small>Суммы не складываются между валютами</small></article>
+ </div>
+ <div class="awb-insight-grid">
+  <article class="awb-insight-panel"><div class="awb-insight-head"><div><h3>Структура активов</h3><p>Количество карточек по классам</p></div><span class="awb-insight-chip">СОСТАВ</span></div><div id="awb-type-chart" class="awb-insight-chart" role="img" aria-label="Распределение локальных активов по классам"></div><p class="awb-insight-foot">Категории строятся по фактическим карточкам локального реестра.</p></article>
+  <article class="awb-insight-panel"><div class="awb-insight-head"><div><h3>Контроль подтверждений</h3><p>Состояние документов и проверки</p></div><span class="awb-insight-chip">КОНТРОЛЬ</span></div><div id="awb-status-chart" class="awb-insight-chart" role="img" aria-label="Структура статусов проверки локальных активов"></div><div id="awb-status-legend" class="awb-insight-legend"></div></article>
+ </div>
+ <article class="awb-insight-panel"><div class="awb-insight-head"><div><h3>Подтверждённые оценочные суммы</h3><p>Раздельно по валютам — без некорректного сложения разных денежных единиц</p></div><span class="awb-insight-chip">ТОЛЬКО ПРОВЕРЕННЫЕ ПОЛЯ</span></div><div id="awb-currency-values" class="awb-insight-values"><span class="awb-insight-value">Нет подтверждённых оценок</span></div><p class="awb-insight-foot">Наличие суммы в этом блоке означает прохождение проверки полей прототипа, но не независимую оценку, аудит стоимости или подтверждение права на актив.</p></article>
+</section>
+<div class="awb-toolbar><label for="awb-search" class="registry-kicker">ПОИСК ПО ЛОКАЛЬНЫМ ЗАПИСЯМ</label><input id="awb-search" type="search" placeholder="Название, класс, основание…"></div>
 <div class="awb-table-wrap"><table class="awb-table" aria-label="Локальный реестр активов"><thead><tr><th scope="col">Объект</th><th scope="col">Класс</th><th scope="col">Правообладатель</th><th scope="col">Основание права</th><th scope="col">Обременения</th><th scope="col">Метод оценки</th><th scope="col">Источник оценки</th><th scope="col">Сумма</th><th scope="col">Статус</th><th scope="col">Дата оценки</th><th scope="col">Ответственный</th><th scope="col">Действия</th></tr></thead><tbody id="awb-rows" aria-live="polite" aria-relevant="additions removals text"><tr><td colspan="12" class="awb-empty">Локальных записей пока нет. Добавьте первую карточку выше.</td></tr></tbody></table></div>
 <p class="awb-note"><strong>Ограничение:</strong> записи сохраняются только в локальном хранилище браузера этого устройства и не передаются фонду или другим сотрудникам. Это не защищённая база, не юридически значимый реестр и не подтверждение права собственности или стоимости. Не вводите персональные, банковские, коммерческие или конфиденциальные сведения. Для реального запуска потребуются серверная база, авторизация, роли, защищённое хранилище документов, журнал аудита и резервное копирование.</p>
 </section>
@@ -185,7 +226,52 @@ import { quoteCsvCell } from "./csv-export-safety.js";
  let items=[];try{const parsed=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(parsed))items=parsed.filter(x=>x&&typeof x.id==="string");}catch(_){items=[];}
  const persist=nextItems=>{try{localStorage.setItem(key,JSON.stringify(nextItems));items=nextItems;return true;}catch(_){alert("Не удалось сохранить запись в браузере. Изменения не применены. Проверьте настройки хранилища.");return false;}};
  const stateClass=s=>s==="Подтверждено ответственным"?"":s==="Не проверено"?"missing":"review";
- function render(){const q=search.value.trim().toLocaleLowerCase("ru"),shown=items.filter(x=>[x.name,x.type,x.basis,x.owner,x.rightsBasis,x.encumbrances,x.valuationMethod,x.valuationSource,x.expert,x.status].join(" ").toLocaleLowerCase("ru").includes(q));byId("awb-total").textContent=items.length;byId("awb-confirmed").textContent=items.filter(x=>x.status==="Подтверждено ответственным").length;byId("awb-check").textContent=items.filter(x=>x.status!=="Подтверждено ответственным").length;rows.replaceChildren();if(!shown.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=12;td.className="awb-empty";td.textContent=items.length?"По заданному поиску ничего не найдено.":"Локальных записей пока нет. Добавьте первую карточку выше.";tr.append(td);rows.append(tr);return;}shown.forEach(x=>{const tr=document.createElement("tr");const valuationDisplay=getAssetValuationDisplay({...x,asOfDate:x.date});const value=valuationDisplay.label;tr.innerHTML="<td><strong>"+safe(x.name)+"</strong><small style='display:block;color:#899287'>"+safe(x.id)+"</small></td><td>"+safe(x.type)+"</td><td>"+safe(x.owner||"Не указано")+"</td><td>"+safe(x.rightsBasis||"Не указано")+"</td><td>"+safe(x.encumbrances||"Не указано")+"</td><td>"+safe(x.valuationMethod||"Не определён")+"</td><td>"+safe(x.valuationSource||"Не указан")+"</td><td>"+safe(value)+"</td><td><span class='awb-state "+stateClass(x.status)+"'>"+safe(x.status)+"</span></td><td>"+safe(x.valuationDate||x.date||"—")+"</td><td>"+safe(x.expert||"Не назначен")+"</td><td><button class='awb-btn alt' type='button' data-review='"+safe(x.id)+"'>Проверка ↗</button> <button class='awb-remove' type='button' data-remove='"+safe(x.id)+"' aria-label='Удалить запись "+safe(x.name)+"'>Удалить</button></td>";rows.append(tr);});}
+ 
+ function renderInsights(){
+  const svgNS="http://www.w3.org/2000/svg";
+  const svgEl=(tag,attrs={})=>{const node=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));return node;};
+  const showEmpty=(root,message)=>{root.replaceChildren();const box=document.createElement("div");box.className="awb-insight-empty";box.textContent=message;root.append(box);};
+  const verified=items.filter(item=>getAssetValuationDisplay({...item,asOfDate:item.date}).verified);
+  const pending=items.filter(item=>item.status!=="Подтверждено ответственным");
+  byId("awb-viz-total").textContent=items.length.toLocaleString("ru-RU");
+  byId("awb-viz-valued").textContent=verified.length.toLocaleString("ru-RU");
+  byId("awb-viz-review").textContent=pending.length.toLocaleString("ru-RU");
+  const currencyTotals=new Map();
+  verified.forEach(item=>{const currency=String(item.currency||"Не определена");const amount=Number(item.value);if(Number.isFinite(amount))currencyTotals.set(currency,(currencyTotals.get(currency)||0)+amount);});
+  byId("awb-viz-currencies").textContent=currencyTotals.size.toLocaleString("ru-RU");
+  const valueRoot=byId("awb-currency-values");valueRoot.replaceChildren();
+  if(!currencyTotals.size){const empty=document.createElement("span");empty.className="awb-insight-value";empty.textContent="Нет подтверждённых оценок";valueRoot.append(empty);}
+  else [...currencyTotals.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([currency,total])=>{const item=document.createElement("span");item.className="awb-insight-value";const strong=document.createElement("strong");strong.textContent=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(total)+" "+currency;item.append(strong);valueRoot.append(item);});
+  const types=new Map();items.forEach(item=>types.set(item.type,(types.get(item.type)||0)+1));
+  const typeRoot=byId("awb-type-chart");typeRoot.replaceChildren();
+  if(!types.size)showEmpty(typeRoot,"Добавьте карточки активов — здесь появится структура реестра.");
+  else{
+   const entries=[...types.entries()].sort((a,b)=>b[1]-a[1]);const width=560,row=43,top=8,height=Math.max(120,entries.length*row+12),svg=svgEl("svg",{viewBox:"0 0 "+width+" "+height,"aria-hidden":"true",focusable:"false"});
+   const max=Math.max(1,...entries.map(x=>x[1]));
+   entries.forEach(([label,count],index)=>{const y=top+index*row,barX=205,barW=270;const title=svgEl("text",{x:0,y:y+16,fill:"#596b5d","font-size":"12"});title.textContent=label.length>27?label.slice(0,26)+"…":label;const track=svgEl("rect",{x:barX,y:y,width:barW,height:13,rx:6,fill:"#edf0e8"});const bar=svgEl("rect",{x:barX,y:y,width:Math.max(3,barW*count/max),height:13,rx:6,fill:index%3===2?"#bd9c53":"#416e50"});const value=svgEl("text",{x:barX+barW+16,y:y+11,fill:"#294432","font-size":"12","font-weight":"700"});value.textContent=String(count);svg.append(title,track,bar,value);});
+   typeRoot.append(svg);typeRoot.setAttribute("aria-label",entries.map(([label,count])=>label+": "+count).join("; "));
+  }
+  const statusGroups=[
+   ["Подтверждено ответственным",items.filter(x=>x.status==="Подтверждено ответственным").length,"#416e50"],
+   ["Документы получены",items.filter(x=>x.status==="Документы получены").length,"#9aaf85"],
+   ["Проверяется",items.filter(x=>x.status==="Проверяется").length,"#bd9c53"],
+   ["Требуется независимая проверка",items.filter(x=>x.status==="Требуется независимая проверка").length,"#b77960"],
+   ["Не проверено",items.filter(x=>x.status==="Не проверено"||!x.status).length,"#9aa39a"]
+  ].filter(x=>x[1]>0);
+  const statusRoot=byId("awb-status-chart"),legend=byId("awb-status-legend");statusRoot.replaceChildren();legend.replaceChildren();
+  const statusTotal=statusGroups.reduce((sum,x)=>sum+x[1],0);
+  if(!statusTotal)showEmpty(statusRoot,"Пока нет статусов для анализа.");
+  else{
+   const radius=67,circ=2*Math.PI*radius,svg=svgEl("svg",{viewBox:"0 0 240 190","aria-hidden":"true",focusable:"false"});
+   svg.append(svgEl("circle",{cx:120,cy:92,r:radius,fill:"none",stroke:"#edf0e8","stroke-width":22}));
+   let offset=0;statusGroups.forEach(([label,count,color])=>{const length=count/statusTotal*circ;svg.append(svgEl("circle",{cx:120,cy:92,r:radius,fill:"none",stroke:color,"stroke-width":22,"stroke-dasharray":length+" "+(circ-length),"stroke-dashoffset":-offset,transform:"rotate(-90 120 92)"}));offset+=length;});
+   const total=svgEl("text",{x:120,y:88,"text-anchor":"middle",fill:"#214734","font-size":30,"font-weight":800});total.textContent=String(statusTotal);const caption=svgEl("text",{x:120,y:108,"text-anchor":"middle",fill:"#7b887b","font-size":10});caption.textContent="карточек";svg.append(total,caption);statusRoot.append(svg);
+   statusRoot.setAttribute("aria-label",statusGroups.map(([label,count])=>label+": "+count).join("; "));
+   statusGroups.forEach(([label,count,color])=>{const entry=document.createElement("span"),dot=document.createElement("i"),text=document.createElement("span");dot.className="awb-insight-dot";dot.style.background=color;text.textContent=label+" · "+count;entry.append(dot,text);legend.append(entry);});
+  }
+ }
+
+ function render(){const q=search.value.trim().toLocaleLowerCase("ru"),shown=items.filter(x=>[x.name,x.type,x.basis,x.owner,x.rightsBasis,x.encumbrances,x.valuationMethod,x.valuationSource,x.expert,x.status].join(" ").toLocaleLowerCase("ru").includes(q));byId("awb-total").textContent=items.length;byId("awb-confirmed").textContent=items.filter(x=>x.status==="Подтверждено ответственным").length;byId("awb-check").textContent=items.filter(x=>x.status!=="Подтверждено ответственным").length;renderInsights();rows.replaceChildren();if(!shown.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=12;td.className="awb-empty";td.textContent=items.length?"По заданному поиску ничего не найдено.":"Локальных записей пока нет. Добавьте первую карточку выше.";tr.append(td);rows.append(tr);return;}shown.forEach(x=>{const tr=document.createElement("tr");const valuationDisplay=getAssetValuationDisplay({...x,asOfDate:x.date});const value=valuationDisplay.label;tr.innerHTML="<td><strong>"+safe(x.name)+"</strong><small style='display:block;color:#899287'>"+safe(x.id)+"</small></td><td>"+safe(x.type)+"</td><td>"+safe(x.owner||"Не указано")+"</td><td>"+safe(x.rightsBasis||"Не указано")+"</td><td>"+safe(x.encumbrances||"Не указано")+"</td><td>"+safe(x.valuationMethod||"Не определён")+"</td><td>"+safe(x.valuationSource||"Не указан")+"</td><td>"+safe(value)+"</td><td><span class='awb-state "+stateClass(x.status)+"'>"+safe(x.status)+"</span></td><td>"+safe(x.valuationDate||x.date||"—")+"</td><td>"+safe(x.expert||"Не назначен")+"</td><td><button class='awb-btn alt' type='button' data-review='"+safe(x.id)+"'>Проверка ↗</button> <button class='awb-remove' type='button' data-remove='"+safe(x.id)+"' aria-label='Удалить запись "+safe(x.name)+"'>Удалить</button></td>";rows.append(tr);});}
  form.addEventListener("submit",e=>{
   e.preventDefault();
   if(!form.reportValidity())return;
