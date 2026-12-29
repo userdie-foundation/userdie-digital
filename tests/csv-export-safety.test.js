@@ -6,7 +6,7 @@ const reviewMarkup = readFileSync(new URL("../website/prototype/asset-review-wor
 const registerMarkup = readFileSync(new URL("../website/prototype/asset-register.html", import.meta.url), "utf8");
 
 describe("spreadsheet-safe CSV export", () => {
-  it.each(["=1+1", "+SUM(A1:A2)", "-2+3", "@SUM(A1:A2)", "  =1+1", "\t=1+1", "\r=1+1"])(
+  it.each(["=1+1", "+SUM(A1:A2)", "-2+3", "@SUM(A1:A2)", "  =1+1", "\t=1+1", "\r=1+1", "\u00A0=1+1", "\uFEFF=1+1"])(
     "neutralizes formula-like text beginning with %s",
     value => {
       expect(quoteCsvCell(value)).toBe(`"'${value.replace(/"/g, '""')}"`);
@@ -15,8 +15,9 @@ describe("spreadsheet-safe CSV export", () => {
 
   it("preserves ordinary text, CSV quotes and numeric values", () => {
     expect(quoteCsvCell('ordinary; text "quoted"')).toBe('"ordinary; text ""quoted"""');
-    expect(quoteCsvCell(-125)).toBe('"-125"');
+    expect(quoteCsvCell(-125)).toBe('" -125"'.replace(" ", ""));
     expect(quoteCsvCell(null)).toBe('""');
+    expect(quoteCsvCell("\tordinary text")).toBe('"\tordinary text"');
   });
 
   it("uses the shared safe-cell encoder for both asset review exports", () => {
