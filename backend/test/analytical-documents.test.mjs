@@ -319,3 +319,92 @@ test("analytical document version creation is denied without valuation authority
   });
   assert.equal(queries, 0);
 });
+
+
+test("assets-scoped reviewer cannot be assigned to a foundation document", async () => {
+  const calls = [];
+  const pool = { async query(sql, params) { calls.push({ sql, params }); return { rows: [] }; } };
+  await withServer(pool, async (base) => {
+    const response = await fetch(base + root, {
+      method: "POST",
+      headers: { origin: "https://platform.example", "content-type": "application/json" },
+      body: JSON.stringify({
+        documentType: "investment_analysis",
+        organizationalContour: "foundation",
+        title: "Synthetic foundation report",
+        reviewerId: "123e4567-e89b-42d3-a456-426614174001",
+        content: { summary: "Synthetic content" },
+      }),
+    });
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { error: "invalid_reviewer_assignment" });
+  }, {
+    allowedOrigin: "https://platform.example",
+    resolvePrincipal: async () => principal("valuator-1", grant("asset_valuator")),
+  });
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].sql, /\$2::text = 'assets'/);
+  assert.equal(calls[0].params[1], "foundation");
+});
+
+test("assets-scoped reviewer cannot decide a foundation document even if assigned", async () => {
+  const statements = [];
+  const client = {
+    async query(sql) {
+      statements.push(sql);
+      if (sql === "BEGIN" || sql === "COMMIT" || sql === "ROLLBACK") return { rows: [] };
+      if (sql.includes("FROM analytical_document_approvals")) {
+        return { rows: [{
+          id: "approval-1", document_version_id: "version-1",
+          submitted_by: "author-1", reviewer_id: "reviewer-1", status: "pending",
+        }] };
+      }
+      if (sql.includes("FROM analytical_documents WHERE")) {
+        return { rows: [{
+          id: docId, created_by: "author-1", status: "submitted_for_review",
+          organizational_contour: "foundation",
+        }] };
+      }
+      return { rows: [] };
+    },
+    release() {},
+  };
+  const pool = { async connect() { return client; } };
+  await withServer(pool, async (base) => {
+    const response = await fetch(base + root + "/" + docId + "/decision", {
+      method: "POST",
+      headers: { origin: "https://platform.example", "content-type": "application/json" },
+      body: JSON.stringify({ decision: "approved", rationale: "Independent review completed" }),
+    });
+    assert.equal(response.status, 404);
+    assert.deepEqual(await response.json(), { error: "not_found" });
+  }, {
+    allowedOrigin: "https://platform.example",
+    resolvePrincipal: async () => principal("reviewer-1", grant("independent_approver", "contour", "assets")),
+  });
+  assert.equal(statements.includes("COMMIT"), true);
+  assert.equal(statements.some((sql) => /^UPDATE\s+analytical_document_/i.test(sql.trim())), false);
+  assert.equal(statements.some((sql) => /^INSERT\s+INTO\s+analytical_document_events/i.test(sql.trim())), false);
+});
+
+test("assets-scoped reviewer list and action visibility remain limited to the assets contour", async () => {
+  const row = {
+    id: docId, document_number: null, document_type: "investment_analysis",
+    organizational_contour: "foundation", asset_reference: null, title: "Foundation review",
+    status: "submitted_for_review", created_by: "author-1", assigned_reviewer_id: "reviewer-1",
+    approved_by: null, approved_at: null, issued_at: null,
+    created_at: "2026-11-19T08:00:00.000Z", updated_at: "2026-11-19T08:10:00.000Z",
+  };
+  const calls = [];
+  await withServer({ async query(sql, params) { calls.push({ sql, params }); return { rows: [row] }; } }, async (base) => {
+    const response = await fetch(base + root);
+    assert.equal(response.status, 200);
+    const [document] = (await response.json()).documents;
+    assert.equal(document.canReview, false);
+  }, {
+    resolvePrincipal: async () => principal("reviewer-1", grant("independent_approver", "contour", "assets")),
+  });
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].sql, /\$6::boolean AND organizational_contour = 'assets' AND assigned_reviewer_id/);
+  assert.equal(calls[0].params[5], true);
+});
