@@ -1437,4 +1437,11 @@ P2 backend: добавить fail-closed permissions для партнёрски
 - В `asset-review-workflow.html` общий CSV-сериализатор используется для экспорта карточек проверки и журнала доказательств/решений; в `research-register.html` — для экспорта исследовательского реестра. Оба интерфейса подключают общий модуль как ES module.
 - Добавлены интеграционные регрессионные проверки использования общего сериализатора в обоих интерфейсах.
 - Post-merge workflows для commit `5753dfa351d7510757f34200119ffccc7410c6f1` запущены; на момент дополнения Validate platform code, USERDIE security guard, Website quality gate, Deploy public website, USERDIE Digital robot team и Public repository security check находятся в QUEUED. Публикация и post-merge проверки пока не подтверждены.
-- PR #299 и #306 остаются историческими открытыми PR и не объединялись; реализованные изменения перенесены в актуальный PR #312, который прошёл required checks и объединён. Закрытие старых PR — административная уборка после проверки отсутствия уникального diff.
+- PR #299 и #306 закрыты как superseded после переноса всех необходимых изменений в PR #312; PR #313 также закрыт как superseded более свежей документационной фиксацией PR #314. Изменения не потеряны.
+
+
+### Финальная сверка post-merge — 30.12.2026
+- PR #312: Deploy public website — SUCCESS; Website quality gate, Validate platform code, Public repository security check, USERDIE Digital robot team и Daily platform health check — SUCCESS. USERDIE security guard также завершился SUCCESS на commit `5753dfa351d7510757f34200119ffccc7410c6f1`.
+- PR #314 с документационной фиксацией объединён squash в main, commit `83123ab3325832136d04ee0ac29e540b2a3d6390`; все PR checks завершились SUCCESS.
+- На commit `83123ab3325832136d04ee0ac29e540b2a3d6390` запущены post-merge Public repository security check и USERDIE Digital robot team (в процессе), USERDIE security guard (pending). Их итог не подтверждён на момент записи.
+- Актуальная ветка main: `83123ab3325832136d04ee0ac29e540b2a3d6390`.
