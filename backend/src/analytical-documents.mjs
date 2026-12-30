@@ -37,10 +37,10 @@ function canCreate(principal, contour = "assets") {
     (contour === "assets" && hasGrant(principal, "asset_valuator", "contour", "assets"));
 }
 
-function canReview(principal) {
+function canReview(principal, contour) {
   return hasGrant(principal, "administrator", "global") ||
     hasGrant(principal, "independent_approver", "global") ||
-    hasGrant(principal, "independent_approver", "contour", "assets");
+    (contour === "assets" && hasGrant(principal, "independent_approver", "contour", "assets"));
 }
 
 function canReadAll(principal) {
@@ -54,7 +54,7 @@ function canReadDocument(principal, document) {
     hasGrant(principal, "asset_valuator", "contour", "assets");
   return canReadAll(principal) || scopedAssetReader ||
     document.created_by === principal.id ||
-    (document.assigned_reviewer_id === principal.id && canReview(principal));
+    (document.assigned_reviewer_id === principal.id && canReview(principal, document.organizational_contour));
 }
 
 async function readBody(req, maxBytes = 65536) {
@@ -225,10 +225,13 @@ export async function handleAnalyticalDocumentRequest({ req, res, url, pool, pri
                 approved_by, approved_at, issued_at, created_at, updated_at
          FROM analytical_documents
          WHERE ($1::boolean OR ($2::boolean AND organizational_contour = 'assets')
-           OR created_by = $3::uuid OR ($5::boolean AND assigned_reviewer_id = $3::uuid))
+           OR created_by = $3::uuid OR ($5::boolean AND assigned_reviewer_id = $3::uuid)
+           OR ($6::boolean AND organizational_contour = 'assets' AND assigned_reviewer_id = $3::uuid))
          ORDER BY updated_at DESC, id DESC
          LIMIT $4`,
-        [canReadAll(principal), hasGrant(principal, "asset_valuator", "contour", "assets"), principal.id, limit, canReview(principal)],
+        [canReadAll(principal), hasGrant(principal, "asset_valuator", "contour", "assets"), principal.id, limit,
+          hasGrant(principal, "administrator", "global") || hasGrant(principal, "independent_approver", "global"),
+          hasGrant(principal, "independent_approver", "contour", "assets")],
       );
       const documents = (result.rows ?? []).map((row) => ({
         id: row.id, documentNumber: row.document_number, documentType: row.document_type,
@@ -239,7 +242,7 @@ export async function handleAnalyticalDocumentRequest({ req, res, url, pool, pri
         createdAt: row.created_at, updatedAt: row.updated_at,
         canSubmit: row.created_by === principal.id && row.status === "draft" && canCreate(principal),
         canRevise: row.created_by === principal.id && row.status === "changes_requested" && canCreate(principal),
-        canReview: row.assigned_reviewer_id === principal.id && row.status === "submitted_for_review" && canReview(principal),
+        canReview: row.assigned_reviewer_id === principal.id && row.status === "submitted_for_review" && canReview(principal, row.organizational_contour),
         canIssue: row.status === "approved" &&
           (hasGrant(principal, "administrator", "global") ||
             (row.created_by === principal.id && canCreate(principal))),
@@ -283,13 +286,13 @@ export async function handleAnalyticalDocumentRequest({ req, res, url, pool, pri
            AND (
              EXISTS (SELECT 1 FROM user_roles ur JOIN roles r ON r.id = ur.role_id
                      WHERE ur.user_id = u.id AND r.code = 'independent_approver')
-             OR EXISTS (SELECT 1 FROM user_role_grants g JOIN roles r ON r.id = g.role_id
+             OR ($2::text = 'assets' AND EXISTS (SELECT 1 FROM user_role_grants g JOIN roles r ON r.id = g.role_id
                         WHERE g.user_id = u.id AND g.revoked_at IS NULL
                           AND r.code = 'independent_approver'
-                          AND g.scope_type = 'contour' AND g.scope_id = 'assets')
+                          AND g.scope_type = 'contour' AND g.scope_id = 'assets'))
            )
          LIMIT 1`,
-        [body.reviewerId],
+        [body.reviewerId, body.organizationalContour],
       );
       if (!reviewer.rows?.length) {
         send(res, 400, { error: "invalid_reviewer_assignment" }, method);
@@ -649,7 +652,7 @@ export async function handleAnalyticalDocumentRequest({ req, res, url, pool, pri
   }
 
   if (action === "decision") {
-    if (!canReview(principal)) {
+    if (!canReview(principal, "assets")) {
       send(res, 403, { error: "analytical_document_review_denied" }, method);
       return true;
     }
@@ -677,11 +680,12 @@ export async function handleAnalyticalDocumentRequest({ req, res, url, pool, pri
         const approval = approvalResult.rows?.[0];
         if (!approval || approval.submitted_by === principal.id) return null;
         const docResult = await client.query(
-          "SELECT id, created_by, status FROM analytical_documents WHERE id = $1::uuid FOR UPDATE",
+          "SELECT id, created_by, status, organizational_contour FROM analytical_documents WHERE id = $1::uuid FOR UPDATE",
           [documentId],
         );
         const doc = docResult.rows?.[0];
-        if (!doc || doc.status !== "submitted_for_review" || doc.created_by !== approval.submitted_by) return null;
+        if (!doc || doc.status !== "submitted_for_review" || doc.created_by !== approval.submitted_by ||
+            !canReview(principal, doc.organizational_contour)) return null;
         await client.query(
           "UPDATE analytical_document_approvals SET status = $2, decision_rationale = $3, decided_at = now() WHERE id = $1::uuid",
           [approval.id, body.decision, body.rationale.trim()],
