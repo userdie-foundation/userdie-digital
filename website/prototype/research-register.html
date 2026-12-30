@@ -41,7 +41,8 @@ body{background:#f5f4ed;color:#20372b}.rr-hero{padding:44px 0 36px;background:li
 <a class="rr-back" href="analytics-center.html">← Вернуться в Аналитический центр</a>
 </div></section></main>
 <footer class="footer"><div class="container"><p>USERDIE DIGITAL · Исследовательская повестка</p><p>Локальный прототип · не подключён к серверу и не предназначен для конфиденциальных данных.</p></div></footer>
-<script>
+<script type="module">
+import { quoteCsvCell } from "./csv-export-safety.js";
 (()=> {
  const key="userdie.research-register.demo.v1",statuses=["Идея","Запланировано","В работе","На экспертном рассмотрении","Завершено"],$=id=>document.getElementById(id);
  let records=[];try{const raw=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(raw))records=raw.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.question==="string"&&statuses.includes(x.status));}catch(_){records=[]}
@@ -68,7 +69,7 @@ body{background:#f5f4ed;color:#20372b}.rr-hero{padding:44px 0 36px;background:li
  $("rr-list").addEventListener("change",e=>{const s=e.target.closest("select[data-status]");if(!s)return;const next=records.map(x=>x.id===s.dataset.status?{...x,status:s.value}:x);if(save(next))render()});
  $("rr-list").addEventListener("click",e=>{const b=e.target.closest("button[data-remove]");if(!b)return;if(!confirm("Удалить эту локальную исследовательскую запись?"))return;if(save(records.filter(x=>x.id!==b.dataset.remove)))render()});
  $("rr-filter").addEventListener("change",render);
- $("rr-export").addEventListener("click",()=>{if(!records.length){alert("В реестре пока нет записей для экспорта.");return}const cols=["id","title","domain","owner","question","source","status","limits","createdAt"],q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',csv="\uFEFF"+[cols.join(";"),...records.map(x=>cols.map(k=>q(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-research-register-demo.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)});
+ $("rr-export").addEventListener("click",()=>{if(!records.length){alert("В реестре пока нет записей для экспорта.");return}const cols=["id","title","domain","owner","question","source","status","limits","createdAt"],q=quoteCsvCell,csv="\uFEFF"+[cols.join(";"),...records.map(x=>cols.map(k=>q(x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-research-register-demo.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)});
  render();
 })();
 </script>
