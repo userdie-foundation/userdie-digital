@@ -1429,3 +1429,35 @@ P2 backend: добавить fail-closed permissions для партнёрски
 - PR #256 объединён в main коммитом e333867033ce91ed96476e7d951d78856575182c. Добавлена проверка тела главной страницы пользовательского домена: контроль HTTPS дополняется проверкой отсутствия типовых хостинговых заглушек и наличия ожидаемого заголовка и полного юридического наименования фонда.
 - Не менять DNS/MX, не включать редирект старого домена и не удалять его до отдельной проверки почты, связанных сервисов и текущей технической конфигурации.
 - Следующий шаг: открыть отдельный PR с этим уточнением в аудите и continuity record; после прохождения CI отдельно проверить deployment и фактический отчёт daily health check.
+
+
+---
+
+## 2026-12-30 — USERDIE Digital: директорское пространство и безопасный экспорт
+
+**Контрольный commit main на начало этапа:** `2d57a9113b3c14abcc164cad157b8761155da0ea`.  
+**Контрольный commit main после PR #311:** `dafe584d332065354ae710717ff74e89e8529e51`.
+
+### Завершено и подтверждено
+- PR #311 «Architecture: unify Asset Valuation and Analytics in Director Workspace» объединён squash в main, commit `dafe584d332065354ae710717ff74e89e8529e51`.
+- Введена единая директорская навигационная точка для Центра оценки активов и Аналитического центра. Центры сохраняют отдельные bounded domains, источники истины и процессы.
+- Интерфейс явно маркирует локальное хранение реестра активов и демонстрационный характер аналитических данных. Объединение навигации не означает объединения данных, прав доступа или production-интеграции.
+- PR checks для head `31f88767fa5a3c0322717b0f168f49cf7e91cdf7` завершились успешно: Website quality gate, Backend checks, Public repository security check, USERDIE security guard и связанные проверки CodeQL/secret scan/links/accessibility.
+- Post-merge на commit выше: Deploy public website, Website quality gate, Public repository security check, USERDIE security guard, USERDIE Digital robot team и Daily platform health check — SUCCESS.
+
+### Безопасность CSV — состояние на момент записи
+- Общий сериализатор `website/prototype/csv-export-safety.js` уже присутствует в main и используется экспортом реестра активов.
+- Старый PR #299 был основан на устаревшей базе и имел конфликтное состояние; прямое объединение не выполнялось.
+- Старый PR #306 имел успешные workflow runs на своём HEAD, но merge API отклонил объединение: активный ruleset сообщил об отсутствии ожидаемых required status checks. Защита main не ослаблялась.
+- Вместо обхода правил создан свежий PR #312 от актуального main: `https://github.com/userdie-foundation/userdie-digital/pull/312`. Он подключает общий сериализатор к двум CSV-экспортам маршрута проверки активов/журнала доказательств и к исследовательскому реестру; добавлены интеграционные регрессионные проверки.
+- На момент записи PR #312 открыт. Validate platform code, Website quality gate, Public repository security check, secret scan и link/accessibility checks завершились SUCCESS; backend automated tests и CodeQL analysis ещё выполняются. Не объединять до завершения всех required checks и проверки mergeability.
+- Ручная проверка фактического открытия CSV в табличных редакторах остаётся отдельной задачей и не считается выполненной.
+
+### Ограничения и следующий порядок
+1. Дождаться полного CI для PR #312; при успехе проверить итоговый diff и объединить через squash, только если GitHub подтверждает актуальные required checks.
+2. После merge проверить post-merge workflows и deployment; отдельно выполнить ручной экспорт/импорт тестовыми строковыми значениями, включая формулоподобные префиксы.
+3. Повторно проверить визуальную и мобильную доступность директорского пространства на desktop и физическом iPhone.
+4. Продолжить серверную архитектуру Центра оценки активов только после утверждения модели данных, RBAC, закрытого хранилища доказательств, append-only audit, backup/restore и staging acceptance.
+5. Аналитический центр остаётся demo-only до утверждения KPI-контрактов, источников, периодов и disclosure policy. PR #100 остаётся governance hold; не подключать реальные данные и не объединять без выполнения зафиксированных условий.
+
+**Не выполнялось:** изменения DNS/MX, production secrets, реальные данные, backend/API/DB integration, production migrations, ослабление ruleset или прямые записи в main.
