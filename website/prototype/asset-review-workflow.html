@@ -42,7 +42,8 @@
 </div></section>
 </main>
 <footer class="footer"><div class="container"><p>USERDIE DIGITAL · Центр оценки активов</p><p>Локальная демонстрационная модель. Не использовать для принятия юридических или финансовых решений.</p></div></footer>
-<script>
+<script type="module">
+import { quoteCsvCell } from "./csv-export-safety.js";
 (()=> {
  const storageKey="userdie.asset-review-workflow.v1";
  const checks=[
@@ -140,13 +141,13 @@
  $("rv-list").addEventListener("change",event=>{const input=event.target.closest("input[data-case][data-check]");if(!input)return;const next=records.map(x=>x.id===input.dataset.case?{...x,done:x.done.map((v,i)=>i===Number(input.dataset.check)?input.checked:v)}:x);if(save(next))render()});
  $("rv-list").addEventListener("click",event=>{const button=event.target.closest("[data-remove]");if(!button)return;if(!confirm("Удалить эту локальную карточку проверки?"))return;if(save(records.filter(x=>x.id!==button.dataset.remove)))render()});
  $("rv-filter").addEventListener("change",render);
- $("rv-export").addEventListener("click",()=>{if(!records.length){alert("Нет карточек для экспорта.");return}const headers=["id","name","assetClass","ownerRole","note","completedChecks","totalChecks","createdAt"],quote=v=>{const text=String(v??"");const safe=typeof v==="string"&&/^[\s\u0000-\u001F]*[=+\-@]/u.test(text)?"'"+text:text;return '"'+safe.replace(/"/g,'""')+'"'},csv="\uFEFF"+[headers.join(";"),...records.map(x=>headers.map(k=>quote(k==="completedChecks"?progress(x):k==="totalChecks"?checks.length:x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-asset-review-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)});
+ $("rv-export").addEventListener("click",()=>{if(!records.length){alert("Нет карточек для экспорта.");return}const headers=["id","name","assetClass","ownerRole","note","completedChecks","totalChecks","createdAt"],quote=quoteCsvCell,csv="\uFEFF"+[headers.join(";"),...records.map(x=>headers.map(k=>quote(k==="completedChecks"?progress(x):k==="totalChecks"?checks.length:x[k])).join(";"))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-asset-review-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)});
 
  $("rv-export-events").addEventListener("click",()=>{
   const entries=records.flatMap(record=>(Array.isArray(record.events)?record.events:[]).map(entry=>({reviewId:record.id,assetRegisterId:record.assetRegisterId||"",assetName:record.name,...entry})));
   if(!entries.length){alert("В журнале пока нет записей для экспорта.");return}
   const headers=["reviewId","assetRegisterId","assetName","id","type","reference","decision","role","note","createdAt"];
-  const quote=value=>{const text=String(value??"");const safe=typeof value==="string"&&/^[\s\u0000-\u001F]*[=+\-@]/u.test(text)?"'"+text:text;return '"'+safe.replace(/"/g,'""')+'"'};
+  const quote=quoteCsvCell;
   const csv="\uFEFF"+[headers.join(";"),...entries.map(entry=>headers.map(key=>quote(entry[key])).join(";"))].join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="userdie-asset-evidence-decision-log-local.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
  });
