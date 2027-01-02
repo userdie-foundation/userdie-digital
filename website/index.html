@@ -268,6 +268,30 @@
 @media(max-width:520px){.arbor-mascot{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));}.arbor-mascot-panel{width:min(390px,calc(100vw - 20px));max-height:min(66svh,540px);padding:17px;border-radius:17px}.arbor-mascot-panel h2{font-size:19px}.arbor-mascot-panel>p{font-size:13px}.arbor-mascot-links a{min-height:46px;font-size:12px}.arbor-mascot-avatar{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){.arbor-mascot-links a,.arbor-mascot-trigger{transition:none}.arbor-mascot-links a:hover{transform:none}}
 </style>
+<style>
+/* BFU — dedicated public entry point; operational controls remain in demo mode. */
+.bfu-home-feature{position:relative;isolation:isolate;overflow:hidden;padding:clamp(44px,6vw,76px) 0;background:linear-gradient(128deg,#172f27 0%,#244b38 58%,#183d30 100%);color:#f7f6ef}
+.bfu-home-feature:before{content:"";position:absolute;inset:-180px -120px auto auto;width:390px;height:390px;border:1px solid rgba(225,210,165,.2);border-radius:50%;box-shadow:0 0 0 32px rgba(225,210,165,.035),0 0 0 66px rgba(225,210,165,.025);pointer-events:none}
+.bfu-home-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);align-items:center;gap:clamp(24px,4vw,54px)}
+.bfu-home-copy{max-width:680px}.bfu-home-feature .eyebrow{color:#e1d2a5}
+.bfu-home-copy h2{margin:10px 0 16px;color:#fff;font-family:Manrope,Arial,sans-serif;font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.045em}
+.bfu-home-copy h2 em{color:#e1d2a5;font-style:normal}
+.bfu-home-copy>p:not(.eyebrow){max-width:650px;color:#e4ebe2;font-size:1.02rem;line-height:1.7}
+.bfu-home-points{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 26px;padding:0;list-style:none}
+.bfu-home-points li{padding:8px 11px;border:1px solid rgba(239,235,213,.25);border-radius:999px;color:#f1eddd;font-size:.8rem}
+.bfu-home-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.bfu-home-actions .button{background:#e1d2a5;color:#1b3e30;border-color:#e1d2a5}
+.bfu-home-actions .button:hover{background:#f0e5c4}
+.bfu-home-secondary{color:#f3f0e6;text-decoration:underline;text-decoration-color:rgba(225,210,165,.65);text-underline-offset:5px}
+.bfu-home-panel{display:grid;gap:0;padding:clamp(20px,3vw,30px);border:1px solid rgba(239,235,213,.25);border-radius:16px;background:rgba(255,255,255,.065);box-shadow:0 24px 60px rgba(0,0,0,.16)}
+.bfu-home-panel-kicker{margin-bottom:12px;color:#e1d2a5;font-size:.7rem;font-weight:800;letter-spacing:.13em}
+.bfu-home-panel>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid rgba(239,235,213,.16)}
+.bfu-home-panel>div strong{color:#e1d2a5;font-size:.82rem;letter-spacing:.08em}
+.bfu-home-panel>div span{color:#f1f2e9;font-size:.9rem;line-height:1.55}
+.bfu-home-disclaimer{margin:22px 0 0!important;color:#d3dfd3!important;font-size:.82rem!important;line-height:1.65!important}
+@media(max-width:760px){.bfu-home-layout{grid-template-columns:1fr}.bfu-home-copy{max-width:none}.bfu-home-actions{align-items:flex-start;flex-direction:column}.bfu-home-actions .button{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.bfu-home-feature *{scroll-behavior:auto}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -289,6 +313,7 @@
         <a href="#transparency">Прозрачность</a>
         <a href="prototype/platform-status.html">Статус платформы</a>
         <a href="prototype/arbor-ai-city.html">ARBOR AI CITY</a>
+        <a href="prototype/bfu.html">BFU</a>
       </nav>
       <a class="button button-dark header-cta" href="#quick-help">Как получить помощь <span aria-hidden="true">↗</span></a>
     </div>
@@ -713,6 +738,31 @@
           </a>
           <figcaption class="arbor-home-caption">Отдельная интеллектуальная среда внутри USERDIE Digital. Помощники предоставляют информацию и поддержку, а ответственные решения остаются за людьми.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="bfu-home-feature" id="bfu-home-feature" aria-labelledby="bfu-home-title">
+      <div class="container bfu-home-layout">
+        <div class="bfu-home-copy">
+          <p class="eyebrow">ПРОЗРАЧНЫЙ УЧЁТ ВКЛАДА · USERDIE DIGITAL</p>
+          <h2 id="bfu-home-title">BFU — <em>система подтверждённого участия.</em></h2>
+          <p>Отдельный цифровой контур для учёта общественно полезного вклада, проверки результатов и прозрачного согласования по утверждённым программам фонда.</p>
+          <ul class="bfu-home-points" aria-label="Ключевые элементы BFU">
+            <li>Правила участия</li><li>Проверка результата</li><li>Двойное согласование</li><li>Контроль и аудит</li>
+          </ul>
+          <div class="bfu-home-actions">
+            <a class="button" href="prototype/bfu.html">Открыть раздел BFU <span aria-hidden="true">↗</span></a>
+            <a class="bfu-home-secondary" href="prototype/bfu-treasury.html">Посмотреть BFU Treasury</a>
+          </div>
+          <p class="bfu-home-disclaimer">Демонстрационный режим: реальные начисления, переводы и обмен не включены. Благотворительная помощь фонда не зависит от владения BFU.</p>
+        </div>
+        <aside class="bfu-home-panel" aria-label="Принципы BFU">
+          <span class="bfu-home-panel-kicker">ПРИНЦИПЫ КОНТУРА</span>
+          <div><strong>01</strong><span>Подтверждённый вклад, а не простая регистрация.</span></div>
+          <div><strong>02</strong><span>Независимая проверка и согласование.</span></div>
+          <div><strong>03</strong><span>Разделение демонстрационных и подтверждённых данных.</span></div>
+          <div><strong>04</strong><span>Никаких обещаний дохода, выкупа или фиксированной стоимости.</span></div>
+        </aside>
       </div>
     </section>
 
