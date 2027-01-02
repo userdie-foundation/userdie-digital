@@ -1230,7 +1230,7 @@ test("PostgreSQL applies migrations 001-021 and enforces workflow, authorization
       const pdfResponse = await apiRequest(`/api/v1/analytical-documents/${apiDocumentId}/pdf`);
       assert.equal(pdfResponse.status, 200);
       assert.equal(pdfResponse.headers.get("content-type"), "application/pdf");
-      assert.match(pdfResponse.headers.get("content-disposition") ?? "", /^attachment; filename="UA-\\d{4}-/);
+      assert.match(pdfResponse.headers.get("content-disposition") ?? "", /^attachment; filename="UA-\d{4}-/);
       const pdfBytes = Buffer.from(await pdfResponse.arrayBuffer());
       assert.equal(pdfBytes.subarray(0, 5).toString("ascii"), "%PDF-");
       assert.ok(pdfBytes.length > 1000);
