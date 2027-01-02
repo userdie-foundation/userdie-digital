@@ -369,7 +369,10 @@ test("assets-scoped reviewer cannot decide a foundation document even if assigne
     },
     release() {},
   };
-  const pool = { async connect() { return client; } };
+  const pool = {
+    async query() { return { rows: [] }; },
+    async connect() { return client; },
+  };
   await withServer(pool, async (base) => {
     const response = await fetch(base + root + "/" + docId + "/decision", {
       method: "POST",
